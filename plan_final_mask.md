@@ -10,8 +10,11 @@ its §6–8 are superseded here. Last updated 2026-11-26.
   - ground-truth `M_f` 87.86 / 55.42;
   - ours (`mfpred`) 85.65 / 54.58, or **86.66** CL1 with test-time colour naming of `push_into_drawer`.
 
-  Ours ties ground-truth `M_f` on clean rows. The gap is in colour-free instructions. Ref (EVF-SAM `M_i` + FLUX
-  Step 2), with and without colour naming, is being re-run.
+  - Ref (EVF-SAM `M_i` + FLUX Step 2) 71.76 / 14.13, or 72.13 CL1 with colour naming.
+  - Ours vs Ref at the action level: 46 better, 8 worse (p = 1e-7).
+
+  Ours ties ground-truth `M_f` on clean rows, and the gap is in colour-free instructions. The CL5 gap from
+  ground-truth `M_f` to ground-truth goals (55 → 67) is next to diagnose.
 - **Pipeline:** Step 1 learned `M_i` (EVF-SAM, test IoU 0.715) → Step 2 `M_f` (released FLUX-Kontext
   LoRA) → Step 3 goal image → frozen GR-MG.
 - **The bottleneck is `M_f`:**
@@ -92,10 +95,16 @@ windows, across all four recordings, so no row matched exactly.
 | `sge_goal_union_gtmf` | learned | ground truth | 87.86 | 78.53 | 68.12 | 60.94 | 55.42 |
 | `sge_goal_union_mfpred` (ours) | learned | predictor | 85.65 | 79.76 | 70.87 | 62.08 | 54.58 |
 | ours + colour rule (§0.1) | learned | predictor | **86.66** | 79.76 | 70.87 | 62.08 | 54.58 |
-| `sge_goal_union_ier` (Ref) | learned (EVF-SAM) | released Step 2 (FLUX) | running | | | | |
-| Ref + colour rule (§0.2) | learned (EVF-SAM) | released Step 2 (FLUX) | running | | | | |
+| `sge_goal_union_ier` (Ref) | learned (EVF-SAM) | released Step 2 (FLUX) | 71.76 | 47.53 | 31.36 | 21.58 | 14.13 |
+| Ref + colour rule (§0.2) | learned (EVF-SAM) | released Step 2 (FLUX) | 72.13 | 47.17 | 30.88 | 20.97 | 13.60 |
 
-- **The colour rule changes only CL1.** The 43 `push_into_drawer` rows are in no chain skeleton.
+- **Colour rows in chains.** 11 of the 43 `push_into_drawer` rows sit in chain clusters: row 194 in chains 0–2, and
+  rows 634–651 in chain 9. For ours none of them changed, so CL2–5 stayed the same. For Ref, rows 194 and 637
+  flipped, so its CL2–5 move by up to 0.6. (`run/eval_v2/chain_success_v2_colourrule.csv` has both colour variants.)
+- **Ours vs Ref** (`run/final_mask/ref_v2_rule_summary.json`):
+  - CL1 85.65 vs 71.76: rows 215 vs 64 (p = 3e-20); actions 46 better, 8 worse, 24 tied (sign test p = 1e-7).
+  - CL5 54.58 vs 14.13.
+  - Ground-truth `M_f` vs Ref: actions 46 / 10 (p = 1e-6).
 - **`sge_goal_union_gtmf` is the paper's setup.** The authors confirmed that the paper's 73.1 uses ground-truth
   `M_i` and `M_f`, with only the goal image generated.
 - **Clean vs ambiguous** (`run/eval_v2/cl1_breakdown_v2.txt`). Ambiguous = the instruction names no colour while two
@@ -186,7 +195,7 @@ windows, across all four recordings, so no row matched exactly.
   | `place_in_slider` | 16 | 14 |
   | `unstack_block` | 34 | 34 |
 
-### 0.2 Ref with colour naming (running, 2026-11-26)
+### 0.2 Ref with colour naming (done, 2026-11-26)
 
 `run/final_mask/run_ref_v2_rule.sh`, log `run/logs/ref_v2_rule.log`.
 - **Pipeline:** the same rule colours. The named instruction goes to **all three generators**:
@@ -197,6 +206,27 @@ windows, across all four recordings, so no row matched exactly.
   The policy keeps the original instruction, and row 792 (no pick) keeps Ref's goal. Outputs
   `run/CALVIN-EVALS/ref_v2_rule/`, `run/eval_v2/ref_v2_rule/`, `run/final_mask/ref_v2_rule_instructions.json`.
 - **Same run:** the full v2 re-eval of Ref (`METHODS=sge_goal_union_ier`, log `run/logs/eval_v2_ref.log`).
+  - Timing: generation for the 43 rows took 10:56 → 11:09 (`M_i` 1 min, Step 2 7 min, Step 3 5 min).
+  - The 43-row rollouts finished at 12:04, and the full Ref re-eval at 15:22 (about 4 h, 8 shards).
+- **Results on the 43 rows:**
+
+  | Method | Red (12) | Blue (15) | Pink (15) | No pick (1) | Total / 43 |
+  |---|---|---|---|---|---|
+  | Ref, original instruction | 11 | 8 | 8 | 1 | 28 |
+  | **Ref + colour (all three generators)** | 12 | 8 | 11 | 1 | **32** |
+  | Ours, original instruction | 12 | 3 | 1 | 0 | 16 |
+  | Ours + colour (`M_f` and Step 3 only) | 12 | 4 | 11 | 0 | 27 |
+  | Ground-truth `M_f` | 12 | 11 | 15 | 1 | 39 |
+  | Ground-truth goals | 12 | 15 | 15 | 1 | 43 |
+
+  - Ref + colour vs Ref: 11 wins, 7 losses (p = 0.48), so not significant on 43 rows with about ±4 rows of Step 3
+    noise. Ref + colour CL1 is 71.76 → 72.13.
+  - **Without colour, Ref beats ours on these rows (28 vs 16).** FLUX Step 2 hedges less on colour-free
+    `push_into_drawer` instructions than our predictor does. With colour the gap narrows (32 vs 27), and the two
+    runs differ in whether `M_i` got the colour too.
+  - **Blue rows** (scene 769–785: pink held, blue pushed) are hard for every generated `M_f`: 8 / 15 at best vs 11
+    for ground-truth `M_f`.
+  - Over all 1087 rows, ours stays far ahead of Ref (85.65 vs 71.76 CL1).
 - **Difference from §0.1:** ours kept `M_i` from the original instruction and named only `M_f` and Step 3.
 - **Not re-run on v2:** retrieval (`nnmf2`, by choice: CALVIN-only memorisation) and the training-free
   `sge_goal`.

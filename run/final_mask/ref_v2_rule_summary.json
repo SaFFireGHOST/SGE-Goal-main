@@ -1,0 +1,77 @@
+{
+ "rows43": {
+  "ref_v2_rule": {
+   "success": 32,
+   "n": 43
+  },
+  "sge_goal_union_ier": {
+   "success": 28,
+   "n": 43
+  },
+  "pid_v2_rule": {
+   "success": 27,
+   "n": 43
+  },
+  "sge_goal_union_mfpred": {
+   "success": 16,
+   "n": 43
+  },
+  "sge_goal_union_gtmf": {
+   "success": 39,
+   "n": 43
+  },
+  "ground_truth": {
+   "success": 43,
+   "n": 43
+  }
+ },
+ "by_colour": {
+  "red": {
+   "n": 12,
+   "ref_v2_rule": 12,
+   "sge_goal_union_ier": 11,
+   "pid_v2_rule": 12,
+   "sge_goal_union_mfpred": 12,
+   "sge_goal_union_gtmf": 12,
+   "ground_truth": 12
+  },
+  "blue": {
+   "n": 15,
+   "ref_v2_rule": 8,
+   "sge_goal_union_ier": 8,
+   "pid_v2_rule": 4,
+   "sge_goal_union_mfpred": 3,
+   "sge_goal_union_gtmf": 11,
+   "ground_truth": 15
+  },
+  "pink": {
+   "n": 15,
+   "ref_v2_rule": 11,
+   "sge_goal_union_ier": 8,
+   "pid_v2_rule": 11,
+   "sge_goal_union_mfpred": 1,
+   "sge_goal_union_gtmf": 15,
+   "ground_truth": 15
+  },
+  "None": {
+   "n": 1,
+   "ref_v2_rule": 1,
+   "sge_goal_union_ier": 1,
+   "pid_v2_rule": 0,
+   "sge_goal_union_mfpred": 0,
+   "sge_goal_union_gtmf": 1,
+   "ground_truth": 1
+  }
+ },
+ "ref_colour_vs_ref": {
+  "wins": 11,
+  "losses": 7,
+  "p": 0.480682373046875
+ },
+ "ref_colour_cl1": 72.13,
+ "ours_vs_ref_all": {
+  "wins": 215,
+  "losses": 64,
+  "p": 2.967202984100674e-20
+ }
+}

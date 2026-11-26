@@ -5,7 +5,8 @@
   "methods": [
     "ground_truth",
     "sge_goal_union_gtmf",
-    "sge_goal_union_mfpred"
+    "sge_goal_union_mfpred",
+    "sge_goal_union_ier"
   ],
   "table": {
     "ground_truth": {
@@ -86,6 +87,33 @@
       "5": {
         "success_rate": 0.5457539383008185,
         "sum_successes": 18777705,
+        "num_instances": 34406907
+      }
+    },
+    "sge_goal_union_ier": {
+      "1": {
+        "success_rate": 0.7175712971481141,
+        "sum_successes": 780,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.4753118235233481,
+        "sum_successes": 9222,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.3135871142707372,
+        "sum_successes": 72385,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.21580108179028945,
+        "sum_successes": 607911,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.14131273119086235,
+        "sum_successes": 4862134,
         "num_instances": 34406907
       }
     }

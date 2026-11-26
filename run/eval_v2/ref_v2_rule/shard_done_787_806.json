@@ -1,0 +1,9 @@
+{
+  "method_name": "ref_v2_rule",
+  "row_start": 787,
+  "row_end": 806,
+  "evaluated": 15,
+  "skipped": 4,
+  "success_count": 11,
+  "shard_success_rate": 0.7333333333333333
+}
