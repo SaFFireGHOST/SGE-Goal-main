@@ -1,0 +1,75 @@
+{"hf_row": 23, "hf_id": "episode_0_atomic_0027", "task": "push_into_drawer", "instruction_used": "push down the button to turn on the green light", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 24, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 25, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 26, "hf_id": "episode_0_atomic_0029", "task": "push_into_drawer", "instruction_used": "push down the button to turn on the led light", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 27, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 28, "hf_id": "episode_0_atomic_0026", "task": "push_into_drawer", "instruction_used": "push down the button to turn on the green light", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 29, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 30, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 31, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 32, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 33, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 34, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 35, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 36, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 37, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 38, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 39, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 40, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 41, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 42, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 43, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 44, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 45, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 46, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 47, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 48, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 49, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 50, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 51, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 52, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 53, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 54, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 55, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 56, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 57, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 58, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 59, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 60, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 61, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 62, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 63, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 64, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 65, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 66, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 67, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 68, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 69, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 70, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 71, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 72, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 73, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 74, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 75, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 76, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 77, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 78, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 79, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 80, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 81, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 82, "hf_id": "episode_0_atomic_0084", "task": "push_into_drawer", "instruction_used": "place the grasped object in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 83, "hf_id": "episode_0_atomic_0085", "task": "push_into_drawer", "instruction_used": "put the block in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": true, "skipped": false, "steps_used": 141}
+{"hf_row": 84, "hf_id": "episode_0_atomic_0087", "task": "push_into_drawer", "instruction_used": "put the block in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": true, "skipped": false, "steps_used": 142}
+{"hf_row": 85, "hf_id": "episode_0_atomic_0086", "task": "push_into_drawer", "instruction_used": "put the block in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": true, "skipped": false, "steps_used": 98}
+{"hf_row": 86, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 87, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 88, "hf_id": "episode_0_atomic_0089", "task": "push_into_drawer", "instruction_used": "place the grasped object in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": true, "skipped": false, "steps_used": 111}
+{"hf_row": 89, "hf_id": "episode_0_atomic_0090", "task": "push_into_drawer", "instruction_used": "move to the drawer and store the object", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 90, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 91, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 92, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 93, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 94, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 95, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 96, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 97, "hf_id": "episode_0_atomic_0088", "task": "push_into_drawer", "instruction_used": "put the block in the drawer", "calvin_ann": "slide the block into the drawer", "start_frame": 238986, "end_frame": 239032, "success": true, "skipped": false, "steps_used": 68}

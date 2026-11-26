@@ -1,0 +1,9 @@
+{
+  "method_name": "pid_v2_c_pink",
+  "row_start": 769,
+  "row_end": 787,
+  "evaluated": 14,
+  "skipped": 4,
+  "success_count": 3,
+  "shard_success_rate": 0.21428571428571427
+}

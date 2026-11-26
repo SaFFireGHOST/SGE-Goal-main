@@ -1,0 +1,26 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+old: recorded transition completes the scored task in 986/1087 rows (90.7%)
+   transitions completing no task at all: 88
+v2: recorded transition completes the scored task in 1041/1087 rows (95.8%)
+   transitions completing no task at all: 46
+
+v2 rows where the scored (instruction) task is NOT what the recorded step does: 46
+   11  instruction push_into_drawer         recorded step does: -
+    8  instruction turn_off_led             recorded step does: -
+    5  instruction open_drawer              recorded step does: -
+    4  instruction turn_off_lightbulb       recorded step does: -
+    4  instruction push_pink_block_left     recorded step does: -
+    3  instruction turn_on_lightbulb        recorded step does: -
+    3  instruction push_pink_block_right    recorded step does: -
+    2  instruction rotate_pink_block_right  recorded step does: -
+    1  instruction place_in_slider          recorded step does: -
+    1  instruction move_slider_right        recorded step does: -
+    1  instruction lift_red_block_drawer    recorded step does: -
+    1  instruction rotate_red_block_left    recorded step does: -
+    1  instruction rotate_blue_block_right  recorded step does: -
+    1  instruction rotate_blue_block_left   recorded step does: -
+ven = NVIDIA Corporation
+ven = NVIDIA Corporation

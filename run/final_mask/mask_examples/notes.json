@@ -1,0 +1,14 @@
+{
+ "275": "Step 2 goal still shows the drawer open; the GT-M_f goal shows it closed, like the real frame.",
+ "243": "Step 2 goal leaves the arm low over the desk; the GT-M_f goal raises it toward the switch, like the real frame.",
+ "555": "Step 2 goal leaves the arm over the blocks; the GT-M_f goal moves it up to the sliding door, like the real frame.",
+ "463": "Step 2 goal sets the red block next to the black one; the GT-M_f goal stacks it on the pink block.",
+ "801": "Here the GT mask covers most of the desk, and its goal image loses the red block; the Step 2 mask stays local.",
+ "954": "The GT mask is a small patch in the corner; its goal barely shows the push and the pink block fades.",
+ "969": "The GT-M_f goal looks right (block pushed, like the real frame), yet that rollout failed: likely policy randomness.",
+ "480": "The GT-M_f goal is right (blue block lifted) and the Step 2 goal lifts the red block, yet only Step 2 succeeded: policy randomness.",
+ "903": "Step 2 goal loses the blue block; the GT-M_f goal shows it pushed right, like the real frame.",
+ "531": "Step 2 goal shows the pink block tilted on the table, not lifted; the GT-M_f goal shows it grasped and raised.",
+ "491": "The GT-M_f goal lifts the red block instead of the blue one; the Step 2 goal holds the blue block, like the real frame.",
+ "1051": "The GT mask covers the whole desk; its goal leaves the red block in place, while the Step 2 goal shows it pushed right."
+}

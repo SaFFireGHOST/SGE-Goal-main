@@ -1,0 +1,121 @@
+{
+  "skeleton_source": "run/eval_inputs/chain_skeletons_v2.json",
+  "results_dir": "run/eval_v2",
+  "total_hf_rows": 1087,
+  "methods": [
+    "ground_truth",
+    "sge_goal_union_gtmf",
+    "sge_goal_union_mfpred",
+    "sge_goal_union_mfpred_colourrule"
+  ],
+  "table": {
+    "ground_truth": {
+      "1": {
+        "success_rate": 0.8932842686292548,
+        "sum_successes": 971,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.8464591279249561,
+        "sum_successes": 16423,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.7652071446828604,
+        "sum_successes": 176632,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.7107586554050288,
+        "sum_successes": 2002205,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.6723814203932948,
+        "sum_successes": 23134565,
+        "num_instances": 34406907
+      }
+    },
+    "sge_goal_union_gtmf": {
+      "1": {
+        "success_rate": 0.8785648574057038,
+        "sum_successes": 955,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.7852798680548397,
+        "sum_successes": 15236,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.6812055677579507,
+        "sum_successes": 157242,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.6094106596492648,
+        "sum_successes": 1716708,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.5541740499952524,
+        "sum_successes": 19067415,
+        "num_instances": 34406907
+      }
+    },
+    "sge_goal_union_mfpred": {
+      "1": {
+        "success_rate": 0.8564857405703772,
+        "sum_successes": 931,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.7976497268322853,
+        "sum_successes": 15476,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.7087021128194464,
+        "sum_successes": 163589,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.6208480165225593,
+        "sum_successes": 1748927,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.5457539383008185,
+        "sum_successes": 18777705,
+        "num_instances": 34406907
+      }
+    },
+    "sge_goal_union_mfpred_colourrule": {
+      "1": {
+        "success_rate": 0.8666053357865685,
+        "sum_successes": 942,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.7976497268322853,
+        "sum_successes": 15476,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.7087021128194464,
+        "sum_successes": 163589,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.6208480165225593,
+        "sum_successes": 1748927,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.5457539383008185,
+        "sum_successes": 18777705,
+        "num_instances": 34406907
+      }
+    }
+  }
+}

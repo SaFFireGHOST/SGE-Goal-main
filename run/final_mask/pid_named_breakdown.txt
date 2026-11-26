@@ -1,0 +1,5 @@
+red (82-97)            n= 7 | success pid_named=5 pid_named_s3=0 mfpred=0 gtmf=0 ier=4 | M_f IoU named 0.360 mfpred 0.402
+blue (202, 769-785)    n=16 | success pid_named=3 pid_named_s3=0 mfpred=1 gtmf=8 ier=8 | M_f IoU named 0.480 mfpred 0.243
+pink (787-805)         n=15 | success pid_named=10 pid_named_s3=0 mfpred=0 gtmf=15 ier=10 | M_f IoU named 0.530 mfpred 0.391
+named vs mfpred (38 rows): 18 wins / 1 losses, exact McNemar p=7.6e-05
+gtMf vs named: gtMf-only 11, named-only 6

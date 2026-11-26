@@ -1,0 +1,35 @@
+episode 0: test rows 1010 atomics 1-1010 | train rows 78 atomics 1-83 | shared atomic ids 78
+episode 1: test rows 38 atomics 1-38 | train rows 158 atomics 1-167 | shared atomic ids 35
+episode 2: test rows 31 atomics 1-31 | train rows 191 atomics 1-200 | shared atomic ids 28
+episode 3: test rows 8 atomics 1-8 | train rows 174 atomics 1-186 | shared atomic ids 8
+
+test original -> nearest HF-train original: RMSE median 20.0, <2: 0.0%, <5: 0.0%; nearest is from the same episode number 2%
+test original -> nearest CALVIN-D validation start frame (214 local): RMSE median 16.2, <2: 9.4%, <5: 20.7%
+test original -> nearest CALVIN-D training start/end frame (10248): RMSE median 19.7, <2: 0.0%, <5: 0.0%
+episode 0, d_start<10: n=112  corr(atomic, seg_idx)=0.103  corr(atomic,start_frame)=0.888
+episode 0, d_start<1000000000.0: n=1010  corr(atomic, seg_idx)=0.072  corr(atomic,start_frame)=-0.446
+atomic -> seg_idx (start_frame, d_start) for close matches:
+rows per d_start bucket: [  0   0 112 291 297 257  53]
+episode 0 rows with a close match (d_start<8): 59
+  atomic   121 -> frames 809-856  d  7.8  place_in_slider        | place the block in the slider
+  atomic   220 -> frames 1343-1407  d  7.5  lift_pink_block_slider | grasp the pink block lying in the slider
+  atomic   284 -> frames 1776-1840  d  6.6  turn_on_led            | turn on the led light
+  atomic   456 -> frames 3192-3236  d  7.1  lift_red_block_table   | pick up the red block from the table
+  atomic   529 -> frames 3478-3542  d  7.4  lift_pink_block_table  | lift the pink block from the table
+  atomic   570 -> frames 3651-3715  d  7.1  lift_blue_block_table  | grasp the blue block on the table, then lift it up
+  atomic   622 -> frames 5155-5219  d  7.4  lift_blue_block_drawer | go towards the blue block in the drawer and grasp it
+  atomic   763 -> frames 10277-10341  d  7.8  lift_red_block_slider  | in the cabinet pick up the red block
+  atomic   857 -> frames 18832-18869  d  7.0  rotate_blue_block_right | take the blue block and rotate it right
+  atomic   894 -> frames 21585-21649  d  6.9  push_blue_block_right  | slide right the blue block
+  atomic   903 -> frames 21654-21718  d  7.0  push_blue_block_right  | slide the blue block to the right
+  atomic   927 -> frames 32290-32354  d  7.5  push_blue_block_left   | slide left the blue block
+  atomic   950 -> frames 34240-34304  d  7.2  push_pink_block_left   | push the pink block towards the left
+  atomic   959 -> frames 34249-34313  d  7.2  push_pink_block_left   | go slide the pink block to the left
+  atomic   994 -> frames 36995-37059  d  6.9  push_red_block_left    | push left the red block
+monotonic pairs: 58 of 58 | frame range 809 37003
+
+id strings present in both train and test: 149 | train&val: 0 | val&test: 11
+same id, train vs test start image RMSE: median 50.0, min 26.4
+  episode_0_atomic_0001 | train: go open the drawer | test: pull the drawer
+  episode_0_atomic_0002 | train: move the door to the left side | test: pull the drawer
+  episode_0_atomic_0003 | train: slide up the switch | test: open the drawer

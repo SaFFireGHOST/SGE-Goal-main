@@ -1,0 +1,53 @@
+
+ALL: n=1087 GT-goal SR 799/1087=73.5
+  instruction's yaml task == scored CALVIN task: n=810 GT 728/810=89.9 | gtMf 714/810=88.1 | ours 695/810=85.8
+  instruction's yaml task != scored task        : n=277 GT 71/277=25.6 | gtMf 78/277=28.2 | ours 76/277=27.4
+
+CLEAN: n=916 GT-goal SR 706/916=77.1
+  instruction's yaml task == scored CALVIN task: n=688 GT 638/688=92.7 | gtMf 629/688=91.4 | ours 634/688=92.2
+  instruction's yaml task != scored task        : n=228 GT 68/228=29.8 | gtMf 69/228=30.3 | ours 73/228=32.0
+
+AMBIGUOUS: n=171 GT-goal SR 93/171=54.4
+  instruction's yaml task == scored CALVIN task: n=122 GT 90/122=73.8 | gtMf 85/122=69.7 | ours 61/122=50.0
+  instruction's yaml task != scored task        : n=49 GT 3/49=6.1 | gtMf 9/49=18.4 | ours 3/49=6.1
+
+AMBIGUOUS rows by scored task (task agrees with instruction only):
+  scored task               n       GT goals           gtMf           ours  median d_start (succ/fail)
+  push_into_drawer         37     29/37=78.4     22/37=59.5       1/37=2.7  18.2 / 38.2  agree 29
+  unstack_block            33     32/33=97.0    33/33=100.0    33/33=100.0  18.9 / 23.2  agree 32
+  stack_block              31     19/31=61.3     20/31=64.5     16/31=51.6  21.2 / 19.6  agree 29
+  place_in_slider          22      6/22=27.3      7/22=31.8      6/22=27.3  30.9 / 29.5  agree 22
+  place_in_drawer          12      6/12=50.0      6/12=50.0      6/12=50.0  41.1 / 36.6  agree 10
+  lift_red_block_drawer    10      1/10=10.0      3/10=30.0       0/10=0.0  37.6 / 34.6  agree 0
+  lift_pink_block_slider    9        0/9=0.0       3/9=33.3       2/9=22.2  nan / 36.1  agree 0
+  push_red_block_right      9        0/9=0.0        0/9=0.0        0/9=0.0  nan / 32.4  agree 0
+  push_blue_block_right     7        0/7=0.0        0/7=0.0        0/7=0.0  nan / 32.9  agree 0
+  lift_pink_block_table     1        0/1=0.0        0/1=0.0        0/1=0.0  nan / 26.9  agree 0
+
+AMBIGUOUS mismatches (instruction yaml task -> scored task):
+   10  ('push_into_drawer',) -> lift_red_block_drawer
+    8  ('place_in_drawer',) -> push_into_drawer
+    8  ('place_in_drawer',) -> push_red_block_right
+    7  ('place_in_drawer',) -> push_blue_block_right
+    6  ('place_in_slider',) -> lift_pink_block_slider
+    3  ('place_in_drawer',) -> lift_pink_block_slider
+    2  ('unstack_block',) -> stack_block
+    2  ('push_into_drawer',) -> place_in_drawer
+    1  ('place_in_slider',) -> lift_pink_block_table
+    1  ('push_into_drawer',) -> push_red_block_right
+    1  ('stack_block',) -> unstack_block
+
+d_start quartiles vs GT-goal SR (ambiguous, agreeing rows):
+  d_start [0,16) n=31 GT 25/31=80.6
+  d_start [16,21) n=29 GT 24/29=82.8
+  d_start [21,28) n=31 GT 26/31=83.9
+  d_start [28,1000000000) n=31 GT 15/31=48.4
+
+CL1 on rows whose instruction matches the scored CALVIN task (810 of 1087)
+  method                    agree all  agree clean  agree amb
+  ground_truth             89.9 (810)   92.7 (688) 73.8 (122)
+  sge_goal_union_gtmf      88.1 (810)   91.4 (688) 69.7 (122)
+  sge_goal_union_mfpred    85.8 (810)   92.2 (688) 50.0 (122)
+  sge_goal_union_nnmf2     83.6 (810)   87.8 (688) 59.8 (122)
+  sge_goal_union_ier       72.5 (810)   75.9 (688) 53.3 (122)
+  sge_goal                 60.5 (810)   62.9 (688) 46.7 (122)

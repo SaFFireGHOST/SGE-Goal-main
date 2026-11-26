@@ -1,0 +1,19 @@
+CL1 on v2 mapping      all(1087)  clean(916)  ambiguous(171)
+  GT goals              89.33      92.36        73.10
+  GT M_f                87.86      91.16        70.18
+  ours                  85.65      91.27        55.56
+
+Paired, row level (rows are ~15 shifted windows per action, so p is optimistic)
+  ours vs GT M_f   all  : ours only  67, GT M_f only  91, p=0.0669
+  ours vs GT M_f   clean: ours only  56, GT M_f only  55, p=1
+  ours vs GT M_f   amb  : ours only  11, GT M_f only  36, p=0.000346
+  ours vs GT goals all  : ours only  56, GT goals only  96, p=0.00148
+  ours vs GT goals clean: ours only  45, GT goals only  55, p=0.368
+  ours vs GT goals amb  : ours only  11, GT goals only  41, p=3.59e-05
+  GT M_f vs GT goals all  : GT M_f only  39, GT goals only  55, p=0.121
+  GT M_f vs GT goals clean: GT M_f only  33, GT goals only  44, p=0.254
+  GT M_f vs GT goals amb  : GT M_f only   6, GT goals only  11, p=0.332
+
+Action level: 78 actions covering 881 rows (mean success per action, then sign test)
+  ours vs GT M_f: ours better on 18, worse on 11, tied 49; sign test p=0.265
+  ours vs GT goals: ours better on 12, worse on 13, tied 53; sign test p=1

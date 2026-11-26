@@ -1,0 +1,46 @@
+{
+ "all_41": {
+  "pid_named": [
+   18,
+   41
+  ],
+  "pid_named_s3": [
+   0,
+   41
+  ],
+  "sge_goal_union_mfpred": [
+   1,
+   41
+  ],
+  "sge_goal_union_gtmf": [
+   23,
+   41
+  ],
+  "sge_goal_union_ier": [
+   22,
+   41
+  ]
+ },
+ "named_38": {
+  "pid_named": [
+   18,
+   38
+  ],
+  "pid_named_s3": [
+   0,
+   38
+  ],
+  "sge_goal_union_mfpred": [
+   1,
+   38
+  ],
+  "sge_goal_union_gtmf": [
+   23,
+   38
+  ],
+  "sge_goal_union_ier": [
+   22,
+   38
+  ]
+ }
+}

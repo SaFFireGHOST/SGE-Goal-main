@@ -1,0 +1,61 @@
+push_into_drawer, 43 test rows (v2 mapping). Success per (row, colour) = mean over the runs of that pair
+(two runs for the true colour on 41 rows, one otherwise). Non-test validity from rules_calib.json.
+
+Rule                                                   success /43  valid pick (non-test)
+original instruction (no colour)                              16.0
+random visible block (expected)                               25.5                  63.5%
+nearest gripper                                               27.0                  61.7%
+nearest gripper, not in drawer                                27.0                  75.4%
+nearest gripper, not in drawer/held                           28.0                  89.4%
+nearest gripper, not in drawer/held/stacked (chosen)          28.0                  96.8%
+nearest drawer, not in drawer/held/stacked                    28.0                  98.2%
+largest visible block                                         24.0                  53.2%
+true colour (future information)                              28.0
+best colour per row (upper bound over colours)                34.0
+ground-truth M_f                                              39.0
+ground-truth goals                                            43.0
+
+Per row (success by colour; * = true colour):
+  194: red 0.0  blue* 1.0  pink 0.0   | orig 1, gtMf 1
+  634: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  636: red* 1.0  blue 1.0  pink 0.0   | orig 1, gtMf 1
+  637: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  639: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  640: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  641: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  642: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  645: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  647: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  651: red* 1.0  blue 1.0  pink 1.0   | orig 1, gtMf 1
+  659: red* 1.0  blue 1.0   | orig 1, gtMf 1
+  660: red* 1.0  blue 0.0   | orig 1, gtMf 1
+  769: blue* 0.0  pink 1.0   | orig 0, gtMf 0
+  771: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  772: blue* 1.0  pink 1.0   | orig 0, gtMf 0
+  773: blue* 1.0  pink 0.0   | orig 0, gtMf 0
+  775: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  776: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  777: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  778: blue* 1.0  pink 0.0   | orig 1, gtMf 1
+  779: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  780: blue* 0.0  pink 0.0   | orig 1, gtMf 1
+  781: blue* 0.0  pink 0.0   | orig 0, gtMf 1
+  782: blue* 1.0  pink 1.0   | orig 1, gtMf 1
+  783: blue* 0.0  pink 1.0   | orig 0, gtMf 0
+  784: blue* 0.5  pink 0.0   | orig 0, gtMf 1
+  785: blue* 0.5  pink 0.0   | orig 0, gtMf 1
+  787: blue 0.0  pink* 1.0   | orig 0, gtMf 1
+  788: blue 1.0  pink* 0.0   | orig 0, gtMf 1
+  789: blue 0.0  pink* 1.0   | orig 0, gtMf 1
+  790: blue 1.0  pink* 1.0   | orig 0, gtMf 1
+  791: blue 1.0  pink* 1.0   | orig 0, gtMf 1
+  792: blue 0.0   | orig 0, gtMf 1
+  793: blue 0.0  pink* 1.0   | orig 0, gtMf 1
+  794: blue 1.0  pink* 0.5   | orig 0, gtMf 1
+  795: blue 1.0  pink* 0.0   | orig 0, gtMf 1
+  796: blue 1.0  pink* 0.0   | orig 0, gtMf 1
+  797: blue 1.0  pink* 0.5   | orig 0, gtMf 1
+  798: blue 0.0  pink* 1.0   | orig 0, gtMf 1
+  799: blue 0.0  pink* 1.0   | orig 0, gtMf 1
+  800: blue 1.0  pink* 1.0   | orig 0, gtMf 1
+  805: blue 1.0  pink* 1.0   | orig 0, gtMf 1

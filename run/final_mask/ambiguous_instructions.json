@@ -1,0 +1,3100 @@
+[
+{
+"i": 23,
+"task": "push_into_drawer",
+"ins": "push down the button to turn on the green light",
+"vis": [
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 26,
+"task": "push_into_drawer",
+"ins": "push down the button to turn on the led light",
+"vis": [
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 28,
+"task": "push_into_drawer",
+"ins": "push down the button to turn on the green light",
+"vis": [
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 29,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 30,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block on the shelf",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 31,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 32,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 33,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 34,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 35,
+"task": "lift_red_block_slider",
+"ins": "in the sliding cabinet grasp the blue block",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 36,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block on the shelf",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 38,
+"task": "lift_red_block_slider",
+"ins": "in the sliding cabinet grasp the blue block",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 39,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block on the shelf",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 40,
+"task": "lift_red_block_slider",
+"ins": "in the sliding cabinet grasp the blue block",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 41,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 42,
+"task": "lift_red_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 43,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and move the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 44,
+"task": "lift_red_block_slider",
+"ins": "in the sliding cabinet grasp the blue block",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 45,
+"task": "lift_red_block_slider",
+"ins": "push the sliding door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 46,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 47,
+"task": "lift_red_block_slider",
+"ins": "in the sliding cabinet grasp the blue block",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 48,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 49,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 50,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 51,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 52,
+"task": "lift_red_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 53,
+"task": "lift_red_block_slider",
+"ins": "lift the blue block lying in the sliding cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 54,
+"task": "lift_red_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 55,
+"task": "lift_red_block_slider",
+"ins": "move the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 56,
+"task": "lift_red_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 57,
+"task": "lift_red_block_slider",
+"ins": "push the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 60,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 61,
+"task": "lift_red_block_slider",
+"ins": "move the door to the left",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 62,
+"task": "lift_pink_block_slider",
+"ins": "lift the red block lying in the cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 63,
+"task": "lift_pink_block_slider",
+"ins": "lift the red block lying in the cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 64,
+"task": "lift_pink_block_slider",
+"ins": "in the cabinet grasp the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 65,
+"task": "lift_pink_block_slider",
+"ins": "pick up the red block from the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 66,
+"task": "lift_pink_block_slider",
+"ins": "in the slider grasp the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 67,
+"task": "lift_pink_block_slider",
+"ins": "pick up the red block from the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 69,
+"task": "lift_pink_block_slider",
+"ins": "pick up the red block from the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 71,
+"task": "lift_pink_block_slider",
+"ins": "in the cabinet grasp the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 74,
+"task": "lift_blue_block_table",
+"ins": "pick up the red block from the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 75,
+"task": "push_blue_block_right",
+"ins": "go towards the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 76,
+"task": "push_blue_block_right",
+"ins": "go towards the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 77,
+"task": "place_in_drawer",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 78,
+"task": "push_blue_block_right",
+"ins": "store the object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 79,
+"task": "place_in_drawer",
+"ins": "store the object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 80,
+"task": "place_in_drawer",
+"ins": "store the object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 81,
+"task": "place_in_drawer",
+"ins": "go towards the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 82,
+"task": "push_into_drawer",
+"ins": "place the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 83,
+"task": "push_into_drawer",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 84,
+"task": "push_into_drawer",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 85,
+"task": "push_into_drawer",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 86,
+"task": "place_in_drawer",
+"ins": "go towards the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 88,
+"task": "push_into_drawer",
+"ins": "place the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 89,
+"task": "push_into_drawer",
+"ins": "move to the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 97,
+"task": "push_into_drawer",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 119,
+"task": "place_in_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 121,
+"task": "place_in_slider",
+"ins": "place the block in the slider",
+"vis": [
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 122,
+"task": "place_in_slider",
+"ins": "place the object in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 123,
+"task": "place_in_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 124,
+"task": "lift_pink_block_table",
+"ins": "place the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 125,
+"task": "place_in_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 126,
+"task": "place_in_slider",
+"ins": "place the object in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 127,
+"task": "place_in_slider",
+"ins": "place the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 128,
+"task": "lift_pink_block_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 129,
+"task": "lift_pink_block_slider",
+"ins": "place the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 130,
+"task": "lift_pink_block_slider",
+"ins": "put the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 131,
+"task": "lift_pink_block_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 132,
+"task": "lift_pink_block_slider",
+"ins": "place the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 133,
+"task": "lift_pink_block_slider",
+"ins": "put the block in the slider",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 142,
+"task": "place_in_slider",
+"ins": "put the object in the cabinet",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 194,
+"task": "push_red_block_right",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 195,
+"task": "place_in_drawer",
+"ins": "place the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 198,
+"task": "place_in_drawer",
+"ins": "place the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 199,
+"task": "place_in_drawer",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 200,
+"task": "push_red_block_right",
+"ins": "put the object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 201,
+"task": "push_red_block_right",
+"ins": "move to the drawer and place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 202,
+"task": "push_into_drawer",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 203,
+"task": "push_red_block_right",
+"ins": "move to the drawer, then place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 204,
+"task": "push_red_block_right",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 205,
+"task": "push_red_block_right",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 206,
+"task": "push_red_block_right",
+"ins": "move to the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 207,
+"task": "push_red_block_right",
+"ins": "move to the drawer and place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 209,
+"task": "push_red_block_right",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 211,
+"task": "lift_pink_block_slider",
+"ins": "move to the drawer and store the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 225,
+"task": "push_blue_block_right",
+"ins": "store the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 226,
+"task": "push_blue_block_right",
+"ins": "put the block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 227,
+"task": "push_blue_block_right",
+"ins": "place the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 228,
+"task": "place_in_drawer",
+"ins": "put the grasped object in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 229,
+"task": "place_in_drawer",
+"ins": "go towards the drawer and place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 230,
+"task": "push_blue_block_right",
+"ins": "move to the drawer, then place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 231,
+"task": "lift_pink_block_slider",
+"ins": "go towards the drawer and place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 233,
+"task": "lift_blue_block_slider",
+"ins": "move down the switch",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 234,
+"task": "lift_blue_block_slider",
+"ins": "move the light switch to turn off the yellow light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 235,
+"task": "lift_pink_block_slider",
+"ins": "go towards the drawer and place the object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 236,
+"task": "lift_blue_block_slider",
+"ins": "push the switch downwards",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 239,
+"task": "lift_pink_block_slider",
+"ins": "move down the switch",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 240,
+"task": "lift_blue_block_slider",
+"ins": "move down the switch",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 241,
+"task": "lift_pink_block_slider",
+"ins": "toggle the light switch to turn off the yellow light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 245,
+"task": "lift_pink_block_slider",
+"ins": "toggle the light switch to turn off the yellow light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 252,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle, then slide the door to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 253,
+"task": "lift_red_block_slider",
+"ins": "move the door to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 256,
+"task": "lift_red_block_slider",
+"ins": "push the door to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 260,
+"task": "lift_red_block_slider",
+"ins": "move the door to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 261,
+"task": "lift_red_block_slider",
+"ins": "slide the door all the way to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 263,
+"task": "lift_red_block_slider",
+"ins": "slide the door all the way to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 264,
+"task": "lift_red_block_slider",
+"ins": "grasp the door handle and move the door to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 287,
+"task": "lift_blue_block_slider",
+"ins": "grasp the door handle and slide the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 294,
+"task": "lift_blue_block_slider",
+"ins": "push the door to the left side",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 295,
+"task": "lift_blue_block_slider",
+"ins": "grasp the door handle, then slide the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 296,
+"task": "lift_blue_block_slider",
+"ins": "grasp the door handle, then slide the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 297,
+"task": "lift_blue_block_slider",
+"ins": "move the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 298,
+"task": "lift_blue_block_slider",
+"ins": "slide the door all the way to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 299,
+"task": "lift_blue_block_slider",
+"ins": "push the sliding door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 300,
+"task": "lift_blue_block_slider",
+"ins": "slide the door all the way to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 301,
+"task": "lift_blue_block_slider",
+"ins": "grasp the door handle, then move the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 302,
+"task": "lift_blue_block_slider",
+"ins": "grasp the door handle, then move the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 303,
+"task": "lift_blue_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 305,
+"task": "lift_blue_block_slider",
+"ins": "move the door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 316,
+"task": "lift_blue_block_slider",
+"ins": "move the door all the way to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 321,
+"task": "lift_blue_block_slider",
+"ins": "push the sliding door to the left",
+"vis": [],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 337,
+"task": "place_in_slider",
+"ins": "place the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 338,
+"task": "place_in_slider",
+"ins": "place the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 340,
+"task": "place_in_slider",
+"ins": "place the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 341,
+"task": "place_in_slider",
+"ins": "place the object in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 342,
+"task": "place_in_slider",
+"ins": "put the grasped object in the slider",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 343,
+"task": "place_in_slider",
+"ins": "place the object in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 344,
+"task": "place_in_slider",
+"ins": "put the object in the slider",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 345,
+"task": "place_in_slider",
+"ins": "put the grasped object in the slider",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 346,
+"task": "place_in_slider",
+"ins": "put the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 347,
+"task": "place_in_slider",
+"ins": "put the object in the slider",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 348,
+"task": "place_in_slider",
+"ins": "put the object in the slider",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 349,
+"task": "place_in_slider",
+"ins": "place the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 350,
+"task": "place_in_slider",
+"ins": "put the object in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 351,
+"task": "place_in_slider",
+"ins": "place the block in the sliding cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 352,
+"task": "lift_pink_block_drawer",
+"ins": "go towards the red block in the drawer and grasp it",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 353,
+"task": "place_in_slider",
+"ins": "place the block in the cabinet",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 354,
+"task": "push_blue_block_right",
+"ins": "go towards the red block in the drawer and pick it up",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 358,
+"task": "lift_pink_block_table",
+"ins": "lift the red block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 359,
+"task": "push_blue_block_right",
+"ins": "grasp the red block from the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 360,
+"task": "lift_pink_block_table",
+"ins": "go towards the red block in the drawer and lift it",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 362,
+"task": "lift_pink_block_table",
+"ins": "go towards the red block in the drawer and pick it up",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 363,
+"task": "lift_blue_block_drawer",
+"ins": "go towards the red block in the drawer and pick it up",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 391,
+"task": "push_red_block_right",
+"ins": "go towards the pink block in the drawer and lift it",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 392,
+"task": "push_red_block_right",
+"ins": "pick up the pink block lying in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 393,
+"task": "rotate_red_block_right",
+"ins": "grasp the pink block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 395,
+"task": "push_red_block_right",
+"ins": "go towards the pink block in the drawer and grasp it",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 396,
+"task": "push_red_block_right",
+"ins": "grasp the pink block in the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 397,
+"task": "lift_blue_block_table",
+"ins": "lift the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 399,
+"task": "lift_blue_block_table",
+"ins": "lift the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 406,
+"task": "lift_blue_block_table",
+"ins": "lift the red block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 429,
+"task": "push_red_block_left",
+"ins": "toggle the button to turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 430,
+"task": "push_red_block_left",
+"ins": "toggle the button to turn off the green light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 431,
+"task": "push_red_block_left",
+"ins": "turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 434,
+"task": "lift_red_block_table",
+"ins": "turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 435,
+"task": "lift_red_block_table",
+"ins": "toggle the button to turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 436,
+"task": "lift_red_block_table",
+"ins": "toggle the button to turn off the green light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 437,
+"task": "push_red_block_left",
+"ins": "toggle the button to turn off the green light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 438,
+"task": "lift_red_block_table",
+"ins": "push down the button to turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 439,
+"task": "lift_red_block_table",
+"ins": "toggle the button to turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 441,
+"task": "lift_red_block_table",
+"ins": "turn off the led light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 443,
+"task": "lift_red_block_table",
+"ins": "toggle the button to turn off the green light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 458,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 459,
+"task": "stack_block",
+"ins": "stack blocks on top of each other",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 460,
+"task": "stack_block",
+"ins": "place the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 461,
+"task": "stack_block",
+"ins": "place the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 462,
+"task": "stack_block",
+"ins": "place the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 463,
+"task": "stack_block",
+"ins": "place the grasped block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 464,
+"task": "stack_block",
+"ins": "stack the object on top of another object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 465,
+"task": "stack_block",
+"ins": "put the grasped block on top of a block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 466,
+"task": "stack_block",
+"ins": "place the grasped block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 467,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 468,
+"task": "stack_block",
+"ins": "place the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 469,
+"task": "stack_block",
+"ins": "place the grasped block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 470,
+"task": "stack_block",
+"ins": "put the grasped block on top of a block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 471,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 472,
+"task": "unstack_block",
+"ins": "collapse the stacked blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 473,
+"task": "stack_block",
+"ins": "stack the object on top of another object",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 474,
+"task": "unstack_block",
+"ins": "unstack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 475,
+"task": "stack_block",
+"ins": "place the grasped block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 476,
+"task": "stack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 477,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 478,
+"task": "unstack_block",
+"ins": "collapse the stacked blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 479,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 481,
+"task": "stack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 485,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 494,
+"task": "stack_block",
+"ins": "stack blocks on top of each other",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 496,
+"task": "stack_block",
+"ins": "stack the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 499,
+"task": "stack_block",
+"ins": "stack the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 500,
+"task": "stack_block",
+"ins": "place the grasped block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 501,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 502,
+"task": "stack_block",
+"ins": "stack the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 503,
+"task": "unstack_block",
+"ins": "put the grasped block on top of a block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 504,
+"task": "stack_block",
+"ins": "put the grasped block on top of a block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 505,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 506,
+"task": "stack_block",
+"ins": "stack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 507,
+"task": "unstack_block",
+"ins": "take off the block that is on top of the other one",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 508,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 509,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 510,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 511,
+"task": "unstack_block",
+"ins": "collapse the stacked blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 512,
+"task": "stack_block",
+"ins": "put the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 513,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 514,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 515,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 516,
+"task": "unstack_block",
+"ins": "unstack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 517,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 518,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 520,
+"task": "stack_block",
+"ins": "put the grasped block on top of a block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 521,
+"task": "stack_block",
+"ins": "stack the block on top of another block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 523,
+"task": "unstack_block",
+"ins": "collapse the stacked blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 526,
+"task": "stack_block",
+"ins": "stack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 528,
+"task": "unstack_block",
+"ins": "unstack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 534,
+"task": "lift_blue_block_table",
+"ins": "rotate the pink block 90 degrees to the left",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 571,
+"task": "lift_pink_block_table",
+"ins": "turn off the yellow light",
+"vis": [
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 573,
+"task": "lift_red_block_drawer",
+"ins": "turn off the yellow light",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 577,
+"task": "lift_pink_block_table",
+"ins": "toggle the light switch to turn off the light bulb",
+"vis": [
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 578,
+"task": "lift_blue_block_slider",
+"ins": "toggle the light switch to turn off the light bulb",
+"vis": [
+"pink",
+"red"
+],
+"kind": "instruction doesn't match task"
+},
+{
+"i": 599,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 634,
+"task": "lift_red_block_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 636,
+"task": "lift_red_block_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 637,
+"task": "lift_red_block_drawer",
+"ins": "sweep the block into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 639,
+"task": "lift_red_block_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 640,
+"task": "lift_red_block_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 641,
+"task": "lift_red_block_drawer",
+"ins": "push the object into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 642,
+"task": "lift_red_block_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 645,
+"task": "lift_red_block_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 646,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 647,
+"task": "lift_red_block_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 648,
+"task": "unstack_block",
+"ins": "unstack the blocks",
+"vis": [
+"blue",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 649,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 650,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 651,
+"task": "lift_red_block_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named (task has one)"
+},
+{
+"i": 652,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 653,
+"task": "unstack_block",
+"ins": "take off the stacked block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 654,
+"task": "unstack_block",
+"ins": "go to the tower of blocks and take off the top one",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 655,
+"task": "unstack_block",
+"ins": "collapse the stacked blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 656,
+"task": "unstack_block",
+"ins": "unstack the blocks",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 657,
+"task": "unstack_block",
+"ins": "remove the top block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 658,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 659,
+"task": "place_in_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 660,
+"task": "place_in_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 661,
+"task": "unstack_block",
+"ins": "remove a block from the stack",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "no colour named"
+},
+{
+"i": 721,
+"task": "push_pink_block_left",
+"ins": "rotate the blue block towards the right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 727,
+"task": "push_pink_block_left",
+"ins": "grasp the blue block and rotate it right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 728,
+"task": "push_pink_block_left",
+"ins": "grasp the blue block and rotate it right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 729,
+"task": "push_pink_block_left",
+"ins": "grasp the blue block, then turn it right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 730,
+"task": "push_pink_block_left",
+"ins": "take the blue block and rotate it right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 731,
+"task": "push_pink_block_left",
+"ins": "grasp the blue block, then turn it right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 739,
+"task": "push_pink_block_left",
+"ins": "rotate the blue block towards the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 740,
+"task": "push_pink_block_left",
+"ins": "take the blue block and turn it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 742,
+"task": "push_pink_block_left",
+"ins": "take the blue block and turn it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 743,
+"task": "push_pink_block_left",
+"ins": "grasp the blue block and rotate it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 747,
+"task": "push_pink_block_left",
+"ins": "rotate the blue block to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 769,
+"task": "push_into_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 771,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 772,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 773,
+"task": "push_into_drawer",
+"ins": "push the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 775,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 776,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 777,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 778,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 779,
+"task": "push_into_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 780,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 781,
+"task": "push_into_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 782,
+"task": "push_into_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 783,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 784,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 785,
+"task": "push_into_drawer",
+"ins": "push the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 787,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 788,
+"task": "push_into_drawer",
+"ins": "sweep the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 789,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 790,
+"task": "push_into_drawer",
+"ins": "sweep the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 791,
+"task": "push_into_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 792,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue"
+],
+"kind": "no colour named"
+},
+{
+"i": 793,
+"task": "push_into_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 794,
+"task": "push_into_drawer",
+"ins": "sweep the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 795,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 796,
+"task": "push_into_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 797,
+"task": "push_into_drawer",
+"ins": "push the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 798,
+"task": "push_into_drawer",
+"ins": "push the object that it falls into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 799,
+"task": "push_into_drawer",
+"ins": "slide the object into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 800,
+"task": "push_into_drawer",
+"ins": "push the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 803,
+"task": "push_red_block_left",
+"ins": "rotate the pink block 90 degrees to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 804,
+"task": "push_red_block_left",
+"ins": "rotate the pink block 90 degrees to the right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 805,
+"task": "push_into_drawer",
+"ins": "slide the block into the drawer",
+"vis": [
+"blue",
+"pink"
+],
+"kind": "no colour named"
+},
+{
+"i": 808,
+"task": "push_red_block_left",
+"ins": "grasp the pink block, then turn it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 812,
+"task": "push_red_block_left",
+"ins": "grasp the pink block and turn it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 815,
+"task": "push_red_block_left",
+"ins": "grasp the pink block and turn it right",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 825,
+"task": "push_red_block_left",
+"ins": "rotate right the pink block",
+"vis": [
+"blue",
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 858,
+"task": "push_pink_block_right",
+"ins": "sweep the blue block to the right",
+"vis": [
+"blue"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 1004,
+"task": "push_blue_block_left",
+"ins": "slide right the red block",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 1008,
+"task": "push_blue_block_left",
+"ins": "go push the red block to the right",
+"vis": [
+"blue",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 1039,
+"task": "push_blue_block_left",
+"ins": "sweep the pink block to the right",
+"vis": [
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+},
+{
+"i": 1060,
+"task": "push_blue_block_right",
+"ins": "go push the pink block to the right",
+"vis": [
+"pink",
+"red"
+],
+"kind": "wrong colour named"
+}
+]

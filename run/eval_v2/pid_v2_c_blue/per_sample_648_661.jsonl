@@ -1,0 +1,13 @@
+{"hf_row": 648, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 649, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 650, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 651, "hf_id": "episode_0_atomic_0647", "task": "push_into_drawer", "instruction_used": "push the object that it falls into the drawer", "calvin_ann": "turn the red block left", "start_frame": 5345, "end_frame": 5378, "success": true, "skipped": false, "steps_used": 34}
+{"hf_row": 652, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 653, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 654, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 655, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 656, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 657, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 658, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 659, "hf_id": "episode_0_atomic_0662", "task": "push_into_drawer", "instruction_used": "push the object that it falls into the drawer", "calvin_ann": "grasp the red block and lift it up", "start_frame": 6386, "end_frame": 6429, "success": true, "skipped": false, "steps_used": 41}
+{"hf_row": 660, "hf_id": "episode_0_atomic_0661", "task": "push_into_drawer", "instruction_used": "sweep the object into the drawer", "calvin_ann": "grasp the red block and lift it up", "start_frame": 6384, "end_frame": 6430, "success": false, "skipped": false, "steps_used": 360}

@@ -1,0 +1,9 @@
+{
+  "method_name": "sge_goal_union_gtmf",
+  "row_start": 0,
+  "row_end": 135,
+  "evaluated": 135,
+  "skipped": 0,
+  "success_count": 104,
+  "shard_success_rate": 0.7703703703703704
+}

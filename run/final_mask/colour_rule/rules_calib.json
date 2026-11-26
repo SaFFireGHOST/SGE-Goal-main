@@ -1,0 +1,35 @@
+{
+ "n": 1082,
+ "rates": {
+  "random visible block": {
+   "valid": 63.5
+  },
+  "nearest gripper": {
+   "valid": 61.7,
+   "invalid": 38.3
+  },
+  "nearest gripper, not in drawer": {
+   "valid": 75.4,
+   "invalid": 24.6
+  },
+  "nearest gripper, not in drawer/held": {
+   "valid": 89.4,
+   "none": 0.6,
+   "invalid": 10.0
+  },
+  "nearest gripper, not in drawer/held/stacked (chosen)": {
+   "valid": 96.8,
+   "none": 0.6,
+   "invalid": 2.6
+  },
+  "nearest drawer, not in drawer/held/stacked": {
+   "valid": 98.2,
+   "none": 0.6,
+   "invalid": 1.2
+  },
+  "largest visible block": {
+   "valid": 53.2,
+   "invalid": 46.8
+  }
+ }
+}

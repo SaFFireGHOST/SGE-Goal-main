@@ -1,0 +1,1 @@
+{"hf_row": 202, "hf_id": "episode_0_atomic_0201", "task": "push_into_drawer", "instruction_used": "put the block in the drawer", "calvin_ann": "push the object into the drawer", "start_frame": 14248, "end_frame": 14312, "success": false, "skipped": false, "steps_used": 360}

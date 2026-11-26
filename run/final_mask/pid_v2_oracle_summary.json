@@ -1,0 +1,74 @@
+{
+ "all": {
+  "pid_v2_oracle": [
+   29,
+   43
+  ],
+  "sge_goal_union_mfpred": [
+   16,
+   43
+  ],
+  "sge_goal_union_gtmf": [
+   39,
+   43
+  ],
+  "ground_truth": [
+   43,
+   43
+  ]
+ },
+ "red": {
+  "pid_v2_oracle": [
+   12,
+   12
+  ],
+  "sge_goal_union_mfpred": [
+   12,
+   12
+  ],
+  "sge_goal_union_gtmf": [
+   12,
+   12
+  ],
+  "ground_truth": [
+   12,
+   12
+  ]
+ },
+ "blue": {
+  "pid_v2_oracle": [
+   7,
+   16
+  ],
+  "sge_goal_union_mfpred": [
+   4,
+   16
+  ],
+  "sge_goal_union_gtmf": [
+   12,
+   16
+  ],
+  "ground_truth": [
+   16,
+   16
+  ]
+ },
+ "pink": {
+  "pid_v2_oracle": [
+   10,
+   15
+  ],
+  "sge_goal_union_mfpred": [
+   0,
+   15
+  ],
+  "sge_goal_union_gtmf": [
+   15,
+   15
+  ],
+  "ground_truth": [
+   15,
+   15
+  ]
+ }
+}

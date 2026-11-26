@@ -1,0 +1,2885 @@
+{
+  "max_gap": 200,
+  "num_clusters": 99,
+  "chain_skeletons": [
+    {
+      "chain_id": 0,
+      "length": 22,
+      "clusters": [
+        {
+          "cluster_idx": 0,
+          "task": "open_drawer",
+          "start_frame": 38,
+          "end_frame": 116,
+          "hf_rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16
+          ]
+        },
+        {
+          "cluster_idx": 1,
+          "task": "turn_on_led",
+          "start_frame": 148,
+          "end_frame": 226,
+          "hf_rows": [
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            37
+          ]
+        },
+        {
+          "cluster_idx": 2,
+          "task": "lift_blue_block_slider",
+          "start_frame": 263,
+          "end_frame": 341,
+          "hf_rows": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40,
+            44,
+            47,
+            51,
+            53
+          ]
+        },
+        {
+          "cluster_idx": 3,
+          "task": "move_slider_left",
+          "start_frame": 372,
+          "end_frame": 450,
+          "hf_rows": [
+            41,
+            42,
+            43,
+            45,
+            46,
+            48,
+            49,
+            50,
+            52,
+            54,
+            55,
+            56,
+            57,
+            60,
+            61
+          ]
+        },
+        {
+          "cluster_idx": 4,
+          "task": "lift_red_block_slider",
+          "start_frame": 473,
+          "end_frame": 551,
+          "hf_rows": [
+            58,
+            59,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74
+          ]
+        },
+        {
+          "cluster_idx": 6,
+          "task": "close_drawer",
+          "start_frame": 598,
+          "end_frame": 676,
+          "hf_rows": [
+            87,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            98,
+            99,
+            100,
+            101,
+            103,
+            104,
+            105
+          ]
+        },
+        {
+          "cluster_idx": 7,
+          "task": "lift_pink_block_table",
+          "start_frame": 750,
+          "end_frame": 828,
+          "hf_rows": [
+            102,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            120
+          ]
+        },
+        {
+          "cluster_idx": 9,
+          "task": "turn_on_lightbulb",
+          "start_frame": 850,
+          "end_frame": 908,
+          "hf_rows": [
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            143,
+            144,
+            145,
+            147,
+            148,
+            150,
+            151
+          ]
+        },
+        {
+          "cluster_idx": 11,
+          "task": "lift_blue_block_table",
+          "start_frame": 977,
+          "end_frame": 1055,
+          "hf_rows": [
+            164,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            179,
+            180,
+            181
+          ]
+        },
+        {
+          "cluster_idx": 12,
+          "task": "open_drawer",
+          "start_frame": 1141,
+          "end_frame": 1230,
+          "hf_rows": [
+            177,
+            178,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            196,
+            197
+          ]
+        },
+        {
+          "cluster_idx": 13,
+          "task": "push_into_drawer",
+          "start_frame": 1260,
+          "end_frame": 1324,
+          "hf_rows": [
+            194
+          ]
+        },
+        {
+          "cluster_idx": 15,
+          "task": "lift_pink_block_slider",
+          "start_frame": 1334,
+          "end_frame": 1412,
+          "hf_rows": [
+            208,
+            210,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224
+          ]
+        },
+        {
+          "cluster_idx": 17,
+          "task": "turn_off_lightbulb",
+          "start_frame": 1481,
+          "end_frame": 1559,
+          "hf_rows": [
+            232,
+            233,
+            234,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ]
+        },
+        {
+          "cluster_idx": 18,
+          "task": "move_slider_right",
+          "start_frame": 1596,
+          "end_frame": 1674,
+          "hf_rows": [
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            261,
+            263,
+            264
+          ]
+        },
+        {
+          "cluster_idx": 19,
+          "task": "close_drawer",
+          "start_frame": 1708,
+          "end_frame": 1786,
+          "hf_rows": [
+            259,
+            262,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277
+          ]
+        },
+        {
+          "cluster_idx": 21,
+          "task": "move_slider_left",
+          "start_frame": 1869,
+          "end_frame": 1947,
+          "hf_rows": [
+            287,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            305,
+            307,
+            316,
+            321
+          ]
+        },
+        {
+          "cluster_idx": 22,
+          "task": "turn_on_lightbulb",
+          "start_frame": 1958,
+          "end_frame": 2034,
+          "hf_rows": [
+            304,
+            306,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            317,
+            323,
+            324,
+            326,
+            327
+          ]
+        },
+        {
+          "cluster_idx": 23,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 2135,
+          "end_frame": 2213,
+          "hf_rows": [
+            318,
+            319,
+            320,
+            322,
+            325,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            339
+          ]
+        },
+        {
+          "cluster_idx": 25,
+          "task": "lift_red_block_drawer",
+          "start_frame": 2254,
+          "end_frame": 2332,
+          "hf_rows": [
+            352,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            366,
+            371,
+            372
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 1,
+      "length": 17,
+      "clusters": [
+        {
+          "cluster_idx": 5,
+          "task": "place_in_drawer",
+          "start_frame": 536,
+          "end_frame": 614,
+          "hf_rows": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88,
+            89,
+            97
+          ]
+        },
+        {
+          "cluster_idx": 7,
+          "task": "lift_pink_block_table",
+          "start_frame": 750,
+          "end_frame": 828,
+          "hf_rows": [
+            102,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            120
+          ]
+        },
+        {
+          "cluster_idx": 9,
+          "task": "turn_on_lightbulb",
+          "start_frame": 850,
+          "end_frame": 908,
+          "hf_rows": [
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            143,
+            144,
+            145,
+            147,
+            148,
+            150,
+            151
+          ]
+        },
+        {
+          "cluster_idx": 11,
+          "task": "lift_blue_block_table",
+          "start_frame": 977,
+          "end_frame": 1055,
+          "hf_rows": [
+            164,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            179,
+            180,
+            181
+          ]
+        },
+        {
+          "cluster_idx": 12,
+          "task": "open_drawer",
+          "start_frame": 1141,
+          "end_frame": 1230,
+          "hf_rows": [
+            177,
+            178,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            196,
+            197
+          ]
+        },
+        {
+          "cluster_idx": 13,
+          "task": "push_into_drawer",
+          "start_frame": 1260,
+          "end_frame": 1324,
+          "hf_rows": [
+            194
+          ]
+        },
+        {
+          "cluster_idx": 15,
+          "task": "lift_pink_block_slider",
+          "start_frame": 1334,
+          "end_frame": 1412,
+          "hf_rows": [
+            208,
+            210,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224
+          ]
+        },
+        {
+          "cluster_idx": 17,
+          "task": "turn_off_lightbulb",
+          "start_frame": 1481,
+          "end_frame": 1559,
+          "hf_rows": [
+            232,
+            233,
+            234,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ]
+        },
+        {
+          "cluster_idx": 18,
+          "task": "move_slider_right",
+          "start_frame": 1596,
+          "end_frame": 1674,
+          "hf_rows": [
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            261,
+            263,
+            264
+          ]
+        },
+        {
+          "cluster_idx": 19,
+          "task": "close_drawer",
+          "start_frame": 1708,
+          "end_frame": 1786,
+          "hf_rows": [
+            259,
+            262,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277
+          ]
+        },
+        {
+          "cluster_idx": 21,
+          "task": "move_slider_left",
+          "start_frame": 1869,
+          "end_frame": 1947,
+          "hf_rows": [
+            287,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            305,
+            307,
+            316,
+            321
+          ]
+        },
+        {
+          "cluster_idx": 22,
+          "task": "turn_on_lightbulb",
+          "start_frame": 1958,
+          "end_frame": 2034,
+          "hf_rows": [
+            304,
+            306,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            317,
+            323,
+            324,
+            326,
+            327
+          ]
+        },
+        {
+          "cluster_idx": 23,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 2135,
+          "end_frame": 2213,
+          "hf_rows": [
+            318,
+            319,
+            320,
+            322,
+            325,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            339
+          ]
+        },
+        {
+          "cluster_idx": 25,
+          "task": "lift_red_block_drawer",
+          "start_frame": 2254,
+          "end_frame": 2332,
+          "hf_rows": [
+            352,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            366,
+            371,
+            372
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 2,
+      "length": 15,
+      "clusters": [
+        {
+          "cluster_idx": 8,
+          "task": "place_in_slider",
+          "start_frame": 809,
+          "end_frame": 865,
+          "hf_rows": [
+            119,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            142
+          ]
+        },
+        {
+          "cluster_idx": 10,
+          "task": "turn_off_led",
+          "start_frame": 901,
+          "end_frame": 979,
+          "hf_rows": [
+            146,
+            149,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            165
+          ]
+        },
+        {
+          "cluster_idx": 12,
+          "task": "open_drawer",
+          "start_frame": 1141,
+          "end_frame": 1230,
+          "hf_rows": [
+            177,
+            178,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            196,
+            197
+          ]
+        },
+        {
+          "cluster_idx": 13,
+          "task": "push_into_drawer",
+          "start_frame": 1260,
+          "end_frame": 1324,
+          "hf_rows": [
+            194
+          ]
+        },
+        {
+          "cluster_idx": 15,
+          "task": "lift_pink_block_slider",
+          "start_frame": 1334,
+          "end_frame": 1412,
+          "hf_rows": [
+            208,
+            210,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224
+          ]
+        },
+        {
+          "cluster_idx": 17,
+          "task": "turn_off_lightbulb",
+          "start_frame": 1481,
+          "end_frame": 1559,
+          "hf_rows": [
+            232,
+            233,
+            234,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ]
+        },
+        {
+          "cluster_idx": 18,
+          "task": "move_slider_right",
+          "start_frame": 1596,
+          "end_frame": 1674,
+          "hf_rows": [
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            261,
+            263,
+            264
+          ]
+        },
+        {
+          "cluster_idx": 19,
+          "task": "close_drawer",
+          "start_frame": 1708,
+          "end_frame": 1786,
+          "hf_rows": [
+            259,
+            262,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277
+          ]
+        },
+        {
+          "cluster_idx": 21,
+          "task": "move_slider_left",
+          "start_frame": 1869,
+          "end_frame": 1947,
+          "hf_rows": [
+            287,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            305,
+            307,
+            316,
+            321
+          ]
+        },
+        {
+          "cluster_idx": 22,
+          "task": "turn_on_lightbulb",
+          "start_frame": 1958,
+          "end_frame": 2034,
+          "hf_rows": [
+            304,
+            306,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            317,
+            323,
+            324,
+            326,
+            327
+          ]
+        },
+        {
+          "cluster_idx": 23,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 2135,
+          "end_frame": 2213,
+          "hf_rows": [
+            318,
+            319,
+            320,
+            322,
+            325,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            339
+          ]
+        },
+        {
+          "cluster_idx": 25,
+          "task": "lift_red_block_drawer",
+          "start_frame": 2254,
+          "end_frame": 2332,
+          "hf_rows": [
+            352,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            366,
+            371,
+            372
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 3,
+      "length": 12,
+      "clusters": [
+        {
+          "cluster_idx": 14,
+          "task": "place_in_drawer",
+          "start_frame": 1284,
+          "end_frame": 1334,
+          "hf_rows": [
+            195,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            209,
+            211
+          ]
+        },
+        {
+          "cluster_idx": 16,
+          "task": "place_in_drawer",
+          "start_frame": 1390,
+          "end_frame": 1457,
+          "hf_rows": [
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            235
+          ]
+        },
+        {
+          "cluster_idx": 17,
+          "task": "turn_off_lightbulb",
+          "start_frame": 1481,
+          "end_frame": 1559,
+          "hf_rows": [
+            232,
+            233,
+            234,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ]
+        },
+        {
+          "cluster_idx": 18,
+          "task": "move_slider_right",
+          "start_frame": 1596,
+          "end_frame": 1674,
+          "hf_rows": [
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            260,
+            261,
+            263,
+            264
+          ]
+        },
+        {
+          "cluster_idx": 19,
+          "task": "close_drawer",
+          "start_frame": 1708,
+          "end_frame": 1786,
+          "hf_rows": [
+            259,
+            262,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277
+          ]
+        },
+        {
+          "cluster_idx": 21,
+          "task": "move_slider_left",
+          "start_frame": 1869,
+          "end_frame": 1947,
+          "hf_rows": [
+            287,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            305,
+            307,
+            316,
+            321
+          ]
+        },
+        {
+          "cluster_idx": 22,
+          "task": "turn_on_lightbulb",
+          "start_frame": 1958,
+          "end_frame": 2034,
+          "hf_rows": [
+            304,
+            306,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            317,
+            323,
+            324,
+            326,
+            327
+          ]
+        },
+        {
+          "cluster_idx": 23,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 2135,
+          "end_frame": 2213,
+          "hf_rows": [
+            318,
+            319,
+            320,
+            322,
+            325,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            339
+          ]
+        },
+        {
+          "cluster_idx": 25,
+          "task": "lift_red_block_drawer",
+          "start_frame": 2254,
+          "end_frame": 2332,
+          "hf_rows": [
+            352,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            366,
+            371,
+            372
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 4,
+      "length": 8,
+      "clusters": [
+        {
+          "cluster_idx": 20,
+          "task": "turn_on_led",
+          "start_frame": 1771,
+          "end_frame": 1849,
+          "hf_rows": [
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293
+          ]
+        },
+        {
+          "cluster_idx": 21,
+          "task": "move_slider_left",
+          "start_frame": 1869,
+          "end_frame": 1947,
+          "hf_rows": [
+            287,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            305,
+            307,
+            316,
+            321
+          ]
+        },
+        {
+          "cluster_idx": 22,
+          "task": "turn_on_lightbulb",
+          "start_frame": 1958,
+          "end_frame": 2034,
+          "hf_rows": [
+            304,
+            306,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            317,
+            323,
+            324,
+            326,
+            327
+          ]
+        },
+        {
+          "cluster_idx": 23,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 2135,
+          "end_frame": 2213,
+          "hf_rows": [
+            318,
+            319,
+            320,
+            322,
+            325,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            339
+          ]
+        },
+        {
+          "cluster_idx": 25,
+          "task": "lift_red_block_drawer",
+          "start_frame": 2254,
+          "end_frame": 2332,
+          "hf_rows": [
+            352,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            366,
+            371,
+            372
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 5,
+      "length": 4,
+      "clusters": [
+        {
+          "cluster_idx": 24,
+          "task": "place_in_slider",
+          "start_frame": 2190,
+          "end_frame": 2266,
+          "hf_rows": [
+            337,
+            338,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            353
+          ]
+        },
+        {
+          "cluster_idx": 26,
+          "task": "push_red_block_right",
+          "start_frame": 2351,
+          "end_frame": 2429,
+          "hf_rows": [
+            365,
+            367,
+            368,
+            369,
+            370,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            386
+          ]
+        },
+        {
+          "cluster_idx": 27,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 2625,
+          "end_frame": 2703,
+          "hf_rows": [
+            382,
+            383,
+            384,
+            385,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            398
+          ]
+        },
+        {
+          "cluster_idx": 28,
+          "task": "lift_red_block_table",
+          "start_frame": 2777,
+          "end_frame": 2855,
+          "hf_rows": [
+            397,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            409,
+            411,
+            413,
+            418,
+            419,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 6,
+      "length": 10,
+      "clusters": [
+        {
+          "cluster_idx": 29,
+          "task": "push_red_block_left",
+          "start_frame": 2803,
+          "end_frame": 2875,
+          "hf_rows": [
+            407,
+            408,
+            412,
+            432
+          ]
+        },
+        {
+          "cluster_idx": 30,
+          "task": "rotate_pink_block_left",
+          "start_frame": 3060,
+          "end_frame": 3136,
+          "hf_rows": [
+            410,
+            414,
+            415,
+            416,
+            417,
+            420,
+            421,
+            422,
+            423,
+            424,
+            433
+          ]
+        },
+        {
+          "cluster_idx": 32,
+          "task": "lift_red_block_table",
+          "start_frame": 3180,
+          "end_frame": 3237,
+          "hf_rows": [
+            442,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457
+          ]
+        },
+        {
+          "cluster_idx": 34,
+          "task": "unstack_block",
+          "start_frame": 3265,
+          "end_frame": 3312,
+          "hf_rows": [
+            471,
+            472,
+            474,
+            476,
+            477,
+            478,
+            479,
+            481,
+            485
+          ]
+        },
+        {
+          "cluster_idx": 36,
+          "task": "stack_block",
+          "start_frame": 3351,
+          "end_frame": 3409,
+          "hf_rows": [
+            494,
+            496,
+            499,
+            500,
+            501,
+            502,
+            503,
+            504,
+            506,
+            509,
+            510,
+            512,
+            520,
+            521,
+            526
+          ]
+        },
+        {
+          "cluster_idx": 38,
+          "task": "lift_pink_block_table",
+          "start_frame": 3475,
+          "end_frame": 3553,
+          "hf_rows": [
+            519,
+            522,
+            524,
+            525,
+            527,
+            529,
+            530,
+            531,
+            533,
+            535,
+            542,
+            550,
+            551,
+            597,
+            598
+          ]
+        },
+        {
+          "cluster_idx": 40,
+          "task": "move_slider_right",
+          "start_frame": 3560,
+          "end_frame": 3638,
+          "hf_rows": [
+            538,
+            540,
+            541,
+            543,
+            544,
+            545,
+            546,
+            548,
+            549,
+            552,
+            553,
+            554,
+            555,
+            566,
+            570
+          ]
+        },
+        {
+          "cluster_idx": 41,
+          "task": "lift_blue_block_table",
+          "start_frame": 3643,
+          "end_frame": 3721,
+          "hf_rows": [
+            556,
+            557,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            568,
+            569,
+            572,
+            576,
+            581
+          ]
+        },
+        {
+          "cluster_idx": 42,
+          "task": "push_pink_block_left",
+          "start_frame": 3798,
+          "end_frame": 3845,
+          "hf_rows": [
+            567
+          ]
+        },
+        {
+          "cluster_idx": 43,
+          "task": "turn_off_lightbulb",
+          "start_frame": 3972,
+          "end_frame": 3979,
+          "hf_rows": [
+            573
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 7,
+      "length": 9,
+      "clusters": [
+        {
+          "cluster_idx": 31,
+          "task": "turn_off_led",
+          "start_frame": 3113,
+          "end_frame": 3191,
+          "hf_rows": [
+            425,
+            427,
+            428,
+            429,
+            430,
+            431,
+            434,
+            435,
+            436,
+            437,
+            438,
+            439,
+            440,
+            441,
+            443
+          ]
+        },
+        {
+          "cluster_idx": 33,
+          "task": "stack_block",
+          "start_frame": 3215,
+          "end_frame": 3280,
+          "hf_rows": [
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            473,
+            475
+          ]
+        },
+        {
+          "cluster_idx": 35,
+          "task": "lift_blue_block_slider",
+          "start_frame": 3294,
+          "end_frame": 3372,
+          "hf_rows": [
+            480,
+            482,
+            483,
+            484,
+            486,
+            487,
+            488,
+            489,
+            490,
+            491,
+            492,
+            493,
+            495,
+            497,
+            498
+          ]
+        },
+        {
+          "cluster_idx": 37,
+          "task": "unstack_block",
+          "start_frame": 3394,
+          "end_frame": 3446,
+          "hf_rows": [
+            505,
+            507,
+            508,
+            511,
+            513,
+            514,
+            515,
+            516,
+            517,
+            518,
+            523,
+            528,
+            599
+          ]
+        },
+        {
+          "cluster_idx": 38,
+          "task": "lift_pink_block_table",
+          "start_frame": 3475,
+          "end_frame": 3553,
+          "hf_rows": [
+            519,
+            522,
+            524,
+            525,
+            527,
+            529,
+            530,
+            531,
+            533,
+            535,
+            542,
+            550,
+            551,
+            597,
+            598
+          ]
+        },
+        {
+          "cluster_idx": 40,
+          "task": "move_slider_right",
+          "start_frame": 3560,
+          "end_frame": 3638,
+          "hf_rows": [
+            538,
+            540,
+            541,
+            543,
+            544,
+            545,
+            546,
+            548,
+            549,
+            552,
+            553,
+            554,
+            555,
+            566,
+            570
+          ]
+        },
+        {
+          "cluster_idx": 41,
+          "task": "lift_blue_block_table",
+          "start_frame": 3643,
+          "end_frame": 3721,
+          "hf_rows": [
+            556,
+            557,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            568,
+            569,
+            572,
+            576,
+            581
+          ]
+        },
+        {
+          "cluster_idx": 42,
+          "task": "push_pink_block_left",
+          "start_frame": 3798,
+          "end_frame": 3845,
+          "hf_rows": [
+            567
+          ]
+        },
+        {
+          "cluster_idx": 43,
+          "task": "turn_off_lightbulb",
+          "start_frame": 3972,
+          "end_frame": 3979,
+          "hf_rows": [
+            573
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 8,
+      "length": 4,
+      "clusters": [
+        {
+          "cluster_idx": 39,
+          "task": "rotate_pink_block_left",
+          "start_frame": 3505,
+          "end_frame": 3578,
+          "hf_rows": [
+            532,
+            534,
+            536,
+            537,
+            539,
+            547
+          ]
+        },
+        {
+          "cluster_idx": 41,
+          "task": "lift_blue_block_table",
+          "start_frame": 3643,
+          "end_frame": 3721,
+          "hf_rows": [
+            556,
+            557,
+            558,
+            559,
+            560,
+            561,
+            562,
+            563,
+            564,
+            565,
+            568,
+            569,
+            572,
+            576,
+            581
+          ]
+        },
+        {
+          "cluster_idx": 42,
+          "task": "push_pink_block_left",
+          "start_frame": 3798,
+          "end_frame": 3845,
+          "hf_rows": [
+            567
+          ]
+        },
+        {
+          "cluster_idx": 43,
+          "task": "turn_off_lightbulb",
+          "start_frame": 3972,
+          "end_frame": 3979,
+          "hf_rows": [
+            573
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 9,
+      "length": 3,
+      "clusters": [
+        {
+          "cluster_idx": 47,
+          "task": "lift_blue_block_drawer",
+          "start_frame": 5141,
+          "end_frame": 5219,
+          "hf_rows": [
+            602,
+            603,
+            604,
+            605,
+            608,
+            609,
+            610,
+            612,
+            614,
+            616,
+            620,
+            623,
+            627,
+            633,
+            643
+          ]
+        },
+        {
+          "cluster_idx": 48,
+          "task": "lift_red_block_drawer",
+          "start_frame": 5238,
+          "end_frame": 5316,
+          "hf_rows": [
+            613,
+            615,
+            618,
+            619,
+            621,
+            624,
+            625,
+            626,
+            628,
+            629,
+            630,
+            631,
+            632,
+            638,
+            644
+          ]
+        },
+        {
+          "cluster_idx": 50,
+          "task": "push_into_drawer",
+          "start_frame": 5332,
+          "end_frame": 5384,
+          "hf_rows": [
+            634,
+            636,
+            637,
+            639,
+            640,
+            641,
+            642,
+            645,
+            647,
+            651
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 10,
+      "length": 7,
+      "clusters": [
+        {
+          "cluster_idx": 53,
+          "task": "lift_pink_block_drawer",
+          "start_frame": 7745,
+          "end_frame": 7823,
+          "hf_rows": [
+            662,
+            663,
+            664,
+            665,
+            666,
+            667,
+            668,
+            669,
+            670,
+            671,
+            672,
+            673,
+            674,
+            677,
+            678
+          ]
+        },
+        {
+          "cluster_idx": 54,
+          "task": "rotate_pink_block_right",
+          "start_frame": 8009,
+          "end_frame": 8084,
+          "hf_rows": [
+            675,
+            676,
+            679,
+            680,
+            681,
+            682,
+            683,
+            684,
+            686
+          ]
+        },
+        {
+          "cluster_idx": 55,
+          "task": "rotate_red_block_left",
+          "start_frame": 8128,
+          "end_frame": 8206,
+          "hf_rows": [
+            685,
+            687,
+            688,
+            689,
+            690,
+            691,
+            692,
+            693,
+            694,
+            695,
+            696,
+            697,
+            698,
+            699
+          ]
+        },
+        {
+          "cluster_idx": 56,
+          "task": "rotate_red_block_left",
+          "start_frame": 8221,
+          "end_frame": 8298,
+          "hf_rows": [
+            700,
+            701,
+            702,
+            703,
+            704,
+            705,
+            708,
+            709,
+            710,
+            713,
+            722,
+            725
+          ]
+        },
+        {
+          "cluster_idx": 57,
+          "task": "rotate_red_block_right",
+          "start_frame": 8319,
+          "end_frame": 8393,
+          "hf_rows": [
+            706,
+            707,
+            711,
+            712,
+            714,
+            716,
+            718
+          ]
+        },
+        {
+          "cluster_idx": 58,
+          "task": "rotate_blue_block_right",
+          "start_frame": 8422,
+          "end_frame": 8499,
+          "hf_rows": [
+            715,
+            717,
+            719,
+            720,
+            721,
+            723,
+            724,
+            726,
+            727,
+            728,
+            729,
+            730,
+            731,
+            735
+          ]
+        },
+        {
+          "cluster_idx": 59,
+          "task": "rotate_blue_block_right",
+          "start_frame": 8512,
+          "end_frame": 8590,
+          "hf_rows": [
+            732,
+            733,
+            734,
+            736,
+            737,
+            738,
+            739,
+            740,
+            741,
+            742,
+            743,
+            744,
+            746,
+            747
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 11,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 64,
+          "task": "rotate_red_block_right",
+          "start_frame": 13005,
+          "end_frame": 13064,
+          "hf_rows": [
+            801,
+            802,
+            807,
+            809,
+            810,
+            817,
+            823
+          ]
+        },
+        {
+          "cluster_idx": 65,
+          "task": "rotate_pink_block_right",
+          "start_frame": 13112,
+          "end_frame": 13190,
+          "hf_rows": [
+            803,
+            804,
+            806,
+            808,
+            811,
+            812,
+            813,
+            814,
+            815,
+            818,
+            819,
+            822,
+            825,
+            826
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 12,
+      "length": 3,
+      "clusters": [
+        {
+          "cluster_idx": 67,
+          "task": "push_blue_block_right",
+          "start_frame": 18498,
+          "end_frame": 18562,
+          "hf_rows": [
+            858
+          ]
+        },
+        {
+          "cluster_idx": 68,
+          "task": "rotate_blue_block_left",
+          "start_frame": 18710,
+          "end_frame": 18786,
+          "hf_rows": [
+            833,
+            834,
+            836,
+            839,
+            840,
+            844,
+            845,
+            846,
+            849,
+            853,
+            861,
+            886
+          ]
+        },
+        {
+          "cluster_idx": 69,
+          "task": "rotate_blue_block_right",
+          "start_frame": 18801,
+          "end_frame": 18872,
+          "hf_rows": [
+            842,
+            847,
+            848,
+            850,
+            851,
+            856,
+            877,
+            897
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 13,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 70,
+          "task": "push_pink_block_left",
+          "start_frame": 19971,
+          "end_frame": 20049,
+          "hf_rows": [
+            852,
+            854,
+            855,
+            857,
+            859,
+            860,
+            862,
+            863,
+            864,
+            865,
+            866,
+            868,
+            879,
+            894,
+            898
+          ]
+        },
+        {
+          "cluster_idx": 71,
+          "task": "push_pink_block_right",
+          "start_frame": 20129,
+          "end_frame": 20193,
+          "hf_rows": [
+            870
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 14,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 73,
+          "task": "push_blue_block_right",
+          "start_frame": 21579,
+          "end_frame": 21658,
+          "hf_rows": [
+            876,
+            880,
+            882,
+            883,
+            884,
+            885,
+            888,
+            889,
+            890,
+            891,
+            892,
+            893,
+            895,
+            896,
+            899
+          ]
+        },
+        {
+          "cluster_idx": 75,
+          "task": "push_blue_block_right",
+          "start_frame": 21717,
+          "end_frame": 21773,
+          "hf_rows": [
+            901,
+            904,
+            906,
+            907,
+            908,
+            909,
+            911,
+            912,
+            913,
+            914,
+            922,
+            924,
+            925,
+            928
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 15,
+      "length": 3,
+      "clusters": [
+        {
+          "cluster_idx": 79,
+          "task": "push_pink_block_left",
+          "start_frame": 34240,
+          "end_frame": 34252,
+          "hf_rows": [
+            953,
+            958
+          ]
+        },
+        {
+          "cluster_idx": 81,
+          "task": "push_pink_block_left",
+          "start_frame": 34301,
+          "end_frame": 34349,
+          "hf_rows": [
+            973
+          ]
+        },
+        {
+          "cluster_idx": 83,
+          "task": "push_pink_block_right",
+          "start_frame": 34393,
+          "end_frame": 34441,
+          "hf_rows": [
+            986
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 16,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 80,
+          "task": "push_pink_block_left",
+          "start_frame": 34242,
+          "end_frame": 34318,
+          "hf_rows": [
+            943,
+            944,
+            946,
+            948,
+            952,
+            954,
+            955,
+            956,
+            957,
+            959,
+            960,
+            975,
+            977
+          ]
+        },
+        {
+          "cluster_idx": 82,
+          "task": "push_pink_block_right",
+          "start_frame": 34349,
+          "end_frame": 34414,
+          "hf_rows": [
+            962,
+            963,
+            964,
+            965,
+            966,
+            967,
+            968,
+            969,
+            970,
+            971,
+            972,
+            978,
+            982,
+            985,
+            989
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 17,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 85,
+          "task": "push_red_block_left",
+          "start_frame": 36995,
+          "end_frame": 37073,
+          "hf_rows": [
+            988,
+            990,
+            992,
+            994,
+            995,
+            997,
+            998,
+            1000,
+            1001,
+            1003,
+            1005,
+            1007,
+            1009,
+            1022,
+            1032
+          ]
+        },
+        {
+          "cluster_idx": 86,
+          "task": "push_red_block_right",
+          "start_frame": 37154,
+          "end_frame": 37220,
+          "hf_rows": [
+            1004,
+            1008
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 18,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 87,
+          "task": "push_pink_block_right",
+          "start_frame": 39441,
+          "end_frame": 39508,
+          "hf_rows": [
+            1039,
+            1060
+          ]
+        },
+        {
+          "cluster_idx": 88,
+          "task": "push_pink_block_right",
+          "start_frame": 39641,
+          "end_frame": 39705,
+          "hf_rows": [
+            1067
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 19,
+      "length": 3,
+      "clusters": [
+        {
+          "cluster_idx": 89,
+          "task": "push_red_block_right",
+          "start_frame": 44751,
+          "end_frame": 44825,
+          "hf_rows": [
+            1043,
+            1045,
+            1050,
+            1051,
+            1055,
+            1065,
+            1068
+          ]
+        },
+        {
+          "cluster_idx": 90,
+          "task": "push_red_block_left",
+          "start_frame": 44978,
+          "end_frame": 45056,
+          "hf_rows": [
+            1049,
+            1052,
+            1053,
+            1056,
+            1057,
+            1058,
+            1059,
+            1061,
+            1062,
+            1063,
+            1064,
+            1070,
+            1073,
+            1077,
+            1080
+          ]
+        },
+        {
+          "cluster_idx": 92,
+          "task": "push_red_block_right",
+          "start_frame": 45105,
+          "end_frame": 45173,
+          "hf_rows": [
+            1066,
+            1072,
+            1079,
+            1082,
+            1085
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 20,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 91,
+          "task": "push_red_block_left",
+          "start_frame": 45032,
+          "end_frame": 45080,
+          "hf_rows": [
+            1071
+          ]
+        },
+        {
+          "cluster_idx": 92,
+          "task": "push_red_block_right",
+          "start_frame": 45105,
+          "end_frame": 45173,
+          "hf_rows": [
+            1066,
+            1072,
+            1079,
+            1082,
+            1085
+          ]
+        }
+      ]
+    },
+    {
+      "chain_id": 21,
+      "length": 2,
+      "clusters": [
+        {
+          "cluster_idx": 94,
+          "task": "push_pink_block_right",
+          "start_frame": 229862,
+          "end_frame": 229937,
+          "hf_rows": [
+            1016,
+            1018,
+            1019,
+            1021,
+            1031,
+            1035
+          ]
+        },
+        {
+          "cluster_idx": 95,
+          "task": "push_blue_block_left",
+          "start_frame": 230113,
+          "end_frame": 230183,
+          "hf_rows": [
+            1023,
+            1024,
+            1025,
+            1026,
+            1041
+          ]
+        }
+      ]
+    }
+  ]
+}

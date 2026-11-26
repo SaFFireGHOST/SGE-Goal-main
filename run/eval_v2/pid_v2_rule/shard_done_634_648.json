@@ -1,0 +1,9 @@
+{
+  "method_name": "pid_v2_rule",
+  "row_start": 634,
+  "row_end": 648,
+  "evaluated": 9,
+  "skipped": 5,
+  "success_count": 9,
+  "shard_success_rate": 1.0
+}

@@ -1,0 +1,39 @@
+
+ALL  (CL1 rows 1087; chain instances CL2 100%, CL3 100%, CL4 100%, CL5 100% of all)
+  method                                 CL1     CL2     CL3     CL4     CL5
+  Ground-truth goals                   73.51   63.25   51.15   42.03   36.84
+  Ground-truth M_f                     72.86   58.63   44.71   34.05   29.08
+  M_f predictor (ours)                 70.93   54.29   37.25   24.84   18.83
+  Retrieval                            71.21   52.03   32.45   19.30   13.64
+  Ref (learned M_i + FLUX Step 2)      62.74   36.40   14.38    5.16    2.55
+  Released SGE-Goal                    53.17   26.09    9.34    3.47    1.84
+
+CLEAN  (CL1 rows 916; chain instances CL2 61%, CL3 37%, CL4 16%, CL5 4% of all)
+  method                                 CL1     CL2     CL3     CL4     CL5
+  Ground-truth goals                   77.07   69.00   54.85   23.73    4.23
+  Ground-truth M_f                     76.20   62.04   46.95   14.54    3.55
+  M_f predictor (ours)                 77.18   65.31   47.91   20.28    8.87
+  Retrieval                            75.44   55.28   33.71   16.22   12.49
+  Ref (learned M_i + FLUX Step 2)      66.05   44.87   20.43    6.83    2.05
+  Released SGE-Goal                    55.68   31.27   11.79    4.55    0.00
+
+AMBIGUOUS  (CL1 rows 171; chain instances CL2 39%, CL3 63%, CL4 84%, CL5 96% of all)
+  method                                 CL1     CL2     CL3     CL4     CL5
+  Ground-truth goals                   54.39   54.36   48.99   45.40   38.06
+  Ground-truth M_f                     54.97   53.37   43.40   37.65   30.03
+  M_f predictor (ours)                 37.43   37.24   31.01   25.68   19.20
+  Retrieval                            48.54   47.02   31.71   19.87   13.69
+  Ref (learned M_i + FLUX Step 2)      45.03   23.30   10.85    4.85    2.56
+  Released SGE-Goal                    39.77   18.08    7.91    3.27    1.91
+
+CL1 paired, predictor vs other (predictor-only wins / other-only wins, exact McNemar p)
+  clean     vs Ground-truth goals                   36 /   35   p=1
+  clean     vs Ground-truth M_f                     53 /   44   p=0.42
+  clean     vs Retrieval                            52 /   36   p=0.11
+  clean     vs Ref (learned M_i + FLUX Step 2)     145 /   43   p=4e-14
+  clean     vs Released SGE-Goal                   254 /   57   p=7.8e-31
+  ambiguous vs Ground-truth goals                    8 /   37   p=1.5e-05
+  ambiguous vs Ground-truth M_f                      9 /   39   p=1.5e-05
+  ambiguous vs Retrieval                            10 /   29   p=0.0034
+  ambiguous vs Ref (learned M_i + FLUX Step 2)      20 /   33   p=0.098
+  ambiguous vs Released SGE-Goal                    25 /   29   p=0.68

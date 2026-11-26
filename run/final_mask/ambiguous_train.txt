@@ -1,0 +1,52 @@
+
+== train: 3036 of 22000 rows (13.8%) are colour-free block instructions with >=2 block colours visible
+   family                 n  moved colour readable from the goal image (red/blue/pink/unclear)
+   stack                647   217  147  213   70
+   unstack              638   191  131  152  164
+   place in drawer      634   176  157  201  100
+   push into drawer     625   151  191  200   83
+   place in slider      492   152  152  163   25
+   top phrasings:
+      114  push the block into the drawer
+      104  collapse the stacked blocks
+      100  unstack the blocks
+       98  remove a block from the stack
+       94  slide the block into the drawer
+       93  push the object that it falls into the drawer
+       92  stack the object on top of another object
+       91  stack the blocks
+       89  go to the tower of blocks and take off the top one
+       88  sweep the object into the drawer
+       85  place the grasped block on top of another block
+       85  stack blocks on top of each other
+       84  put the grasped block on top of a block
+       84  take off the stacked block
+       83  take off the block that is on top of the other one
+       82  sweep the block into the drawer
+       80  remove the top block
+       79  push the object into the drawer
+       76  stack the block on top of another block
+       75  slide the object into the drawer
+       70  place the block on top of another block
+       64  put the block on top of another block
+       52  move to the drawer, then place the object
+       52  store the grasped object in the drawer
+       51  store the block in the drawer
+
+== validation: 136 of 966 rows (14.1%) are colour-free block instructions with >=2 block colours visible
+   family                 n  moved colour readable from the goal image (red/blue/pink/unclear)
+   push into drawer      30    15    3    8    4
+   stack                 28    10    5   11    2
+   unstack               27     9    8    8    2
+   place in slider       26     9    5   10    2
+   place in drawer       25     8    7    6    4
+
+== test: 171 of 1087 rows (15.7%) are colour-free block instructions with >=2 block colours visible
+   family                 n  moved colour readable from the goal image (red/blue/pink/unclear)
+   push into drawer      42    10    6   11   15
+   place in drawer       36    15   13    8    0
+   unstack               34    21   13    0    0
+   stack                 30    15   15    0    0
+   place in slider       29     0   15   14    0
+
+test check vs task-label rule (171 rows): both 171, text-only 0, label-only 0

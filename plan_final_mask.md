@@ -1,9 +1,17 @@
 # Plan, part 2: the final mask (Step 2) for SGE-Goal on CALVIN
 
 Continues [`plan.md`](plan.md), whose §1–5 (learned `M_i`, Gate 0, Variant A contexts) still hold;
-its §6–8 are superseded here. Last updated 2026-11-07.
+its §6–8 are superseded here. Last updated 2026-11-26.
 
 **Summary.**
+- **Corrected test mapping (§0, 2026-11-26).** The old HF-test → CALVIN mapping was wrong for most rows, so §1–§4's CL numbers
+  are superseded. On the rebuilt mapping (CALVIN's task oracle confirms 95.8% of rows), CL1 / CL5:
+  - ground-truth goals 89.33 / 67.24;
+  - ground-truth `M_f` 87.86 / 55.42;
+  - ours (`mfpred`) 85.65 / 54.58, or **86.66** CL1 with test-time colour naming of `push_into_drawer`.
+
+  Ours ties ground-truth `M_f` on clean rows. The gap is in colour-free instructions. Ref (EVF-SAM `M_i` + FLUX
+  Step 2), with and without colour naming, is being re-run.
 - **Pipeline:** Step 1 learned `M_i` (EVF-SAM, test IoU 0.715) → Step 2 `M_f` (released FLUX-Kontext
   LoRA) → Step 3 goal image → frozen GR-MG.
 - **The bottleneck is `M_f`:**
@@ -18,24 +26,186 @@ its §6–8 are superseded here. Last updated 2026-11-07.
   - `M_i` dropout alone: held-out IoU 0.340 → 0.354, but masks still ignore the instruction (§3.7).
   - Counterfactual Flow-DPO on 537 same-place pairs: pair accuracy stayed at chance, even on train pairs, and
     the language test didn't move (0.966) (§3.10). It can't fit even 16 pairs (§3.11).
-- **The model has no usable mapping from instruction to mask (§3.12).** Swapping the instruction moves
+- **midrop has no usable mapping from instruction to mask (§3.12).** Swapping the instruction moves
   sampled masks by 0.036 (1 − IoU) vs 0.54 for another seed. Stronger guidance (true CFG 4) triples that
-  movement, but not toward the right mask. Supervised counterfactual training on 16 pairs learns a little
-  (sampled cf hit 0.27 → 0.34) but slowly.
+  movement, but not toward the right mask.
+- **Supervised counterfactual training can learn it, given enough updates (§3.13).** On 16 pairs, plain
+  `--sft-cf` for 1000 updates: text shift 0.036 → 0.47, sampled cf hit 0.27 → 0.70 on the trained pairs and
+  0.39 → 0.61 on 32 held-out pairs it never saw. Weighting the loss on the differing region didn't help.
 - **Retrieval:** copying `M_f` from similar training tuples (tuned: **71.21** CL1) beats Step 2 and is not
   significantly below ground-truth `M_f` at CL1, though long chains stay well below it. It is CALVIN-only
   memorisation, a diagnostic, not a method.
 - **Diagnosis:** Step 2 barely uses the instruction (§3.5). Opposite instructions give masks with IoU 0.975
   with the original, while real masks for opposite tasks differ a lot. The image and `M_i` drive the output,
   and the seed changes it far more than the text does. Sampling variance (§3.1) is a separate weakness.
-- **Next:** a supervised overfit on 16 counterfactual pairs with the loss weighted on the region where the
-  two masks differ (§5, item 1). It decides whether to scale counterfactual training up or change how the
-  instruction enters the model. A perfect `M_f` beats retrieval by only 1.66 CL1, so a learned model must
-  justify itself beyond this CALVIN CL1 number.
+- **At scale it failed (§3.14).** The same loss on all 537 pairs, 1000 updates: the instruction now moves the mask
+  (text shift 0.05 → 0.30), but held-out cf hit is 0.47 (below chance), held-out IoU fell 0.340 → 0.306 and
+  opposite-instruction agreement is 0.80 (bar < 0.7).
+- **The deterministic `M_f` predictor works (§4, 2026-11-14).** Pilot checkpoint, no tuning on test: test `M_f`
+  IoU 0.525 (retrieval 0.494, Step 2 0.341); `va_val` 80.8 vs Ref 64.2 (+16.7, CI +11.5, +21.8); CALVIN CL1
+  **70.93** vs Ref 62.74 (p = 1e-8), tied with retrieval (71.21, p = 0.86), CL5 18.83 vs 13.64 retrieval and
+  2.55 Ref. Unlike retrieval it is a learned, language-conditioned model, not memorisation.
+- **Next (plan of 2026-11-11, §5):** stop fine-tuning FLUX Step 2. Replace it with a small language-grounded,
+  non-generative `M_f` predictor (EVF-SAM based, BCE + Dice, single output, counterfactual pairs oversampled),
+  after a label audit and a one-day go/no-go pilot; then adapt the policy to
+  generated goals and try a success critic that picks among goal candidates. A perfect `M_f` beats retrieval by
+  only 1.66 CL1, so the predictor must also show it handles wordings and combinations retrieval can't.
 
 ---
 
-## 1. Test results (GR-MG, all 1087 CALVIN test rows)
+## 0. Corrected test mapping (v2) and re-evaluation (2026-11-24 → 26)
+
+**Every CL number in §1–§4 uses the old HF-test → CALVIN mapping, which was wrong for most rows.** The numbers
+below replace them for the methods re-run so far. Old numbers stay in §1–§4 for the record.
+
+**Why it was rebuilt.** Ground-truth goals failed on rows where they shouldn't. The cause was the mapping, not the policy
+(`run/final_mask/test_provenance.txt`, `gt_fail_debug.txt`, `gt_fail_rows.json`). The old mapping
+(`build_hf_calvin_mapping.py`) compared each HF row only with the start and end frames of CALVIN's 1,011 language
+windows, across all four recordings, so no row matched exactly.
+
+**Mapping v2** (`run/calvin/build_mapping_v2.py` → `run/eval_inputs/hf_calvin_mapping_v2.json`; resets
+`run/eval_inputs/task_D_D_v2/`; chains `run/calvin/build_chains_v2.py` → `chain_skeletons_v2.json`; checks
+`run/calvin/mapping_v2_checks.txt`, `oracle_check_v2.{py,txt,json}`):
+- **Source:** every frame of CALVIN-D validation (`iambestfeed/Calvin-D`, h5 `task_D_D/validation`, 42.5 GB,
+  `run/calvin/fetch_d_val.sh`, `extract_d_val.py` → `run/calvin/d_val/`, gitignored). Each HF row
+  (`episode_E_atomic_A`) is searched only in its own recording E.
+- **Matching:** start = nearest frame to the HF original image; end = nearest frame to the HF edited image within the
+  next 150 frames. RMSE on 64×64, final distances at 200×200.
+- **Distances:** d_start median 7.6 (p90 8.2) vs old 22.2 (37.6). The resize and compression noise floor is 5.0–6.6.
+- **What changed:** time order is kept for all 1083 consecutive atomics. 997 of 1087 start frames changed, and 277
+  scored tasks.
+- **Scored task:** the task of the instruction's CALVIN template. On the recorded start → end transition, CALVIN's
+  task oracle confirms it for **1041 / 1087 (95.8%)** rows (old mapping: 986, 90.7%). The other 46 rows complete no
+  task, because the step ends early. None completes a different task.
+- **Structure:** rows are 64-frame windows shifted by one frame along the same action, about 15 per action. So
+  there are about 99 real actions behind the 1,087 rows, and row-level p-values are optimistic.
+- **Instructions are CALVIN's own templates** (`new_playtable.yaml`), not VLM output: exact matches for train
+  21,998 / 22,000, validation 966 / 966, test 1087 / 1087. The paper generates instructions only for datasets
+  without text (§3.1 step 5).
+
+**Re-evaluation** (`run/calvin/run_eval_v2.sh`, env `METHODS`; existing goal images, rollouts only; GR-MG epoch 47,
+`--conditioning both`; results `run/eval_v2/<method>/`, `chain_success_v2.{csv,json}`; log `run/logs/eval_v2.log`):
+
+| Goal images | `M_i` | `M_f` | CL1 | CL2 | CL3 | CL4 | CL5 |
+|---|---|---|---|---|---|---|---|
+| Ground-truth goals | – | – | 89.33 | 84.65 | 76.52 | 71.08 | 67.24 |
+| `sge_goal_union_gtmf` | learned | ground truth | 87.86 | 78.53 | 68.12 | 60.94 | 55.42 |
+| `sge_goal_union_mfpred` (ours) | learned | predictor | 85.65 | 79.76 | 70.87 | 62.08 | 54.58 |
+| ours + colour rule (§0.1) | learned | predictor | **86.66** | 79.76 | 70.87 | 62.08 | 54.58 |
+| `sge_goal_union_ier` (Ref) | learned (EVF-SAM) | released Step 2 (FLUX) | running | | | | |
+| Ref + colour rule (§0.2) | learned (EVF-SAM) | released Step 2 (FLUX) | running | | | | |
+
+- **The colour rule changes only CL1.** The 43 `push_into_drawer` rows are in no chain skeleton.
+- **`sge_goal_union_gtmf` is the paper's setup.** The authors confirmed that the paper's 73.1 uses ground-truth
+  `M_i` and `M_f`, with only the goal image generated.
+- **Clean vs ambiguous** (`run/eval_v2/cl1_breakdown_v2.txt`). Ambiguous = the instruction names no colour while two
+  or more blocks are visible (`split_clean_ambiguous.{py,json,txt}`).
+
+  | CL1 | All (1087) | Clean (916) | Ambiguous (171) |
+  |---|---|---|---|
+  | Ground-truth goals | 89.33 | 92.36 | 73.10 |
+  | Ground-truth `M_f` | 87.86 | 91.16 | 70.18 |
+  | Ours | 85.65 | 91.27 | 55.56 |
+
+  - **Clean rows:** ours ties ground-truth `M_f` (56 vs 55 wins, p = 1).
+  - **Ambiguous rows:** the whole gap is here (11 vs 36, p = 0.0003), and 22 of the 26 missing rows are
+    `push_into_drawer`.
+  - **Action level** (78 actions, 881 rows, mean per action, sign test): ours vs ground-truth `M_f` is better on 18,
+    worse on 11, p = 0.27. Ours vs ground-truth goals: 12 / 13, p = 1.
+- **Remaining gap is at long chains, and every method has it.** Ground-truth `M_f` → ground-truth goals at CL5 is
+  55.4 → 67.2, and ours is already at ground-truth `M_f`. So the next lever is Step 3 or `M_i`, not `M_f`.
+  Not diagnosed yet.
+- **Step 3 is not fully deterministic.** 4 of 41 rows flipped between two runs with identical instructions, which
+  is about ±4 rows of noise on 43.
+
+### 0.1 Test-time colour naming for `push_into_drawer`
+
+- **Why naming any block is enough.** CALVIN's `push_into_drawer` check (`calvin_env/envs/tasks.py:201`) is given
+  `[block_red, block_blue, block_pink]` and succeeds if **any** of them:
+  - starts touching only the table top,
+  - ends touching `drawer_link`,
+  - and the robot touches it neither at the start nor at the end.
+
+  The colour-free instruction is the problem: the mask and goal hedge between blocks. Naming one block lets them
+  commit to it.
+- **Rewrite.** `\b(the|an|a) (object|block)\b` → `the {c} block`; otherwise `push the {c} block into the drawer`.
+  - The named instruction goes to the generators only; the policy keeps the original.
+  - No retraining: the predictor is unchanged.
+- **The rule** (`run/final_mask/colour_rule/rule.py`; start image + `robot_obs` only, no future information).
+  - **How it sees blocks:** colour segmentation of the 200×200 static image. Block centroids are back-projected
+    with CALVIN's static camera (fov 10; projection error on blocks has median 1.2 px).
+  - **It drops:**
+    - blocks under 30 px;
+    - blocks already in the drawer (table y < −0.20);
+    - blocks held by the gripper (width < 0.06 and centroid within 12 px of the projected TCP);
+    - the upper block of a stack.
+  - **It picks:** the remaining block nearest to the gripper, or nothing.
+- **Calibration** (`colour_rule/calib.py` → `calib_rows.json`): 1,225 non-test frames from the h5, at least 300
+  frames from any test window.
+  - 1,047 valid picks, 31 invalid, 147 none.
+  - On the test rows (`apply_test.py` → `test_choices.json`) it matches the oracle colour on 41 / 43. Row 782 picks
+    pink (oracle blue); row 792 picks nothing (pink under 30 px).
+- **Results on the 43 rows** (`run/final_mask/run_pid_v2_{oracle,rule}.sh`, `run_pid_v2_colour.sh`,
+  `colour_rule/run_all_colours.sh`; `pid_v2_*_summary.json`; `colour_rule/rules_compare.txt`; figure
+  `mask_examples/pid_rule/push_scenes.png`):
+  - original instruction 16;
+  - oracle colour (the block that actually moved, from the recorded end state; future information) 29;
+  - **rule 27**.
+  - Ours with the rule swapped in: CL1 85.65 → **86.66** (`run/eval_v2/sge_goal_union_mfpred_colourrule/`,
+    `chain_success_v2_colourrule.csv`).
+- **Comparing rules.** All three colours were run on every row, and each rule is scored from those runs:
+
+  | Rule | Success / 43 | Valid pick, non-test |
+  |---|---|---|
+  | Original instruction | 16.0 | |
+  | Random visible block (expected) | 25.5 | 63.5% |
+  | Largest visible block | 24.0 | 53.2% |
+  | Nearest gripper | 27.0 | 61.7% |
+  | + not in drawer | 27.0 | 75.4% |
+  | + not held | 28.0 | 89.4% |
+  | **+ not stacked (chosen)** | **28.0** | **96.8%** |
+  | Nearest drawer, same exclusions | 28.0 | 98.2% |
+  | True colour (future information) | 28.0 | |
+  | Best colour per row (upper bound) | 34.0 | |
+  | Ground-truth `M_f` | 39.0 | |
+  | Ground-truth goals | 43.0 | |
+
+  - Committing to any block gives most of the gain.
+  - The 43 rows can't separate the sensible rules: about 4 rows of the difference are Step 3 noise. The chosen rule
+    is kept for its non-test validity.
+  - The remaining 34 → 39 gap is in where the predictor places `M_f`, not in the colour.
+- **Not done:** colour-naming the ambiguous *training* instructions and retraining the predictor. The other ambiguous
+  tasks (`place_in_drawer`, `stack_block`, `unstack_block`, `place_in_slider`) gain less, because ours already
+  roughly matches ground-truth `M_f` there:
+
+  | Task (ambiguous test rows, successes) | Ours | Ground-truth `M_f` |
+  |---|---|---|
+  | `push_into_drawer` (of 42) | 16 | 38 |
+  | `place_in_drawer` | 13 | 17 |
+  | `stack_block` | 16 | 17 |
+  | `place_in_slider` | 16 | 14 |
+  | `unstack_block` | 34 | 34 |
+
+### 0.2 Ref with colour naming (running, 2026-11-26)
+
+`run/final_mask/run_ref_v2_rule.sh`, log `run/logs/ref_v2_rule.log`.
+- **Pipeline:** the same rule colours. The named instruction goes to **all three generators**:
+  - learned EVF-SAM `M_i` (`run/ier_training/evf_union/best.pt`, via `run/predict_ier.sh`);
+  - released FLUX Step 2 `M_f`;
+  - released Step 3.
+
+  The policy keeps the original instruction, and row 792 (no pick) keeps Ref's goal. Outputs
+  `run/CALVIN-EVALS/ref_v2_rule/`, `run/eval_v2/ref_v2_rule/`, `run/final_mask/ref_v2_rule_instructions.json`.
+- **Same run:** the full v2 re-eval of Ref (`METHODS=sge_goal_union_ier`, log `run/logs/eval_v2_ref.log`).
+- **Difference from §0.1:** ours kept `M_i` from the original instruction and named only `M_f` and Step 3.
+- **Not re-run on v2:** retrieval (`nnmf2`, by choice: CALVIN-only memorisation) and the training-free
+  `sge_goal`.
+- **FLUX cache:** `~/.cache` was recreated around 2026-11-24, which wiped the FLUX.1-Kontext-dev cache and the HF
+  login. The model was downloaded again (42 min; `run/final_mask/fetch_flux_then_pid.sh`) after logging in.
+
+---
+
+## 1. Test results (GR-MG, all 1087 CALVIN test rows) — old mapping, superseded by §0
 
 | Goal images | `M_i` | `M_f` (test IoU) | CL1 | CL2 | CL3 | CL4 | CL5 |
 |---|---|---|---|---|---|---|---|
@@ -493,86 +663,316 @@ instruction's embedding:
   the two masks differ in a small part of it, and the per-step noise dominates. DPO, a difference of such
   differences, is worse.
 
+### 3.13 Weighted and longer supervised overfits: the model can learn the mapping
+
+`run/final_mask/run_cfsft_weighted.sh`, `run_cfdpo_overfit.sh` (+ `--resume`), `run_cfsft_resume_chain.sh` →
+`run/final_mask/training/cfsft_{w20,w100_lr5e4,w0_s1000}/`, `run/final_mask/cf_sample/cfsft_*.json`.
+- **Setup:** as §3.11 (16 train pairs, no anchor, no `M_i` damage, clip 1, from `midrop_step2/last`), `--sft-cf` with
+  `--diff-weight` DW (latent cells where M_c and M_o differ weigh 1 + DW).
+- **Runs:**
+  - `cfsft_w20`: DW 20, lr 2e-4, 300 updates;
+  - `cfsft_w100_lr5e4`: DW 100, lr 5e-4, 1000 updates;
+  - `cfsft_w0_s1000`: DW 0 (plain), lr 2e-4, 1000 updates: the "too few updates or weighting?" control.
+- **Where:** `cfsft_w20` and updates 0–600 of the other two ran on a second server; 600–1000 resumed here
+  (2026-11-09/10, ~19.5 s per update alone, ~36 s sharing the GPU). The data order is reseeded at the resume.
+- **Sampled masks** (`sample_cf_pairs.py`, as §3.12; train = the 16 pairs × 2 seeds, held-out = 32 pairs):
+
+| Checkpoint | Text shift, train / held-out | Seed shift | cf hit, train / held-out | IoU under T_o with M_o, train / held-out | IoU under T_c with M_c, train / held-out |
+|---|---|---|---|---|---|
+| midrop (start) | 0.036 / 0.045 | 0.544 | 0.27 / 0.39 | 0.372 / 0.393 | 0.451 / 0.438 |
+| `cfsft_w20` (300) | 0.093 / 0.105 | 0.628 | 0.44 / 0.47 | 0.364 / 0.353 | 0.404 / 0.366 |
+| `cfsft_w100_lr5e4` (1000) | 0.424 / 0.406 | 0.429 | 0.52 / 0.58 | 0.414 / 0.407 | 0.443 / 0.406 |
+| **`cfsft_w0_s1000` (1000)** | **0.467 / 0.493** | 0.361 | **0.70 / 0.61** | **0.519 / 0.456** | **0.548 / 0.462** |
+
+- **Fixed-noise metrics at the last step:**
+
+| Run | `cf_acc` | `text_gap` | Val IoU, 32 rows (no anchor, drifts) |
+|---|---|---|---|
+| midrop (step 0) | 0.19 | 0.001 | 0.364 |
+| `cfsft_w20` (300) | 0.38 | 0.004 | 0.311 |
+| `cfsft_w100_lr5e4` (1000) | 0.50 | 0.134 | 0.299 |
+| `cfsft_w0_s1000` (1000) | 0.38 | 0.502 | 0.344 |
+
+- **Updates were the missing piece, not weighting.** The text effect appears only after ~600 updates (text gap
+  0.04 at 600 → 0.50 at 1000 for DW 0). Plain loss beats DW 100 on every sampled metric.
+- **It generalises within the pair distribution:** on 32 held-out pairs (episodes never trained), cf hit
+  0.39 → 0.61 and IoU with the asked-for mask 0.393 → 0.456, from 16 training pairs. 64 cases, one seed: about
+  ±0.06.
+- **The instruction now moves the output more than the seed does** (text shift 0.47 vs seed shift 0.36).
+- **Fixed-noise `cf_acc` is a poor proxy:** 0.38 for the run whose sampled cf hit is 0.70. Its step-0 `text_acc`
+  for the same midrop checkpoint was 0.50 here and 0.69 on the second server. Judge by sampled masks.
+- **Decision:** cf hit 0.70 is just under the item 1 table's ≥ 0.8 bar, but its 0.4–0.8 row (DW 100, lr 5e-4,
+  more updates) is done, the text shift is ≫ 0.05 and held-out pairs moved too → item 2 with plain `--sft-cf`
+  (DW 0), lr 2e-4, ≥ 1000 updates.
+
+### 3.14 Counterfactual supervised training on 537 pairs: done, negative
+
+`run/final_mask/run_cfsft_step2.sh` → `run/final_mask/training/cfsft_step2/`,
+`run/final_mask/cf_sample/cfsft_step2_held115.json`, `run/final_mask/cfdpo_val/cfsft_step2/`. Finished
+2026-11-10 21:21 (`CFSFT_DONE`).
+
+- **Setup:** as planned (plain `--sft-cf`, DW 0, all 537 train pairs, anchor rows on, pair `M_i` damage 0.25,
+  lr 2e-4, clip 1, 1000 updates from `midrop_step2/last`). 51–62 s per update on the shared GPU.
+- **Sampled masks** (`sample_cf_pairs.py`; held-out = all 115 pairs, train = the 16 overfit pairs × 2 seeds):
+
+| | Text shift, train / held-out | cf hit, train / held-out | IoU under T_o with M_o, train / held-out | IoU under T_c with M_c, train / held-out |
+|---|---|---|---|---|
+| midrop (start) | 0.036 / 0.050 | 0.27 / 0.38 | 0.372 / 0.371 | 0.451 / 0.415 |
+| `cfsft_step2` (1000) | 0.325 / 0.302 | 0.36 / 0.47 | 0.385 / 0.357 | 0.427 / 0.389 |
+
+- **Held-out IoU (710 rows):** 0.306 vs released 0.340. The bar was ≥ 0.340. Failed.
+- **Validation IoU (256 rows):** 0.345 → 0.244 (step 200) → 0.298 (step 1000).
+- **Language test** (agreement with the original mask, text changed only): opposite 0.797 (bar < ~0.7), other
+  wording 0.900, another group 0.736. IoU with the truth on these rows 0.265 (released 0.324).
+- **Reading:** the instruction now moves the mask (text shift 0.05 → 0.30), but not toward the right mask: held-out
+  cf hit stays below chance, IoU with the asked-for mask fell, and overall mask quality fell. The 16-pair result
+  (§3.13) did not carry over to 537 pairs with anchor rows in 1000 updates.
+- **Decision:** no rollouts. This is the sixth negative result on fine-tuning FLUX Step 2 (supervised, success-DPO,
+  IoU-DPO, `M_i` dropout, counterfactual DPO, counterfactual supervised). Stop fine-tuning it; see §5.
+
 ---
 
-## 4. Jobs (as of 2026-11-07)
+## 4. Jobs (as of 2026-11-13)
 
-Nothing is running.
-- **Weighted overfit** (`run/final_mask/run_cfsft_weighted.sh`, §5 item 1): launched 2026-11-07. It ran out of
-  memory at model load at 18:30, because another user's job took 34.8 GB, and it never trained. It was then
-  stopped, to be run on another server.
-- **`run_cfdpo_overfit.sh` doesn't retry;** `run_cfdpo_step2.sh` does.
+- **Done:** `run/final_mask/run_mf_eval.sh` (2026-11-13 20:13 → 2026-11-14 05:08, `MF_EVAL_DONE`): the pilot's masks on all 1087 test rows
+  (`run/CALVIN-EVALS/sge_goal_union_mfpred/`) → test `M_f` IoU next to Step 2 and retrieval
+  (`run/eval_sge_goal_union_mfpred/test_mask_iou.json`) → released Step 3 (default seed, as `sge_goal_union_ier`)
+  → GR-MG CL1–5 table. Compare: Ref 62.74, retrieval 71.21, ground-truth `M_f` 72.86, ground-truth goals 73.51.
+  Log `run/logs/fm_mf_eval.log`. Expected ~11 h (retrieval's run: Step 3 ~7 h, rollouts ~4 h).
+  - **Test `M_f` IoU (1087 rows): `mfpred` 0.525 vs retrieval 0.494, Step 2 0.341** (the last two match their
+    earlier numbers). Mean area 0.129.
+  - **CL1–5 (`run/eval_sge_goal_union_mfpred/table.csv`):**
+
+    | `M_f` | CL1 | CL2 | CL3 | CL4 | CL5 |
+    |---|---|---|---|---|---|
+    | Ground-truth goals | 73.51 | 63.25 | 51.15 | 42.03 | 36.84 |
+    | Ground-truth `M_f` | 72.86 | 58.63 | 44.71 | 34.05 | 29.08 |
+    | **Predictor (`mfpred`)** | **70.93** | **54.29** | **37.25** | **24.84** | **18.83** |
+    | Retrieval (`nnmf2`) | 71.21 | 52.03 | 32.45 | 19.30 | 13.64 |
+    | Released Step 2 (Ref) | 62.74 | 36.40 | 14.38 | 5.16 | 2.55 |
+
+  - Paired at CL1 (exact McNemar, 1087 rows): vs Ref **+8.19, 165 / 76, p = 1e-8**; vs retrieval −0.28, 62 / 65,
+    p = 0.86 (tied); vs ground-truth `M_f` −1.93, 62 / 83, p = 0.10; vs ground-truth goals −2.58, p = 0.012.
+  - Where the rest of the gap is (2026-11-15, `run/final_mask/ambiguous_instructions.{txt,json}`,
+    `mfpred_task_breakdown.txt`): 791 clean test rows: `mfpred` 84.8 vs ground-truth `M_f` 83.9 (no gap). 135 rows
+    whose instruction names no colour while ≥2 blocks are visible (`push_into_drawer`, `stack_block`,
+    `unstack_block`, `place_in_slider`, `place_in_drawer`): 45.9 vs 65.2, i.e. the whole gap (+26 rows; 22 of them
+    `push_into_drawer`, where Step 3 draws the held block instead of the pushed one). 159 rows (14.6%) whose HF
+    instruction disagrees with the CALVIN task the rollout is scored on (e.g. "slide the door left" scored as
+    `lift_red_block_slider`): ~23% for every method, ground-truth goals 20%, so an equal handicap that caps CL1.
+    Colour-free block instructions are 14.4% of train, so the predictor saw them.
+  - **Naming the block (oracle colour from the ground-truth goal), `push_into_drawer`, 38 rows**
+    (`run/final_mask/run_pid_named.sh`, `pid_named_summary.json`, `pid_named_breakdown.txt`,
+    `mask_examples/push_into_drawer/named_vs_mfpred.png`; the policy keeps the original instruction):
+    named → predictor + Step 3 **18/38** vs `mfpred` 1/38 (18 wins / 1 loss, p = 8e-5); named → Step 3 only, old
+    mask: **0/38**; ground-truth `M_f` 23/38, Ref 22/38. By colour (named / ground-truth `M_f`): red 5/0 of 7,
+    blue 3/8 of 16, pink 10/15 of 15. Worth ~+1.6 CL1 over all 1087 rows.
+    Mechanism: the colour name changes the *mask*, not Step 3 (Step 3 ignores the text; cf. §3.5). The named mask
+    drops the drawer-floor blob and keeps only the arm region, so Step 3 no longer drops the held block into the
+    drawer; the goal turns cautious and the policy's language does the rest (success pattern mirrors Ref). The
+    predictor never saw a colour in `push_into_drawer` instructions, so it does not yet place the named block.
+    A real fix: colour-name the ambiguous training instructions (colour read from ground-truth goals) and retrain;
+    at test time the colour must come from the image (detector or VLM).
+  - Closes 81% of the Ref → ground-truth-`M_f` gap at CL1 and 61% at CL5. Above retrieval at CL2–5 (CL5 +5.2);
+    those are products of CL1 rows over chain skeletons, so no per-row test; treat as supporting, not proof.
+
+- **Done:** `run/final_mask/run_mf_val.sh` (2026-11-13 12:40 → 18:06): the pilot's masks (`best.pt`, threshold 0.5)
+  → 710-row held-out IoU vs released (paired), masks for the 300 `va_val` contexts (`run/CALVIN-EVALS/va_val/mfpred/`),
+  released Step 3 (seed 5000), 600 rollouts, paired comparison with Ref 64.2 → `run/final_mask/mfpred_val/`. Log
+  `run/logs/fm_mf_val.log`. Each stage waits for free GPU memory and retries (the first launch at 12:40 hit an OOM
+  at batch 4 when another user took memory; relaunched 13:00 at batch 1).
+  - **710-row held-out IoU: 0.537 vs released 0.340, +0.197 (95% CI 0.185, 0.209)** (IoU-DPO was +0.029, midrop
+    +0.014). Caveat: the checkpoint was selected on all 966 validation rows, these included.
+  - `va_val` masks: 300 written, mean area 0.128 (Ref ~0.114, IoU-DPO 0.138, one-step 0.149), none empty, IoU with
+    Ref's Step 2 masks 0.40. Step 3 done 13:17 → 14:28 (300 goal images).
+  - Rollouts: at 14:28 six of eight shards hit an OOM while loading (another user's 25 GB job started at the same
+    time); shards 1 and 7 finished (152 rollouts). Stage 4 now starts shards one at a time once 3.5 GB is free and
+    relaunches crashed shards (they append only missing records). Resumed 15:53.
+  - Partial (170 of 600 rollouts, 15:59): 79.4% vs Ref 55.3% on the same contexts.
+  - **Final (18:06, `MF_VAL_DONE`, `run/final_mask/mfpred_val/summary.json`): `va_val` success 80.8 vs Ref 64.2,
+    +16.7 (95% CI +11.5, +21.8), 140 wins / 40 losses.** Ground-truth end-frame goal is 85.7, so this closes ~78%
+    of the Ref → ground-truth-goal gap. Every family gains: articulated 58.6 → 84.0, push 56.1 → 75.5,
+    lift/place/stack 67.9 → 79.9, rotate 71.7 → 83.0. First Step 2 change to move success (IoU-DPO −0.2, one-step
+    −0.3).
+  - Caveats: one pilot checkpoint and one Step 3 seed (5000, same as Ref); checkpoint chosen on HF validation IoU,
+    not on `va_val`. Next: CALVIN CL1–5 eval (Ref 62.74, ground-truth `M_f` 72.86, retrieval 71.21).
+- **Done:** the §5.1 go/no-go pilot, `run/final_mask/run_mf_pilot.sh` (2026-11-11 15:26 → 21:36, `MF_DONE`;
+  2 epochs = 4,382 updates). Trainer `sge_goal/final_mask/train_mf_predictor.py`, output
+  `run/final_mask/training/mfpred_pilot/` (`best.pt` = last step), logs `run/logs/fm_mf_pilot.log`,
+  `run/logs/fm_mf_train_mfpred_pilot.log`. **Passed the pilot gate:**
+
+  | Step | Val IoU (966, learned `M_i`, t 0.5) | Precision / recall | Area ratio | Opposite / rewording / other-family agreement | Held-out cf hit (230) | Text shift |
+  |---|---|---|---|---|---|---|
+  | 0 (Step 1 ckpt + `M_i` prompt) | 0.316 (copy `M_i` 0.312) | 0.48 / 0.47 | 0.92 | 0.986 / 0.992 / 0.827 | 0.50 | 0.054 |
+  | 750 | 0.499 | 0.60 / 0.76 | 1.21 | 0.835 / 0.962 / 0.373 | 0.71 | 0.379 |
+  | 4382 (final) | **0.532** | 0.67 / 0.72 | 1.04 | **0.778** / 0.962 / 0.323 | **0.62** | 0.393 |
+
+  For comparison: retrieval 0.501 (tuned on the same 966 rows; this run also selects on them), FLUX Step 2 ~0.33–0.35;
+  FLUX opposite agreement 0.975 (rewording 0.956, other family 0.938); best FLUX held-out cf hit 0.47. Still open: the
+  < 0.7 opposite bar, IoU on the 710 rows FLUX was scored on, and `va_val` rollouts (nothing downstream run yet).
+- **Done:** `run/final_mask/run_cfsft_step2.sh` reached `CFSFT_DONE` on 2026-11-10 21:21 (§3.14). Logs:
+  `run/logs/fm_cfsft_step2.log`, `run/logs/fm_cfdpo_train_cfsft_step2.log`.
+- **Done:** the §3.13 overfits (weighted 20 / 100, plain 1000 updates), finished 2026-11-10 01:10.
+- **`run_cfdpo_overfit.sh` doesn't retry;** `run_cfdpo_step2.sh`, `run_cfsft_step2.sh` and
+  `run_cfsft_resume_chain.sh` do.
+- **FLUX base cache:** `~/.cache/huggingface/hub` was empty on 2026-11-09 and FLUX.1-Kontext-dev was downloaded
+  again (~34 GB, ~30 min, needs the HF login).
 - **Earlier:**
   - `run_midrop_step2.sh` finished 2026-11-04;
   - `run_cfdpo_step2.sh` reached `CFDPO_DONE` on 2026-11-06 10:59 (§3.10).
 
 ---
 
-## 5. Next steps (recommended order)
+## 5. Next steps (plan of 2026-11-11)
 
-Focus is CALVIN only, aiming at a paper-level contribution. A deterministic predictor alone is not considered
-that, so it is no longer the main direction.
+**Direction changed.** Fine-tuning FLUX Step 2 is stopped (§3.14). Step 2 is replaced by a small non-generative
+mask predictor; Step 3 stays FLUX and still paints the goal inside the mask. None of the ideas below has been
+built or tested yet.
 
-Counterfactual Flow-DPO (the previous item 1) is done and negative (§3.10–3.12).
+**Paper claim aimed for:** in spatially grounded goal generation the "where" stage (`M_f`) is the bottleneck and it
+ignores language; a language-grounded predictor fixes that (Idea 1), and adapting the policy to generated goals
+pushes past the frozen-policy ceiling of 73.51 CL1 (Ideas 2 and 3).
 
-1. **Weighted supervised overfit on 16 pairs (next; script ready, never trained).**
-   `bash run/final_mask/run_cfsft_weighted.sh` (detached) runs the same 16 pairs as §3.11 with `--sft-cf
-   --diff-weight 20`.
-   - **Loss:** latent cells where M_c and M_o differ in any pixel weigh 21×, others 1×; the loss is the weighted
-     mean per example. `pred − target = x − x̂0`, so it uses the trainer's one-step estimate.
-   - **Settings:** lr 2e-4, clip 1, 300 updates (~75 passes), validation every 50.
-   - **Then:** sampled masks on the 16 pairs + 32 held-out pairs (`sample_cf_pairs.py`) →
-     `run/final_mask/cf_sample/cfsft_w20.json`.
-   - **Cost:** ~20–25 s per update, ~26.4 GB peak, ~2.5 h in all.
-   - **Read the sampled cf hit on the 16 pairs** (midrop 0.27, unweighted supervised 0.34):
+**Order:**
+1. Label audit + learning curve (2–3 days).
+2. Idea 1: the one-day go/no-go pilot first (§5.1), then the full predictor through the `va_val` gate.
+3. Idea 2A, with Idea 3 in parallel on logged rollouts.
+4. Idea 2B only if 2A helps.
+5. Final evaluation, once (§5.5).
 
-     | Result | Meaning | Next |
-     |---|---|---|
-     | ≥ ~0.8, text shift ≫ 0.05 | The model can learn the mapping; the loss was the problem | Item 2 |
-     | 0.4–0.8 | Learns, slowly | Try `DW` 50–100, lr 5e-4, more updates before item 2 |
-     | ≤ ~0.4 | The text pathway is the limit | Item 3 |
+### 5.1 Idea 1: language-grounded final-mask predictor (core, ~1–1.5 weeks)
 
-   - **If it fails, also try** `DW=0` with 1000 updates, to separate "too few updates" from "weighting doesn't
-     help".
-2. **Weighted counterfactual training at scale** (if item 1 passes).
-   - **Setup:** `--sft-cf --diff-weight <best>` on all 537 train pairs, with the anchor rows on (drop `--no-anchor`)
-     and held-out pairs scored. Start from `midrop_step2/last` (it's the control).
-   - **Checks:** sampled cf hit / text shift on held-out pairs (`sample_cf_pairs.py`), the language test
-     (`diag_language.py`, opposite agreement < ~0.7), held-out IoU ≥ 0.340 (`score_step2_ckpts.py`).
-   - **Then:** `va_val` rollouts vs Ref 64.2.
-   - **If it rises on train pairs only, it's short of pairs:** item 4.
-3. **Change how the instruction enters Step 2** (if item 1 fails).
-   - Candidates:
-     - a learned embedding per CALVIN task (34), or per verb + direction, added to the text tokens or the pooled
-       vector;
-     - a LoRA on the text side as well;
-     - text dropout in training, so true CFG has a trained unconditional branch.
-   - CALVIN-specific options (a task table) need the same caveat as retrieval (§3.3).
-4. **GR-MG same-start rollouts (only if short of pairs; the paper author's suggestion).** Run several instructions on
-   the same object from one start state, using `--conditioning text_only` (black goal, 59.0 CL1 in the paper).
-   - **Why:** exact pairs that exist no other way, and goals the policy can reach.
-   - **Cost:** 233 rollouts/h measured (8 shards), so ~17 h for 1,000 scenes × 4 instructions, an upper limit of about
-     2,100 pairs at 59% success. Plus pipeline time, not yet measured.
-   - **Masks must come from the authors' pipeline** (`data_pipeline/data_processing_v3.py`), not the simulator, to match
-     training labels. It isn't set up here (no `lgie_dp` env, XMem or weights).
-   - **Changes needed:** save every frame; keep running after success, since the pipeline picks `I_e` at release; one
-     shared `M_i` per start state.
-   - **Check first with ~60 rollouts** (about 20 scenes × instruction, its opposite, the same instruction again): the
-     tuple survival rate, whether paired rollouts get the same `I_o`, and whether opposites differ more than repeats.
-   - **Pipeline settings:** don't upload to Hugging Face (its default); put all new rows in train, not its hash split.
-   - **Limits:** environment D only; skewed to what the policy does well (push-left 0.38–0.50 even with true goals).
-   - **Full videos if needed for real demos:** re-stream `ducido/calvin_task_D_D_scale_100_lerobo_format`, or test
-     re-rendering from the per-frame states in `run/calvin/d_train`.
-5. **Different-object pairs,** with shared `M_i = M_i^a ∪ M_i^b`, to reach articulated tasks (52 of the 110-row gap). They
-   teach which task, not which direction, and each row's own `M_i` would leak the answer.
-6. **Retrain Step 2 with a changed recipe** if fine-tuning moves language use but not enough: counterfactual negatives,
-   `M_i` dropout, shorter prompt with text dropout (enables true CFG), Dice on the decoded estimate; select on sampled
-   IoU + language sensitivity. Same recipe with a new loss is unlikely to help.
-7. **Does retrieval hold on harder cases?** Unseen wordings and less familiar scenes, validation only. Paused by choice.
-   It matters because a perfect `M_f` beats retrieval by only 1.66 CL1, so a learned model most plausibly earns its place
-   on cases retrieval can't match.
-8. **Final evaluation:** the best `M_f` predictor on all 1087 test rows, once (CL1–5), cluster bootstrap vs
-   `sge_goal_union_ier`, `nnmf`, `nnmf2` and `gtmf`. Select only on HF validation and `va_val`.
+- **Why deterministic (reviewed 2026-11-11):**
+  - IoU and the downstream pipeline reward the consensus mask, not a sample: single sample 0.349, vote of 8 0.411,
+    one-step 0.417, retrieval vote 0.501 (§3.1, §3.3, §3.4). BCE + Dice learns that consensus directly. Nothing
+    downstream needs mask diversity, and Step 3 handles consensus masks (retrieval: 71.21 vs 72.86 CL1).
+  - The diffusion objective is what hid the language signal: per-step noise swamps the small region where two
+    counterfactual masks differ (§3.12). Per-pixel BCE has no injected noise, so the 537 pairs give a direct gradient.
+  - A generative model reproduces the label distribution, bad labels included; a deterministic one averages them out.
+  - Text enters a trainable, early-fusion BEiT-3 that sees only the instruction, not frozen CLIP / T5 (§3.8).
+  - Step 1 already reaches 0.715 with this architecture and loss, and a run takes hours rather than days.
+- **What a deterministic model doesn't fix:** the data rarely needs the text (§3.5), so a BCE model will also take
+  the image / `M_i` shortcut unless the pairs are oversampled and the language test is a gate. And higher IoU hasn't
+  meant more success (one-step, IoU-DPO), partly through larger hedged masks.
+- **Model:** start from the Step 1 EVF-SAM checkpoint (0.715 on `M_i`).
+  - `M_i` enters through SAM's dense mask-prompt input. This needs new code: Step 1 passes `masks=None` and
+    `multimask_output=False` (`sge_goal/grounding/learned_ier/ier_model.py`, `forward`).
+  - **Single mask output first.** SAM's three-mask output (train only the best of three, pick with the predicted-IoU
+    head) is an ablation, added only if single-output errors are clearly bimodal (where the arm stops, which block is
+    stacked on). If used, report IoU with the head's pick, never the oracle pick: best-of-three with the answer is
+    optimistic, and the head is a new place to fail.
+  - Ablation: predict `M_f` from image + text only, no `M_i`, to measure how much `M_i` leaks the answer.
+- **Loss:**
+  - BCE + Dice, as in Step 1.
+  - The 537 counterfactual pairs (§3.9) as extra rows: same image and `M_i`, other instruction, other mask.
+    **Oversample them to ~10–20% of each batch**; at their natural 537 / 22k share they would be swamped.
+  - Train on learned `M_i` (what inference sees), mixed with ground-truth and damaged `M_i`.
+  - Optional, training only: a 34-way task classifier on the fused text token. It uses the CALVIN task table in
+    training, which must be stated.
+- **Threshold and area:** choose the output threshold on validation for precision, not IoU alone (§1: precision ≥ 0.7
+  loses almost nothing). Report the predicted / true mask area ratio next to every IoU; one-step and IoU-DPO raised
+  IoU by growing the mask (area 0.114 → 0.138–0.149) with no success gain.
+- **Go/no-go pilot (~1 day, before the full build):** fine-tune the Step 1 checkpoint on `M_f` with the oversampled
+  pairs and `M_i` as a mask prompt, single output. Continue only if validation IoU is heading past ~0.45 and the
+  opposite-instruction agreement (`diag_language.py`) has clearly dropped from 0.975. Otherwise audit the labels first.
+- **Candidates for Idea 3:** a deterministic model still gives several masks: a few thresholds, the three-mask head,
+  or Step 3 seeds on one mask.
+- **Instruction embedding:** EVF-SAM's BEiT-3 image-text encoder, trainable, instruction only (no fixed paragraph).
+  Not frozen CLIP / T5 (§3.8). A learned task-ID embedding only as an "oracle task" ablation.
+- **Label audit** (some ground-truth masks cover most of the desk, e.g. test rows 801 and 1051; same-task masks
+  agree only ~0.7). Checks, cheapest first:
+  1. Area: far above the task's usual size, or below ~30 px.
+  2. Agreement with the real change: compare `M_i ∪ M_f` with the pixels that changed between `I_o` and `I_e`.
+  3. Neighbour agreement: against the vote of same-task near scenes (`tune_retrieval.py` machinery). Down-weight,
+     don't delete.
+  4. Cross-fitted model disagreement: folds split by episode.
+  - Repair flagged rows by re-segmenting the changed region with SAM, or drop them.
+  - Validate with rollouts: a cleaned ground-truth `M_f` should beat the uncleaned one on `va_val`-style contexts.
+  - Never clean test labels for the headline number.
+- **Learning curve:** train on 25 / 50 / 100% of the train tuples. Only if IoU still rises at 100% is new data
+  (§5.4) worth setting up.
+- **Bars:**
+
+  | Check | Bar |
+  |---|---|
+  | Validation IoU, 966 rows, learned `M_i` | above retrieval's 0.501, with predicted / true area ≈ 1 |
+  | Opposite-instruction agreement (`diag_language.py`), checked at every validation, not only at the end | below 0.7 |
+  | Held-out counterfactual pairs (115) | cf hit well above 0.5 |
+  | Held-out wordings and held-out object-direction combinations | close to the seen-wording score |
+  | `va_val` rollouts, 600 paired | above Ref 64.2, CI excluding 0 |
+  | 1087 test rows, once, frozen GR-MG | at or above retrieval's 71.21 CL1, with no task table |
+
+  If the IoU bar fails, stop and look at the labels before trying anything else.
+- **Unseen-instruction evaluation** (all 1087 test instructions appear verbatim in training):
+  1. Unseen wordings: hold out ~20% of the 299 distinct wordings per task from training; or paraphrase test
+     instructions and give the paraphrase to the mask model only (original text for Step 3 and the policy).
+  2. Same scene, different instruction: the 115 held-out counterfactual pairs.
+  3. Unseen combinations: leave out one object-direction combination (e.g. "push blue block left") and test on it.
+  4. New tasks or scenes: out of scope; state as a limitation.
+
+### 5.2 Idea 2: adapt the policy to generated goals (~1–2 weeks)
+
+With real goal frames the frozen policy reaches only 73.51 CL1, so the policy is the larger cap. Training code:
+`downstream/calvin/gr_mg/policy/training`.
+
+- **2A, supervised:** generate goals for the 5,124 `d_train` demos with our pipeline; fine-tune GR-MG on a mix of
+  real and generated goals. No rollouts needed for labels.
+- **2B, success-filtered self-imitation:** roll out with generated goals, keep the successes, add them to the
+  training data, repeat. 233 rollouts/h at ~64% success ≈ 150 new successful trajectories per hour.
+- **Ablation:** condition the policy on the mask alone, no goal image. If it holds, Step 3 can be skipped at
+  inference.
+- **Controls:** the same fine-tuning on the Ref pipeline's goals; a text-only policy with the same budget; start
+  states disjoint from the 214 test start frames. State that this uses simulator interaction the paper didn't.
+
+### 5.3 Idea 3: success critic that picks the goal (~1 week, can overlap)
+
+- Train a small classifier `(I_o, T, mask or goal) → P(success)` on logged rollouts (the 2,400 pilot rollouts and
+  the `va_val` runs).
+- At inference, generate several candidates (the three SAM masks × a few Step 3 seeds) and keep the top-ranked one.
+  No gradient goes through a generator.
+- Limit: 13% of outcomes flip, which caps the critic's accuracy. Test offline on held-out rollouts first.
+
+**RL across policy and goal generator.** Use: 2B, the critic, and hindsight relabelling (a rollout's actual end
+frame + CALVIN's task oracle gives a reachable `(I_o, T, I_e)` tuple; its masks need the authors' pipeline). Avoid:
+policy gradients or DPO through FLUX, a VLM-score reward, and on-policy RL of the full GR-MG on the shared A6000.
+
+### 5.4 New data with the authors' pipeline (only if the learning curve says so)
+
+- **What exists** (checked 2026-11-11, sibling folder `../Data-Processing-Optimisations/`, read on request): XMem code
+  and weights (`XMem/saves/XMem.pth`, `XMem-s012.pth`), SAM code and `sam_vit_h_4b8939.pth`, `loftr_src/` and
+  `loftr_weights/`, `evf_sam_model/`, a `Test_Data/` set with XMem output. `YxZhang/evf-sam` is in the HF cache.
+- **Missing:** the `lgie_dp` conda env (`environment.yml` is there); BLIP-2 (`Salesforce/blip2-flan-t5-xl`) is not
+  cached.
+- **Open:** that folder's `data_processing_v3.py` differs from `data_pipeline/data_processing_v3.py` here. Find out
+  which produced the released masks before generating anything.
+- **When needed:** symlink `XMem/`, `segment-anything/`, `sam_vit_h_4b8939.pth` and `loftr_weights/` into
+  `data_pipeline/` (not copied, ~3.3 GB); outputs go under `run/`.
+- **Best use: GR-MG same-start rollouts** (the paper author's suggestion). Run several instructions on the same
+  object from one start state, using `--conditioning text_only` (black goal, 59.0 CL1 in the paper).
+  - **Why:** exact pairs that exist no other way, and goals the policy can reach.
+  - **Cost:** 233 rollouts/h measured (8 shards), so ~17 h for 1,000 scenes × 4 instructions, an upper limit of about
+    2,100 pairs at 59% success. Plus pipeline time, not yet measured.
+  - **Masks must come from the authors' pipeline** (`data_pipeline/data_processing_v3.py`), not the simulator, to match
+    training labels. It isn't runnable yet (see "Missing" above).
+  - **Changes needed:** save every frame; keep running after success, since the pipeline picks `I_e` at release; one
+    shared `M_i` per start state.
+  - **Check first with ~60 rollouts** (about 20 scenes × instruction, its opposite, the same instruction again): the
+    tuple survival rate, whether paired rollouts get the same `I_o`, and whether opposites differ more than repeats.
+  - **Pipeline settings:** don't upload to Hugging Face (its default); put all new rows in train, not its hash split.
+  - **Limits:** environment D only; skewed to what the policy does well (push-left 0.38–0.50 even with true goals).
+  - **Full videos if needed for real demos:** re-stream `ducido/calvin_task_D_D_scale_100_lerobo_format`, or test
+    re-rendering from the per-frame states in `run/calvin/d_train`.
+- **Different-object pairs,** with shared `M_i = M_i^a ∪ M_i^b`, to reach articulated tasks (52 of the 110-row gap).
+  They teach which task, not which direction, and each row's own `M_i` would leak the answer.
+
+### 5.5 Final evaluation
+
+The best `M_f` predictor on all 1087 test rows, once (CL1–5), cluster bootstrap over start frames vs
+`sge_goal_union_ier`, `nnmf`, `nnmf2` and `gtmf`. Select only on HF validation and `va_val`. CL2–5 are products of
+CL1 successes, not closed-loop rollouts (§1); say so if reported.
+
+**Second benchmark.** The paper also covers BridgeDataV2 and LIBERO. Running only the language test (§3.5) on one of
+them would show the diagnosis isn't CALVIN-specific. Only the `calvin` checkpoints are under `run/ckpts/`.
 
 **Not recommended:**
 - adding IoU-DPO to counterfactual DPO: no success gain, may reward hedging, adds no language signal, and its large
@@ -583,6 +983,12 @@ Counterfactual Flow-DPO (the previous item 1) is done and negative (§3.10–3.1
 - more plain supervised or success-DPO fine-tuning of FLUX Step 2 (both flat), or one-step as the baseline (§3.4);
 - more counterfactual Flow-DPO in the §3.10 form (β 300, one noise draw per term): it can't fit 16 pairs (§3.11);
 - guidance alone as the fix for language: it amplifies the text effect without direction (§3.12).
+- more fine-tuning of FLUX Step 2 in any form: six negative results (§3.14);
+- the Phase II proposal's iterative RL as written (`SGE_Goal_Phase_II_Proposal-2.pdf`): three of its four reward
+  terms are maximised by not editing, its VLM score is weak on direction, and it predicts both masks at every
+  iteration, which multiplies the `M_f` bottleneck;
+- training FLUX from scratch, or a fresh LoRA with the released recipe: 22k tuples, and the data rarely forces the
+  model to read the text (§3.5).
 
 **Compute (measured on the A6000):** 1.05 s/sample, 29.9 GB peak, 6.4 h per epoch of 22k. 22 epochs ≈ 6 days. A requested
 RTX Pro 6000 is assumed ~2.5× faster (the proposal's assumption, not measured): 22 epochs ≈ 2.5–3 days.
@@ -616,8 +1022,21 @@ RTX Pro 6000 is assumed ~2.5× faster (the proposal's assumption, not measured):
 | `sge_goal/final_mask/train_step2_cfdpo.py` | Counterfactual trainer: DPO (default) or `--sft-cf` [`--diff-weight`]; `--n-train-pairs`, `--no-anchor`, `--skip-held`, `--eval-only` |
 | `run/final_mask/run_cfdpo_step2.sh` → `training/cfdpo_step2/`, `cfdpo_val/` | Full counterfactual DPO + language test + held-out IoU (§3.10) |
 | `run/final_mask/run_cfdpo_overfit.sh` | 16-pair overfit tests (env: NAME, INIT, LR, BETA, CLIP, STEPS, NPAIRS, VAL_EVERY, EXTRA, PY) (§3.11) |
-| `run/final_mask/run_cfsft_weighted.sh` | Weighted supervised overfit + sampled masks (env: NAME, DW, STEPS, INIT, PY) (§5 item 1) |
+| `run/final_mask/run_cfsft_weighted.sh` | Weighted supervised overfit + sampled masks (env: NAME, DW, STEPS, INIT, PY) (§3.13) |
+| `run/final_mask/run_cfsft_resume_chain.sh` | Resumes the two §3.13 overfits from update 600, one after the other, then samples masks |
+| `run/final_mask/run_cfsft_step2.sh` → `training/cfsft_step2/`, `cfdpo_val/cfsft_step2/`, `cf_sample/cfsft_step2_held115.json` | Counterfactual supervised training on 537 pairs + sampled masks + language test + held-out IoU (env: NAME, LR, MAX_STEPS, VAL_EVERY, DW, PY) (§5 item 2) |
 | `run/final_mask/sample_cf_pairs.py` → `cf_sample/` | Sampled masks on pairs under both instructions; `--setting name=G:C` for guidance (§3.12) |
+| `run/calvin/fetch_d_val.sh`, `extract_d_val.py` → `run/calvin/d_val/` (gitignored) | CALVIN-D validation h5 (all frames) + 64×64 frame cache (§0) |
+| `run/calvin/build_mapping_v2.py` → `run/eval_inputs/hf_calvin_mapping_v2.json`; `build_chains_v2.py` → `chain_skeletons_v2.json` | Rebuilt HF-test → CALVIN mapping and chains (§0) |
+| `run/calvin/oracle_check_v2.py` → `oracle_check_v2.{txt,json}`; `mapping_v2_checks.txt` | Task-oracle and distance checks of the v2 mapping |
+| `run/calvin/run_eval_v2.sh` → `run/eval_v2/` | v2 re-eval (env `METHODS`, `AGG_METHODS`, `MAX_JOBS`, `MEM_MIN`); `cl1_breakdown_v2.txt` |
+| `run/final_mask/split_clean_ambiguous.py`, `ambiguous_*`, `count_ambiguous_train.py` | Clean vs colour-free ambiguous rows (test and train) |
+| `run/final_mask/predict_mf.py`, `run_mf_{pilot,val,eval}.sh`; `sge_goal/final_mask/train_mf_predictor.py` | The `M_f` predictor (§4, §5.1) |
+| `run/final_mask/colour_rule/` (`rule.py`, `calib.py`, `apply_test.py`, `rules.py`, `run_all_colours.sh`, `rules_compare.txt`) | Test-time colour rule and rule comparison (§0.1) |
+| `run/final_mask/run_pid_v2_{oracle,rule,colour}.sh`, `run_pid_named.sh` | Colour-named `push_into_drawer` runs with the predictor (§0.1, §4) |
+| `run/final_mask/run_ref_v2_rule.sh` | Colour-named Ref (EVF-SAM `M_i` + FLUX Step 2 + Step 3) + full Ref v2 re-eval (§0.2) |
+| `run/final_mask/fetch_flux_then_pid.sh` | Re-download FLUX.1-Kontext-dev (needs HF login), then rerun the oracle |
+| `run/final_mask/make_mask_examples.py` → `mask_examples/` | Figure sheets of masks and goals |
 | `run/final_mask/env_sgegen_pip_freeze.txt` | Packages of the `sgegen` env (Python 3.11, torch 2.8.0+cu128, diffusers 0.36.0, peft 0.18.1) |
 
 `.gitignore` gained `run/final_mask/step2_samples/`. LoRA weights (`*.safetensors`, `*.pt`) are gitignored: `training/*/` keep

@@ -1,0 +1,259 @@
+test rows 1087; flagged 296
+
+task                       issue                              n >=2 colours visible | CL1 mfpred gtMf ref retr
+push_into_drawer           no colour named                   38     37 | 0.03 0.61 0.58 0.29
+unstack_block              no colour named                   33     33 | 1.00 1.00 0.94 1.00
+stack_block                no colour named                   31     31 | 0.52 0.65 0.29 0.61
+place_in_slider            no colour named                   23     22 | 0.30 0.35 0.17 0.35
+lift_red_block_slider      instruction doesn't match task    22     22 | 0.00 0.00 0.00 0.00
+lift_blue_block_slider     instruction doesn't match task    19      5 | 0.00 0.00 0.00 0.00
+lift_red_block_slider      wrong colour named                15     15 | 0.93 1.00 0.87 1.00
+place_in_drawer            no colour named                   12     12 | 0.50 0.50 0.50 0.75
+push_pink_block_left       wrong colour named                11     11 | 0.36 0.09 0.27 0.45
+lift_red_block_drawer      no colour named (task has one)    10     10 | 0.00 0.30 0.10 0.20
+lift_pink_block_slider     no colour named (task has one)     9      9 | 0.22 0.33 0.44 0.22
+push_red_block_right       no colour named (task has one)     9      9 | 0.00 0.00 0.11 0.00
+lift_pink_block_slider     wrong colour named                 8      8 | 1.00 1.00 1.00 1.00
+push_blue_block_right      no colour named (task has one)     7      7 | 0.00 0.00 0.00 0.00
+lift_red_block_table       instruction doesn't match task     7      7 | 0.00 0.00 0.00 0.00
+push_red_block_left        wrong colour named                 6      6 | 0.00 0.00 0.00 0.00
+lift_blue_block_table      wrong colour named                 5      5 | 0.80 0.60 0.40 1.00
+push_red_block_right       wrong colour named                 4      4 | 0.00 0.00 0.00 0.00
+push_red_block_left        instruction doesn't match task     4      4 | 0.00 0.00 0.25 0.00
+push_into_drawer           instruction doesn't match task     3      0 | 0.00 0.00 0.00 0.00
+lift_pink_block_slider     instruction doesn't match task     3      3 | 0.00 0.00 0.00 0.00
+push_blue_block_right      wrong colour named                 3      3 | 0.33 0.33 0.33 0.33
+lift_pink_block_table      wrong colour named                 3      3 | 0.00 0.00 0.00 0.00
+push_blue_block_left       wrong colour named                 3      3 | 0.33 0.33 0.67 0.67
+lift_pink_block_table      instruction doesn't match task     2      2 | 0.00 0.00 0.00 0.00
+lift_pink_block_table      no colour named (task has one)     1      1 | 0.00 0.00 0.00 0.00
+lift_pink_block_drawer     wrong colour named                 1      1 | 1.00 1.00 1.00 1.00
+lift_blue_block_drawer     wrong colour named                 1      1 | 1.00 1.00 1.00 1.00
+rotate_red_block_right     wrong colour named                 1      1 | 0.00 0.00 0.00 0.00
+lift_red_block_drawer      instruction doesn't match task     1      1 | 0.00 0.00 0.00 0.00
+push_pink_block_right      wrong colour named                 1      0 | 1.00 1.00 1.00 1.00
+
+Genuinely ambiguous (block task, no colour named, >=2 block colours visible): 171 rows
+  ambiguous    n= 171 CL1 mfpred 0.374 gtMf 0.550 ref 0.450 retrieval 0.485  gtMf-mfpred rows +30
+  all flagged  n= 296 CL1 mfpred 0.338 gtMf 0.432 ref 0.375 retrieval 0.416  gtMf-mfpred rows +28
+  not flagged  n= 791 CL1 mfpred 0.848 gtMf 0.839 ref 0.722 retrieval 0.823  gtMf-mfpred rows -7
+
+distinct ambiguous phrasings:
+   12  push the object that it falls into the drawer
+    8  remove a block from the stack
+    8  slide the object into the drawer
+    7  remove the top block
+    7  take off the stacked block
+    7  slide the block into the drawer
+    7  sweep the object into the drawer
+    6  store the block in the drawer
+    6  put the block in the drawer
+    6  put the object in the cabinet
+    6  put the block on top of another block
+    5  place the grasped object in the drawer
+    5  place the block in the sliding cabinet
+    5  place the grasped block on top of another block
+    5  put the grasped block on top of a block
+    5  collapse the stacked blocks
+    5  unstack the blocks
+    4  go towards the drawer and store the object
+    4  place the block in the slider
+    4  place the block on top of another block
+    4  stack the block on top of another block
+    4  push the block into the drawer
+    3  store the object in the drawer
+    3  move to the drawer and store the object
+    3  go towards the drawer and place the object
+    3  put the object in the slider
+    3  sweep the block into the drawer
+    2  place the object in the slider
+    2  put the block in the slider
+    2  move to the drawer and place the object
+    2  move to the drawer, then place the object
+    2  place the object in the sliding cabinet
+    2  put the grasped object in the slider
+    2  stack blocks on top of each other
+    2  stack the object on top of another object
+    2  stack the blocks
+    1  put the object in the drawer
+    1  put the grasped object in the drawer
+    1  put the block in the sliding cabinet
+    1  put the object in the sliding cabinet
+
+instruction/task mismatches and wrong colours:
+  row   23 push_into_drawer         instruction doesn't match task 'push down the button to turn on the green light'
+  row   26 push_into_drawer         instruction doesn't match task 'push down the button to turn on the led light'
+  row   28 push_into_drawer         instruction doesn't match task 'push down the button to turn on the green light'
+  row   29 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   30 lift_red_block_slider    wrong colour named             'lift the blue block on the shelf'
+  row   31 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   32 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   33 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   34 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   35 lift_red_block_slider    wrong colour named             'in the sliding cabinet grasp the blue block'
+  row   36 lift_red_block_slider    wrong colour named             'lift the blue block on the shelf'
+  row   38 lift_red_block_slider    wrong colour named             'in the sliding cabinet grasp the blue block'
+  row   39 lift_red_block_slider    wrong colour named             'lift the blue block on the shelf'
+  row   40 lift_red_block_slider    wrong colour named             'in the sliding cabinet grasp the blue block'
+  row   41 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   42 lift_red_block_slider    instruction doesn't match task 'move the door all the way to the left'
+  row   43 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and move the door to the left'
+  row   44 lift_red_block_slider    wrong colour named             'in the sliding cabinet grasp the blue block'
+  row   45 lift_red_block_slider    instruction doesn't match task 'push the sliding door to the left'
+  row   46 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   47 lift_red_block_slider    wrong colour named             'in the sliding cabinet grasp the blue block'
+  row   48 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   49 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   50 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   51 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   52 lift_red_block_slider    instruction doesn't match task 'move the door all the way to the left'
+  row   53 lift_red_block_slider    wrong colour named             'lift the blue block lying in the sliding cabinet'
+  row   54 lift_red_block_slider    instruction doesn't match task 'move the door all the way to the left'
+  row   55 lift_red_block_slider    instruction doesn't match task 'move the door to the left'
+  row   56 lift_red_block_slider    instruction doesn't match task 'move the door all the way to the left'
+  row   57 lift_red_block_slider    instruction doesn't match task 'push the door to the left'
+  row   60 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row   61 lift_red_block_slider    instruction doesn't match task 'move the door to the left'
+  row   62 lift_pink_block_slider   wrong colour named             'lift the red block lying in the cabinet'
+  row   63 lift_pink_block_slider   wrong colour named             'lift the red block lying in the cabinet'
+  row   64 lift_pink_block_slider   wrong colour named             'in the cabinet grasp the red block'
+  row   65 lift_pink_block_slider   wrong colour named             'pick up the red block from the sliding cabinet'
+  row   66 lift_pink_block_slider   wrong colour named             'in the slider grasp the red block'
+  row   67 lift_pink_block_slider   wrong colour named             'pick up the red block from the sliding cabinet'
+  row   69 lift_pink_block_slider   wrong colour named             'pick up the red block from the sliding cabinet'
+  row   71 lift_pink_block_slider   wrong colour named             'in the cabinet grasp the red block'
+  row   74 lift_blue_block_table    wrong colour named             'pick up the red block from the sliding cabinet'
+  row  233 lift_blue_block_slider   instruction doesn't match task 'move down the switch'
+  row  234 lift_blue_block_slider   instruction doesn't match task 'move the light switch to turn off the yellow light'
+  row  236 lift_blue_block_slider   instruction doesn't match task 'push the switch downwards'
+  row  239 lift_pink_block_slider   instruction doesn't match task 'move down the switch'
+  row  240 lift_blue_block_slider   instruction doesn't match task 'move down the switch'
+  row  241 lift_pink_block_slider   instruction doesn't match task 'toggle the light switch to turn off the yellow light'
+  row  245 lift_pink_block_slider   instruction doesn't match task 'toggle the light switch to turn off the yellow light'
+  row  252 lift_red_block_slider    instruction doesn't match task 'grasp the door handle, then slide the door to the right'
+  row  253 lift_red_block_slider    instruction doesn't match task 'move the door to the right'
+  row  256 lift_red_block_slider    instruction doesn't match task 'push the door to the right'
+  row  260 lift_red_block_slider    instruction doesn't match task 'move the door to the right'
+  row  261 lift_red_block_slider    instruction doesn't match task 'slide the door all the way to the right'
+  row  263 lift_red_block_slider    instruction doesn't match task 'slide the door all the way to the right'
+  row  264 lift_red_block_slider    instruction doesn't match task 'grasp the door handle and move the door to the right'
+  row  287 lift_blue_block_slider   instruction doesn't match task 'grasp the door handle and slide the door to the left'
+  row  294 lift_blue_block_slider   instruction doesn't match task 'push the door to the left side'
+  row  295 lift_blue_block_slider   instruction doesn't match task 'grasp the door handle, then slide the door to the left'
+  row  296 lift_blue_block_slider   instruction doesn't match task 'grasp the door handle, then slide the door to the left'
+  row  297 lift_blue_block_slider   instruction doesn't match task 'move the door to the left'
+  row  298 lift_blue_block_slider   instruction doesn't match task 'slide the door all the way to the left'
+  row  299 lift_blue_block_slider   instruction doesn't match task 'push the sliding door to the left'
+  row  300 lift_blue_block_slider   instruction doesn't match task 'slide the door all the way to the left'
+  row  301 lift_blue_block_slider   instruction doesn't match task 'grasp the door handle, then move the door to the left'
+  row  302 lift_blue_block_slider   instruction doesn't match task 'grasp the door handle, then move the door to the left'
+  row  303 lift_blue_block_slider   instruction doesn't match task 'move the door all the way to the left'
+  row  305 lift_blue_block_slider   instruction doesn't match task 'move the door to the left'
+  row  316 lift_blue_block_slider   instruction doesn't match task 'move the door all the way to the left'
+  row  321 lift_blue_block_slider   instruction doesn't match task 'push the sliding door to the left'
+  row  352 lift_pink_block_drawer   wrong colour named             'go towards the red block in the drawer and grasp it'
+  row  354 push_blue_block_right    wrong colour named             'go towards the red block in the drawer and pick it up'
+  row  358 lift_pink_block_table    wrong colour named             'lift the red block in the drawer'
+  row  359 push_blue_block_right    wrong colour named             'grasp the red block from the drawer'
+  row  360 lift_pink_block_table    wrong colour named             'go towards the red block in the drawer and lift it'
+  row  362 lift_pink_block_table    wrong colour named             'go towards the red block in the drawer and pick it up'
+  row  363 lift_blue_block_drawer   wrong colour named             'go towards the red block in the drawer and pick it up'
+  row  391 push_red_block_right     wrong colour named             'go towards the pink block in the drawer and lift it'
+  row  392 push_red_block_right     wrong colour named             'pick up the pink block lying in the drawer'
+  row  393 rotate_red_block_right   wrong colour named             'grasp the pink block in the drawer'
+  row  395 push_red_block_right     wrong colour named             'go towards the pink block in the drawer and grasp it'
+  row  396 push_red_block_right     wrong colour named             'grasp the pink block in the drawer'
+  row  397 lift_blue_block_table    wrong colour named             'lift the red block'
+  row  399 lift_blue_block_table    wrong colour named             'lift the red block'
+  row  406 lift_blue_block_table    wrong colour named             'lift the red block'
+  row  429 push_red_block_left      instruction doesn't match task 'toggle the button to turn off the led light'
+  row  430 push_red_block_left      instruction doesn't match task 'toggle the button to turn off the green light'
+  row  431 push_red_block_left      instruction doesn't match task 'turn off the led light'
+  row  434 lift_red_block_table     instruction doesn't match task 'turn off the led light'
+  row  435 lift_red_block_table     instruction doesn't match task 'toggle the button to turn off the led light'
+  row  436 lift_red_block_table     instruction doesn't match task 'toggle the button to turn off the green light'
+  row  437 push_red_block_left      instruction doesn't match task 'toggle the button to turn off the green light'
+  row  438 lift_red_block_table     instruction doesn't match task 'push down the button to turn off the led light'
+  row  439 lift_red_block_table     instruction doesn't match task 'toggle the button to turn off the led light'
+  row  441 lift_red_block_table     instruction doesn't match task 'turn off the led light'
+  row  443 lift_red_block_table     instruction doesn't match task 'toggle the button to turn off the green light'
+  row  534 lift_blue_block_table    wrong colour named             'rotate the pink block 90 degrees to the left'
+  row  571 lift_pink_block_table    instruction doesn't match task 'turn off the yellow light'
+  row  573 lift_red_block_drawer    instruction doesn't match task 'turn off the yellow light'
+  row  577 lift_pink_block_table    instruction doesn't match task 'toggle the light switch to turn off the light bulb'
+  row  578 lift_blue_block_slider   instruction doesn't match task 'toggle the light switch to turn off the light bulb'
+  row  721 push_pink_block_left     wrong colour named             'rotate the blue block towards the right'
+  row  727 push_pink_block_left     wrong colour named             'grasp the blue block and rotate it right'
+  row  728 push_pink_block_left     wrong colour named             'grasp the blue block and rotate it right'
+  row  729 push_pink_block_left     wrong colour named             'grasp the blue block, then turn it right'
+  row  730 push_pink_block_left     wrong colour named             'take the blue block and rotate it right'
+  row  731 push_pink_block_left     wrong colour named             'grasp the blue block, then turn it right'
+  row  739 push_pink_block_left     wrong colour named             'rotate the blue block towards the right'
+  row  740 push_pink_block_left     wrong colour named             'take the blue block and turn it right'
+  row  742 push_pink_block_left     wrong colour named             'take the blue block and turn it right'
+  row  743 push_pink_block_left     wrong colour named             'grasp the blue block and rotate it right'
+  row  747 push_pink_block_left     wrong colour named             'rotate the blue block to the right'
+  row  803 push_red_block_left      wrong colour named             'rotate the pink block 90 degrees to the right'
+  row  804 push_red_block_left      wrong colour named             'rotate the pink block 90 degrees to the right'
+  row  808 push_red_block_left      wrong colour named             'grasp the pink block, then turn it right'
+  row  812 push_red_block_left      wrong colour named             'grasp the pink block and turn it right'
+  row  815 push_red_block_left      wrong colour named             'grasp the pink block and turn it right'
+  row  825 push_red_block_left      wrong colour named             'rotate right the pink block'
+  row  858 push_pink_block_right    wrong colour named             'sweep the blue block to the right'
+  row 1004 push_blue_block_left     wrong colour named             'slide right the red block'
+  row 1008 push_blue_block_left     wrong colour named             'go push the red block to the right'
+  row 1039 push_blue_block_left     wrong colour named             'sweep the pink block to the right'
+  row 1060 push_blue_block_right    wrong colour named             'go push the pink block to the right'
+mapping keys: ['split', 'calvin_val_dir', 'hf_parquet', 'num_hf_rows', 'num_segments', 'method_counts', 'num_matched', 'num_unmatched', 'num_unique_segments_used', 'max_segment_reuse', 'unmatched'] methods: Counter({'nn_l2': 1087})
+ok         n= 791 d_start median   19.3  d_end median   20.6  hf==calvin_ann 0.08
+mismatch   n= 123 d_start median   30.9  d_end median   33.9  hf==calvin_ann 0.00
+no colour  n= 173 d_start median   25.7  d_end median   26.3  hf==calvin_ann 0.10
+
+'no colour (task has one)' rows:
+    75 push_blue_block_right    'go towards the drawer and store the object'  calvin_ann: 'push right the blue block'
+    76 push_blue_block_right    'go towards the drawer and store the object'  calvin_ann: 'push right the blue block'
+    78 push_blue_block_right    'store the object in the drawer'  calvin_ann: 'push right the blue block'
+   124 lift_pink_block_table    'place the block in the slider'  calvin_ann: 'grasp the pink block and lift it up'
+   128 lift_pink_block_slider   'put the object in the cabinet'  calvin_ann: 'pick up the pink block in the sliding cabinet'
+   129 lift_pink_block_slider   'place the block in the slider'  calvin_ann: 'pick up the pink block in the sliding cabinet'
+   130 lift_pink_block_slider   'put the block in the slider'  calvin_ann: 'pick up the pink block in the sliding cabinet'
+   131 lift_pink_block_slider   'put the object in the cabinet'  calvin_ann: 'lift the pink block lying on the shelf'
+   132 lift_pink_block_slider   'place the block in the slider'  calvin_ann: 'pick up the pink block in the sliding cabinet'
+   133 lift_pink_block_slider   'put the block in the slider'  calvin_ann: 'pick up the pink block in the sliding cabinet'
+   194 push_red_block_right     'push the object that it falls into the drawer'  calvin_ann: 'go slide the red block to the right'
+   200 push_red_block_right     'put the object in the drawer'  calvin_ann: 'slide right the red block'
+   201 push_red_block_right     'move to the drawer and place the object'  calvin_ann: 'go slide the red block to the right'
+   203 push_red_block_right     'move to the drawer, then place the object'  calvin_ann: 'slide right the red block'
+   204 push_red_block_right     'store the block in the drawer'  calvin_ann: 'go slide the red block to the right'
+   205 push_red_block_right     'store the block in the drawer'  calvin_ann: 'go slide the red block to the right'
+   206 push_red_block_right     'move to the drawer and store the object'  calvin_ann: 'go slide the red block to the right'
+   207 push_red_block_right     'move to the drawer and place the object'  calvin_ann: 'go slide the red block to the right'
+   209 push_red_block_right     'store the block in the drawer'  calvin_ann: 'go slide the red block to the right'
+   211 lift_pink_block_slider   'move to the drawer and store the object'  calvin_ann: 'grasp the pink block lying in the slider'
+   225 push_blue_block_right    'store the block in the drawer'  calvin_ann: 'push right the blue block'
+   226 push_blue_block_right    'put the block in the drawer'  calvin_ann: 'push right the blue block'
+   227 push_blue_block_right    'place the grasped object in the drawer'  calvin_ann: 'push right the blue block'
+   230 push_blue_block_right    'move to the drawer, then place the object'  calvin_ann: 'push right the blue block'
+   231 lift_pink_block_slider   'go towards the drawer and place the object'  calvin_ann: 'grasp the pink block lying in the cabinet'
+   235 lift_pink_block_slider   'go towards the drawer and place the object'  calvin_ann: 'grasp the pink block lying in the slider'
+   634 lift_red_block_drawer    'push the object that it falls into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   636 lift_red_block_drawer    'push the object that it falls into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   637 lift_red_block_drawer    'sweep the block into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   639 lift_red_block_drawer    'slide the block into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   640 lift_red_block_drawer    'push the object that it falls into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   641 lift_red_block_drawer    'push the object into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   642 lift_red_block_drawer    'push the object that it falls into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   645 lift_red_block_drawer    'sweep the object into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   647 lift_red_block_drawer    'sweep the object into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+   651 lift_red_block_drawer    'push the object that it falls into the drawer'  calvin_ann: 'lift the red block lying in the drawer'
+train: 22000 rows, block/object without colour 3162 (14.4%)
+validation: 966 rows, block/object without colour 143 (14.8%)
+test: 1087 rows, block/object without colour 173 (15.9%)
+
+== summary ==
+genuinely ambiguous (instruction matches task, no colour, >=2 blocks visible): n=135
+   CL1 mfpred 0.459  gtmf 0.652  ier 0.526  nnmf2 0.585  ground_truth 0.681 | gtMf-mfpred rows +26
+instruction disagrees with scored CALVIN task: n=159
+   CL1 mfpred 0.233  gtmf 0.239  ier 0.245  nnmf2 0.270  ground_truth 0.201 | gtMf-mfpred rows +1
+clean rows: n=791
+   CL1 mfpred 0.848  gtmf 0.839  ier 0.722  nnmf2 0.823  ground_truth 0.851 | gtMf-mfpred rows -7

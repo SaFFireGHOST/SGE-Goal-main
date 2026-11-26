@@ -1,0 +1,23 @@
+rows whose (start,end) equals a CALVIN language window exactly: 73/1087; within 2 frames: 256
+distinct (start,end) pairs: 1085; distinct windows hit: 73 of 1011
+exact-window rows where instruction task == window task: 73/73
+top instruction-task -> window-task disagreements:
+
+old task == window task of new exact match: 73/73
+
+noise floor (frame ->208->PNG->200): median RMSE 4.97
+
+noise floor (frame ->208->JPEG->200): median RMSE 6.64
+rows with no CALVIN language window overlapping [start,end]: 229/1087
+rows with an overlapping window: 858; instruction task among them: 755
+
+== Summary (2026-11-24) ==
+v2 mapping: run/eval_inputs/hf_calvin_mapping_v2.json (build_mapping_v2.py), resets in run/eval_inputs/task_D_D_v2/validation,
+chains run/eval_inputs/chain_skeletons_v2.json (build_chains_v2.py, same-task clusters).
+- every row matches a frame of its own recording at the resize/compression noise floor (d_start median 7.6, p90 8.2; old 22.2 / 37.6)
+- time order kept for 1083/1083 consecutive atomics; 997/1087 start frames changed; 277 scored tasks changed
+- scored task = instruction's template task; CALVIN oracle on the recorded s->e transition: completes it in 1041/1087 (95.8%);
+  the other 46 complete no task (step ends early); none completes a different task. Old mapping: 986/1087 for its own task.
+- structure: rows are 1-frame-shifted 64-frame windows of the same action (atomic 1 = 38-102, atomic 2 = 39-103, ...),
+  about 15 rows per action -> ~99 physical actions (same-task clusters) behind the 1,087 rows.
+- smoke test (ground-truth goals, rows 0-2): 3/3 success, resets work.

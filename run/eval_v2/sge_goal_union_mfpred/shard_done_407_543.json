@@ -1,0 +1,9 @@
+{
+  "method_name": "sge_goal_union_mfpred",
+  "row_start": 407,
+  "row_end": 543,
+  "evaluated": 136,
+  "skipped": 0,
+  "success_count": 113,
+  "shard_success_rate": 0.8308823529411765
+}
