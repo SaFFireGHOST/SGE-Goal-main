@@ -1,0 +1,2734 @@
+[
+ {
+  "cluster": 0,
+  "task": "open_drawer",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 0.9333333333333333,
+   "gtmf": 0.9333333333333333,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.0732411082460871
+  },
+  "amb": 0,
+  "rows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   16
+  ],
+  "instr": [
+   "grasp the handle of the drawer, then open it",
+   "open the drawer",
+   "pull the drawer"
+  ]
+ },
+ {
+  "cluster": 1,
+  "task": "turn_on_led",
+  "n": 15,
+  "w5": 2,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.4
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   13,
+   15,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   37
+  ],
+  "instr": [
+   "push down the button to turn on the green light",
+   "push down the button to turn on the led light",
+   "toggle the button to turn on the green light"
+  ]
+ },
+ {
+  "cluster": 2,
+  "task": "lift_blue_block_slider",
+  "n": 15,
+  "w5": 3,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   38,
+   39,
+   40,
+   44,
+   47,
+   51,
+   53
+  ],
+  "instr": [
+   "in the sliding cabinet grasp the blue block",
+   "lift the blue block lying in the sliding cabinet",
+   "lift the blue block on the shelf"
+  ]
+ },
+ {
+  "cluster": 3,
+  "task": "move_slider_left",
+  "n": 15,
+  "w5": 4,
+  "rate": {
+   "gt": 0.8,
+   "gtmf": 0.9333333333333333,
+   "ours": 0.9333333333333333,
+   "ref": 0.26666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": -0.4101502061780806,
+   "ours": -0.23018634020198192
+  },
+  "amb": 0,
+  "rows": [
+   41,
+   42,
+   43,
+   45,
+   46,
+   48,
+   49,
+   50,
+   52,
+   54,
+   55,
+   56,
+   57,
+   60,
+   61
+  ],
+  "instr": [
+   "grasp the door handle and move the door to the left",
+   "grasp the door handle and slide the door to the left",
+   "move the door all the way to the left"
+  ]
+ },
+ {
+  "cluster": 4,
+  "task": "lift_red_block_slider",
+  "n": 15,
+  "w5": 5,
+  "rate": {
+   "gt": 0.3333333333333333,
+   "gtmf": 0.4666666666666667,
+   "ours": 0.5333333333333333,
+   "ref": 0.6
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": -0.9850929059098519,
+   "ours": -0.6630936050136711
+  },
+  "amb": 0,
+  "rows": [
+   58,
+   59,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74
+  ],
+  "instr": [
+   "in the cabinet grasp the red block",
+   "in the slider grasp the red block",
+   "lift the red block lying in the cabinet"
+  ]
+ },
+ {
+  "cluster": 6,
+  "task": "close_drawer",
+  "n": 15,
+  "w5": 5,
+  "rate": {
+   "gt": 0.9333333333333333,
+   "gtmf": 0.9333333333333333,
+   "ours": 0.2,
+   "ref": 0.13333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 3.6062526631644047
+  },
+  "amb": 0,
+  "rows": [
+   87,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   98,
+   99,
+   100,
+   101,
+   103,
+   104,
+   105
+  ],
+  "instr": [
+   "go close the drawer",
+   "grasp the drawer handle and close it",
+   "grasp the handle of the drawer and close it"
+  ]
+ },
+ {
+  "cluster": 7,
+  "task": "lift_pink_block_table",
+  "n": 15,
+  "w5": 7,
+  "rate": {
+   "gt": 0.7333333333333333,
+   "gtmf": 0.6,
+   "ours": 0.6666666666666666,
+   "ref": 0.6
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.7885625987828533,
+   "ours": 0.1600841365950174
+  },
+  "amb": 0,
+  "rows": [
+   102,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   120
+  ],
+  "instr": [
+   "grasp the pink block and lift it up",
+   "grasp the pink block on the table and lift it up",
+   "grasp the pink block on the table, then lift it up"
+  ]
+ },
+ {
+  "cluster": 9,
+  "task": "turn_on_lightbulb",
+  "n": 15,
+  "w5": 8,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   143,
+   144,
+   145,
+   147,
+   148,
+   150,
+   151
+  ],
+  "instr": [
+   "move the light switch to turn on the light bulb",
+   "move the light switch to turn on the yellow light",
+   "toggle the light switch to turn on the light bulb"
+  ]
+ },
+ {
+  "cluster": 11,
+  "task": "lift_blue_block_table",
+  "n": 15,
+  "w5": 9,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   164,
+   166,
+   167,
+   168,
+   169,
+   170,
+   171,
+   172,
+   173,
+   174,
+   175,
+   176,
+   179,
+   180,
+   181
+  ],
+  "instr": [
+   "grasp the blue block and lift it up",
+   "grasp the blue block on the table and lift it up",
+   "grasp the blue block on the table, then lift it up"
+  ]
+ },
+ {
+  "cluster": 12,
+  "task": "open_drawer",
+  "n": 16,
+  "w5": 13,
+  "rate": {
+   "gt": 0.875,
+   "gtmf": 0.875,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.2890408021854469
+  },
+  "amb": 0,
+  "rows": [
+   177,
+   178,
+   182,
+   183,
+   184,
+   185,
+   186,
+   187,
+   188,
+   189,
+   190,
+   191,
+   192,
+   193,
+   196,
+   197
+  ],
+  "instr": [
+   "grasp the drawer handle, then open it",
+   "grasp the handle of the drawer, then open it",
+   "open the cabinet drawer"
+  ]
+ },
+ {
+  "cluster": 13,
+  "task": "push_into_drawer",
+  "n": 1,
+  "w5": 14,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   194
+  ],
+  "instr": [
+   "push the object that it falls into the drawer"
+  ]
+ },
+ {
+  "cluster": 15,
+  "task": "lift_pink_block_slider",
+  "n": 15,
+  "w5": 15,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   208,
+   210,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   218,
+   219,
+   220,
+   221,
+   222,
+   223,
+   224
+  ],
+  "instr": [
+   "grasp the pink block lying in the cabinet",
+   "grasp the pink block lying in the slider",
+   "grasp the pink block lying on the shelf"
+  ]
+ },
+ {
+  "cluster": 17,
+  "task": "turn_off_lightbulb",
+  "n": 15,
+  "w5": 18,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.13333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   232,
+   233,
+   234,
+   236,
+   237,
+   238,
+   239,
+   240,
+   241,
+   242,
+   243,
+   244,
+   245,
+   246,
+   247
+  ],
+  "instr": [
+   "move down the switch",
+   "move the light switch to turn off the yellow light",
+   "push the switch downwards"
+  ]
+ },
+ {
+  "cluster": 18,
+  "task": "move_slider_right",
+  "n": 15,
+  "w5": 19,
+  "rate": {
+   "gt": 0.5333333333333333,
+   "gtmf": 0.6666666666666666,
+   "ours": 0.5333333333333333,
+   "ref": 0.26666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": -2.828937806005051,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   248,
+   249,
+   250,
+   251,
+   252,
+   253,
+   254,
+   255,
+   256,
+   257,
+   258,
+   260,
+   261,
+   263,
+   264
+  ],
+  "instr": [
+   "grasp the door handle and move the door to the right",
+   "grasp the door handle and slide the door to the right",
+   "grasp the door handle, then slide the door to the right"
+  ]
+ },
+ {
+  "cluster": 19,
+  "task": "close_drawer",
+  "n": 15,
+  "w5": 20,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.6666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   259,
+   262,
+   265,
+   266,
+   267,
+   268,
+   269,
+   270,
+   271,
+   272,
+   273,
+   274,
+   275,
+   276,
+   277
+  ],
+  "instr": [
+   "close the cabinet drawer",
+   "close the drawer",
+   "go close the drawer"
+  ]
+ },
+ {
+  "cluster": 21,
+  "task": "move_slider_left",
+  "n": 15,
+  "w5": 22,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.8,
+   "ours": 0.6666666666666666,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 7.180244361982318,
+   "ours": 11.777431781357151
+  },
+  "amb": 0,
+  "rows": [
+   287,
+   294,
+   295,
+   296,
+   297,
+   298,
+   299,
+   300,
+   301,
+   302,
+   303,
+   305,
+   307,
+   316,
+   321
+  ],
+  "instr": [
+   "grasp the door handle and slide the door to the left",
+   "grasp the door handle, then move the door to the left",
+   "grasp the door handle, then slide the door to the left"
+  ]
+ },
+ {
+  "cluster": 22,
+  "task": "turn_on_lightbulb",
+  "n": 15,
+  "w5": 23,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.6666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   304,
+   306,
+   308,
+   309,
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   317,
+   323,
+   324,
+   326,
+   327
+  ],
+  "instr": [
+   "move the light switch to turn on the light bulb",
+   "move up the switch",
+   "push the switch upwards"
+  ]
+ },
+ {
+  "cluster": 23,
+  "task": "lift_blue_block_drawer",
+  "n": 15,
+  "w5": 24,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   318,
+   319,
+   320,
+   322,
+   325,
+   328,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   339
+  ],
+  "instr": [
+   "grasp the blue block from the drawer",
+   "grasp the blue block in the drawer",
+   "grasp the blue block lying in the drawer"
+  ]
+ },
+ {
+  "cluster": 25,
+  "task": "lift_red_block_drawer",
+  "n": 15,
+  "w5": 20,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   352,
+   354,
+   355,
+   356,
+   357,
+   358,
+   359,
+   360,
+   361,
+   362,
+   363,
+   364,
+   366,
+   371,
+   372
+  ],
+  "instr": [
+   "go towards the red block in the drawer and grasp it",
+   "go towards the red block in the drawer and lift it",
+   "go towards the red block in the drawer and pick it up"
+  ]
+ },
+ {
+  "cluster": 26,
+  "task": "push_red_block_right",
+  "n": 15,
+  "w5": 15,
+  "rate": {
+   "gt": 0.9333333333333333,
+   "gtmf": 0.7333333333333333,
+   "ours": 1.0,
+   "ref": 0.4
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 6.032582353304818,
+   "ours": -1.9618153994487244
+  },
+  "amb": 0,
+  "rows": [
+   365,
+   367,
+   368,
+   369,
+   370,
+   373,
+   374,
+   375,
+   376,
+   377,
+   378,
+   379,
+   380,
+   381,
+   386
+  ],
+  "instr": [
+   "go slide the red block to the right",
+   "push right the red block",
+   "push the red block to the right"
+  ]
+ },
+ {
+  "cluster": 27,
+  "task": "lift_pink_block_drawer",
+  "n": 15,
+  "w5": 10,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   382,
+   383,
+   384,
+   385,
+   387,
+   388,
+   389,
+   390,
+   391,
+   392,
+   393,
+   394,
+   395,
+   396,
+   398
+  ],
+  "instr": [
+   "go towards the pink block in the drawer and grasp it",
+   "go towards the pink block in the drawer and lift it",
+   "grasp the pink block from the drawer"
+  ]
+ },
+ {
+  "cluster": 28,
+  "task": "lift_red_block_table",
+  "n": 15,
+  "w5": 5,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.9333333333333333,
+   "ours": 1.0,
+   "ref": 0.6666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.5394992348483996,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   397,
+   399,
+   400,
+   401,
+   402,
+   403,
+   404,
+   405,
+   406,
+   409,
+   411,
+   413,
+   418,
+   419,
+   426
+  ],
+  "instr": [
+   "grasp the red block and lift it up",
+   "grasp the red block on the table, then lift it up",
+   "lift the red block"
+  ]
+ },
+ {
+  "cluster": 5,
+  "task": "place_in_drawer",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 0.6,
+   "gtmf": 0.4666666666666667,
+   "ours": 0.4,
+   "ref": 0.6
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.16479249355369774,
+   "ours": 0.31389046391179676
+  },
+  "amb": 0,
+  "rows": [
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   88,
+   89,
+   97
+  ],
+  "instr": [
+   "go towards the drawer and store the object",
+   "move to the drawer and store the object",
+   "place the grasped object in the drawer"
+  ]
+ },
+ {
+  "cluster": 8,
+  "task": "place_in_slider",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 0.6,
+   "gtmf": 0.6,
+   "ours": 0.8,
+   "ref": 0.26666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.03138904639118323
+  },
+  "amb": 0,
+  "rows": [
+   119,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   142
+  ],
+  "instr": [
+   "place the block in the slider",
+   "place the object in the slider",
+   "put the block in the slider"
+  ]
+ },
+ {
+  "cluster": 10,
+  "task": "turn_off_led",
+  "n": 15,
+  "w5": 2,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.7333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   146,
+   149,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   165
+  ],
+  "instr": [
+   "push down the button to turn off the green light",
+   "push the button to turn off the green light",
+   "turn off the green lamp"
+  ]
+ },
+ {
+  "cluster": 14,
+  "task": "place_in_drawer",
+  "n": 13,
+  "w5": 1,
+  "rate": {
+   "gt": 0.23076923076923078,
+   "gtmf": 0.3076923076923077,
+   "ours": 0.23076923076923078,
+   "ref": 0.38461538461538464
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": -0.03923630798897193,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   195,
+   198,
+   199,
+   200,
+   201,
+   202,
+   203,
+   204,
+   205,
+   206,
+   207,
+   209,
+   211
+  ],
+  "instr": [
+   "move to the drawer and place the object",
+   "move to the drawer and store the object",
+   "move to the drawer, then place the object"
+  ]
+ },
+ {
+  "cluster": 16,
+  "task": "place_in_drawer",
+  "n": 8,
+  "w5": 2,
+  "rate": {
+   "gt": 0.75,
+   "gtmf": 0.75,
+   "ours": 0.5,
+   "ref": 0.625
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.13601920102844645
+  },
+  "amb": 0,
+  "rows": [
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   235
+  ],
+  "instr": [
+   "go towards the drawer and place the object",
+   "move to the drawer, then place the object",
+   "place the grasped object in the drawer"
+  ]
+ },
+ {
+  "cluster": 20,
+  "task": "turn_on_led",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   278,
+   279,
+   280,
+   281,
+   282,
+   283,
+   284,
+   285,
+   286,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293
+  ],
+  "instr": [
+   "push down the button to turn on the green light",
+   "push down the button to turn on the led",
+   "push down the button to turn on the led light"
+  ]
+ },
+ {
+  "cluster": 24,
+  "task": "place_in_slider",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 0.26666666666666666,
+   "gtmf": 0.3333333333333333,
+   "ours": 0.3333333333333333,
+   "ref": 0.06666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   337,
+   338,
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   347,
+   348,
+   349,
+   350,
+   351,
+   353
+  ],
+  "instr": [
+   "place the block in the cabinet",
+   "place the block in the sliding cabinet",
+   "place the object in the sliding cabinet"
+  ]
+ },
+ {
+  "cluster": 29,
+  "task": "push_red_block_left",
+  "n": 4,
+  "w5": 1,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 0.75,
+   "ref": 0.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.038843944909082495
+  },
+  "amb": 0,
+  "rows": [
+   407,
+   408,
+   412,
+   432
+  ],
+  "instr": [
+   "push left the red block",
+   "push the red block towards the left",
+   "sweep the red block to the left"
+  ]
+ },
+ {
+  "cluster": 30,
+  "task": "rotate_pink_block_left",
+  "n": 11,
+  "w5": 2,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   410,
+   414,
+   415,
+   416,
+   417,
+   420,
+   421,
+   422,
+   423,
+   424,
+   433
+  ],
+  "instr": [
+   "grasp the pink block and rotate it left",
+   "grasp the pink block, then rotate it left",
+   "rotate left the pink block"
+  ]
+ },
+ {
+  "cluster": 32,
+  "task": "lift_red_block_table",
+  "n": 15,
+  "w5": 3,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   442,
+   444,
+   445,
+   446,
+   447,
+   448,
+   449,
+   450,
+   451,
+   452,
+   453,
+   454,
+   455,
+   456,
+   457
+  ],
+  "instr": [
+   "grasp the red block and lift it up",
+   "grasp the red block on the table, then lift it up",
+   "lift the red block from the table"
+  ]
+ },
+ {
+  "cluster": 34,
+  "task": "unstack_block",
+  "n": 9,
+  "w5": 4,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   471,
+   472,
+   474,
+   476,
+   477,
+   478,
+   479,
+   481,
+   485
+  ],
+  "instr": [
+   "collapse the stacked blocks",
+   "remove a block from the stack",
+   "remove the top block"
+  ]
+ },
+ {
+  "cluster": 36,
+  "task": "stack_block",
+  "n": 15,
+  "w5": 5,
+  "rate": {
+   "gt": 0.7333333333333333,
+   "gtmf": 0.8,
+   "ours": 0.6,
+   "ref": 0.4666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": -0.13793742053012892,
+   "ours": 0.2974112145564263
+  },
+  "amb": 0,
+  "rows": [
+   494,
+   496,
+   499,
+   500,
+   501,
+   502,
+   503,
+   504,
+   506,
+   509,
+   510,
+   512,
+   520,
+   521,
+   526
+  ],
+  "instr": [
+   "place the grasped block on top of another block",
+   "put the block on top of another block",
+   "put the grasped block on top of a block"
+  ]
+ },
+ {
+  "cluster": 38,
+  "task": "lift_pink_block_table",
+  "n": 15,
+  "w5": 10,
+  "rate": {
+   "gt": 0.6666666666666666,
+   "gtmf": 0.5333333333333333,
+   "ours": 0.6,
+   "ref": 0.26666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.7451410846083917,
+   "ours": 0.36585677404830363
+  },
+  "amb": 0,
+  "rows": [
+   519,
+   522,
+   524,
+   525,
+   527,
+   529,
+   530,
+   531,
+   533,
+   535,
+   542,
+   550,
+   551,
+   597,
+   598
+  ],
+  "instr": [
+   "grasp the pink block and lift it up",
+   "grasp the pink block on the table and lift it up",
+   "grasp the pink block on the table, then lift it up"
+  ]
+ },
+ {
+  "cluster": 40,
+  "task": "move_slider_right",
+  "n": 15,
+  "w5": 8,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.8666666666666667,
+   "ours": 0.8666666666666667,
+   "ref": 0.06666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.34946471648846966,
+   "ours": 0.37039074741591804
+  },
+  "amb": 0,
+  "rows": [
+   538,
+   540,
+   541,
+   543,
+   544,
+   545,
+   546,
+   548,
+   549,
+   552,
+   553,
+   554,
+   555,
+   566,
+   570
+  ],
+  "instr": [
+   "grasp the door handle and slide the door to the right",
+   "grasp the door handle, then slide the door to the right",
+   "move the door all the way to the right and let go"
+  ]
+ },
+ {
+  "cluster": 41,
+  "task": "lift_blue_block_table",
+  "n": 15,
+  "w5": 6,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   556,
+   557,
+   558,
+   559,
+   560,
+   561,
+   562,
+   563,
+   564,
+   565,
+   568,
+   569,
+   572,
+   576,
+   581
+  ],
+  "instr": [
+   "grasp the blue block on the table and lift it up",
+   "grasp the blue block on the table, then lift it up",
+   "grasp the blue block, then lift it up"
+  ]
+ },
+ {
+  "cluster": 42,
+  "task": "push_pink_block_left",
+  "n": 1,
+  "w5": 4,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   567
+  ],
+  "instr": [
+   "go push the pink block to the left"
+  ]
+ },
+ {
+  "cluster": 43,
+  "task": "turn_off_lightbulb",
+  "n": 1,
+  "w5": 2,
+  "rate": {
+   "gt": 0.0,
+   "gtmf": 0.0,
+   "ours": 1.0,
+   "ref": 0.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.010201440077132418
+  },
+  "amb": 0,
+  "rows": [
+   573
+  ],
+  "instr": [
+   "turn off the yellow light"
+  ]
+ },
+ {
+  "cluster": 31,
+  "task": "turn_off_led",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 0.8666666666666667,
+   "gtmf": 0.8666666666666667,
+   "ours": 1.0,
+   "ref": 0.8
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.07141008053993403
+  },
+  "amb": 0,
+  "rows": [
+   425,
+   427,
+   428,
+   429,
+   430,
+   431,
+   434,
+   435,
+   436,
+   437,
+   438,
+   439,
+   440,
+   441,
+   443
+  ],
+  "instr": [
+   "push down the button to turn off the led light",
+   "toggle the button to turn off the green light",
+   "toggle the button to turn off the led light"
+  ]
+ },
+ {
+  "cluster": 33,
+  "task": "stack_block",
+  "n": 15,
+  "w5": 2,
+  "rate": {
+   "gt": 0.4666666666666667,
+   "gtmf": 0.3333333333333333,
+   "ours": 0.4666666666666667,
+   "ref": 0.26666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.23576661511597052,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   458,
+   459,
+   460,
+   461,
+   462,
+   463,
+   464,
+   465,
+   466,
+   467,
+   468,
+   469,
+   470,
+   473,
+   475
+  ],
+  "instr": [
+   "place the block on top of another block",
+   "place the grasped block on top of another block",
+   "put the block on top of another block"
+  ]
+ },
+ {
+  "cluster": 35,
+  "task": "lift_blue_block_slider",
+  "n": 15,
+  "w5": 3,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   480,
+   482,
+   483,
+   484,
+   486,
+   487,
+   488,
+   489,
+   490,
+   491,
+   492,
+   493,
+   495,
+   497,
+   498
+  ],
+  "instr": [
+   "in the slider grasp the blue block",
+   "lift the blue block lying in the sliding cabinet",
+   "pick up the blue block from the shelf"
+  ]
+ },
+ {
+  "cluster": 37,
+  "task": "unstack_block",
+  "n": 13,
+  "w5": 4,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   505,
+   507,
+   508,
+   511,
+   513,
+   514,
+   515,
+   516,
+   517,
+   518,
+   523,
+   528,
+   599
+  ],
+  "instr": [
+   "collapse the stacked blocks",
+   "remove the top block",
+   "take off the block that is on top of the other one"
+  ]
+ },
+ {
+  "cluster": 39,
+  "task": "rotate_pink_block_left",
+  "n": 6,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 0.6666666666666666,
+   "ref": 0.8333333333333334
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   532,
+   534,
+   536,
+   537,
+   539,
+   547
+  ],
+  "instr": [
+   "grasp the pink block and turn it left",
+   "grasp the pink block, then turn it left",
+   "rotate the pink block 90 degrees to the left"
+  ]
+ },
+ {
+  "cluster": 47,
+  "task": "lift_blue_block_drawer",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   602,
+   603,
+   604,
+   605,
+   608,
+   609,
+   610,
+   612,
+   614,
+   616,
+   620,
+   623,
+   627,
+   633,
+   643
+  ],
+  "instr": [
+   "go towards the blue block in the drawer and grasp it",
+   "grasp the blue block in the drawer",
+   "grasp the blue block lying in the drawer"
+  ]
+ },
+ {
+  "cluster": 48,
+  "task": "lift_red_block_drawer",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   613,
+   615,
+   618,
+   619,
+   621,
+   624,
+   625,
+   626,
+   628,
+   629,
+   630,
+   631,
+   632,
+   638,
+   644
+  ],
+  "instr": [
+   "go towards the red block in the drawer and grasp it",
+   "go towards the red block in the drawer and pick it up",
+   "grasp the red block from the drawer"
+  ]
+ },
+ {
+  "cluster": 50,
+  "task": "push_into_drawer",
+  "n": 10,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   634,
+   636,
+   637,
+   639,
+   640,
+   641,
+   642,
+   645,
+   647,
+   651
+  ],
+  "instr": [
+   "push the object into the drawer",
+   "push the object that it falls into the drawer",
+   "slide the block into the drawer"
+  ]
+ },
+ {
+  "cluster": 53,
+  "task": "lift_pink_block_drawer",
+  "n": 15,
+  "w5": 1,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   662,
+   663,
+   664,
+   665,
+   666,
+   667,
+   668,
+   669,
+   670,
+   671,
+   672,
+   673,
+   674,
+   677,
+   678
+  ],
+  "instr": [
+   "go towards the pink block in the drawer and lift it",
+   "go towards the pink block in the drawer and pick it up",
+   "grasp the pink block from the drawer"
+  ]
+ },
+ {
+  "cluster": 54,
+  "task": "rotate_pink_block_right",
+  "n": 9,
+  "w5": 2,
+  "rate": {
+   "gt": 0.8888888888888888,
+   "gtmf": 0.8888888888888888,
+   "ours": 1.0,
+   "ref": 0.5555555555555556
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": -0.07975142897907261
+  },
+  "amb": 0,
+  "rows": [
+   675,
+   676,
+   679,
+   680,
+   681,
+   682,
+   683,
+   684,
+   686
+  ],
+  "instr": [
+   "grasp the pink block, then turn it right",
+   "rotate the pink block 90 degrees to the right",
+   "rotate the pink block to the right"
+  ]
+ },
+ {
+  "cluster": 55,
+  "task": "rotate_red_block_left",
+  "n": 14,
+  "w5": 3,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.7857142857142857
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   685,
+   687,
+   688,
+   689,
+   690,
+   691,
+   692,
+   693,
+   694,
+   695,
+   696,
+   697,
+   698,
+   699
+  ],
+  "instr": [
+   "grasp the red block and rotate it left",
+   "grasp the red block, then rotate it left",
+   "grasp the red block, then turn it left"
+  ]
+ },
+ {
+  "cluster": 56,
+  "task": "rotate_red_block_left",
+  "n": 12,
+  "w5": 3,
+  "rate": {
+   "gt": 0.8333333333333334,
+   "gtmf": 0.75,
+   "ours": 0.8333333333333334,
+   "ref": 0.6666666666666666
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.11393061282724659,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   700,
+   701,
+   702,
+   703,
+   704,
+   705,
+   708,
+   709,
+   710,
+   713,
+   722,
+   725
+  ],
+  "instr": [
+   "grasp the red block and rotate it left",
+   "grasp the red block and turn it left",
+   "grasp the red block, then turn it left"
+  ]
+ },
+ {
+  "cluster": 57,
+  "task": "rotate_red_block_right",
+  "n": 7,
+  "w5": 3,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   706,
+   707,
+   711,
+   712,
+   714,
+   716,
+   718
+  ],
+  "instr": [
+   "rotate right the red block",
+   "rotate the red block 90 degrees to the right",
+   "rotate the red block to the right"
+  ]
+ },
+ {
+  "cluster": 58,
+  "task": "rotate_blue_block_right",
+  "n": 14,
+  "w5": 2,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 0.9285714285714286,
+   "ref": 0.5
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.059813571734302684
+  },
+  "amb": 0,
+  "rows": [
+   715,
+   717,
+   719,
+   720,
+   721,
+   723,
+   724,
+   726,
+   727,
+   728,
+   729,
+   730,
+   731,
+   735
+  ],
+  "instr": [
+   "grasp the blue block and rotate it right",
+   "grasp the blue block, then turn it right",
+   "rotate the blue block 90 degrees to the right"
+  ]
+ },
+ {
+  "cluster": 59,
+  "task": "rotate_blue_block_right",
+  "n": 14,
+  "w5": 1,
+  "rate": {
+   "gt": 0.8571428571428571,
+   "gtmf": 0.8571428571428571,
+   "ours": 0.8571428571428571,
+   "ref": 0.7857142857142857
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   732,
+   733,
+   734,
+   736,
+   737,
+   738,
+   739,
+   740,
+   741,
+   742,
+   743,
+   744,
+   746,
+   747
+  ],
+  "instr": [
+   "grasp the blue block and rotate it right",
+   "grasp the blue block, then rotate it right",
+   "grasp the blue block, then turn it right"
+  ]
+ },
+ {
+  "cluster": 64,
+  "task": "rotate_red_block_right",
+  "n": 7,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   801,
+   802,
+   807,
+   809,
+   810,
+   817,
+   823
+  ],
+  "instr": [
+   "grasp the red block and rotate it right",
+   "grasp the red block, then rotate it right",
+   "rotate the red block 90 degrees to the right"
+  ]
+ },
+ {
+  "cluster": 65,
+  "task": "rotate_pink_block_right",
+  "n": 14,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   803,
+   804,
+   806,
+   808,
+   811,
+   812,
+   813,
+   814,
+   815,
+   818,
+   819,
+   822,
+   825,
+   826
+  ],
+  "instr": [
+   "grasp the pink block and rotate it right",
+   "grasp the pink block and turn it right",
+   "grasp the pink block, then turn it right"
+  ]
+ },
+ {
+  "cluster": 67,
+  "task": "push_blue_block_right",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   858
+  ],
+  "instr": [
+   "sweep the blue block to the right"
+  ]
+ },
+ {
+  "cluster": 68,
+  "task": "rotate_blue_block_left",
+  "n": 12,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   833,
+   834,
+   836,
+   839,
+   840,
+   844,
+   845,
+   846,
+   849,
+   853,
+   861,
+   886
+  ],
+  "instr": [
+   "grasp the blue block and turn it left",
+   "rotate left the blue block",
+   "rotate the blue block 90 degrees to the left"
+  ]
+ },
+ {
+  "cluster": 69,
+  "task": "rotate_blue_block_right",
+  "n": 8,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   842,
+   847,
+   848,
+   850,
+   851,
+   856,
+   877,
+   897
+  ],
+  "instr": [
+   "grasp the blue block and turn it right",
+   "grasp the blue block, then rotate it right",
+   "rotate the blue block to the right"
+  ]
+ },
+ {
+  "cluster": 70,
+  "task": "push_pink_block_left",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   852,
+   854,
+   855,
+   857,
+   859,
+   860,
+   862,
+   863,
+   864,
+   865,
+   866,
+   868,
+   879,
+   894,
+   898
+  ],
+  "instr": [
+   "go slide the pink block to the left",
+   "push left the pink block",
+   "push the pink block to the left"
+  ]
+ },
+ {
+  "cluster": 71,
+  "task": "push_pink_block_right",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   870
+  ],
+  "instr": [
+   "slide the pink block to the right"
+  ]
+ },
+ {
+  "cluster": 73,
+  "task": "push_blue_block_right",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 0.6666666666666666,
+   "gtmf": 0.8,
+   "ours": 0.06666666666666667,
+   "ref": 0.4666666666666667
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   876,
+   880,
+   882,
+   883,
+   884,
+   885,
+   888,
+   889,
+   890,
+   891,
+   892,
+   893,
+   895,
+   896,
+   899
+  ],
+  "instr": [
+   "go push the blue block to the right",
+   "push right the blue block",
+   "slide right the blue block"
+  ]
+ },
+ {
+  "cluster": 75,
+  "task": "push_blue_block_right",
+  "n": 14,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8571428571428571
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   901,
+   904,
+   906,
+   907,
+   908,
+   909,
+   911,
+   912,
+   913,
+   914,
+   922,
+   924,
+   925,
+   928
+  ],
+  "instr": [
+   "push right the blue block",
+   "push the blue block towards the right",
+   "slide right the blue block"
+  ]
+ },
+ {
+  "cluster": 79,
+  "task": "push_pink_block_left",
+  "n": 2,
+  "w5": 0,
+  "rate": {
+   "gt": 0.0,
+   "gtmf": 0.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   953,
+   958
+  ],
+  "instr": [
+   "go slide the pink block to the left",
+   "push the pink block towards the left"
+  ]
+ },
+ {
+  "cluster": 81,
+  "task": "push_pink_block_left",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   973
+  ],
+  "instr": [
+   "sweep the pink block to the left"
+  ]
+ },
+ {
+  "cluster": 83,
+  "task": "push_pink_block_right",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   986
+  ],
+  "instr": [
+   "push the pink block to the right"
+  ]
+ },
+ {
+  "cluster": 80,
+  "task": "push_pink_block_left",
+  "n": 13,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.6153846153846154,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   943,
+   944,
+   946,
+   948,
+   952,
+   954,
+   955,
+   956,
+   957,
+   959,
+   960,
+   975,
+   977
+  ],
+  "instr": [
+   "go push the pink block to the left",
+   "go slide the pink block to the left",
+   "push left the pink block"
+  ]
+ },
+ {
+  "cluster": 82,
+  "task": "push_pink_block_right",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.7333333333333333,
+   "ours": 0.8666666666666667,
+   "ref": 0.9333333333333333
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   962,
+   963,
+   964,
+   965,
+   966,
+   967,
+   968,
+   969,
+   970,
+   971,
+   972,
+   978,
+   982,
+   985,
+   989
+  ],
+  "instr": [
+   "go push the pink block to the right",
+   "go slide the pink block to the right",
+   "push right the pink block"
+  ]
+ },
+ {
+  "cluster": 85,
+  "task": "push_red_block_left",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   988,
+   990,
+   992,
+   994,
+   995,
+   997,
+   998,
+   1000,
+   1001,
+   1003,
+   1005,
+   1007,
+   1009,
+   1022,
+   1032
+  ],
+  "instr": [
+   "go push the red block to the left",
+   "push left the red block",
+   "push the red block to the left"
+  ]
+ },
+ {
+  "cluster": 86,
+  "task": "push_red_block_right",
+  "n": 2,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1004,
+   1008
+  ],
+  "instr": [
+   "go push the red block to the right",
+   "slide right the red block"
+  ]
+ },
+ {
+  "cluster": 87,
+  "task": "push_pink_block_right",
+  "n": 2,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.5
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1039,
+   1060
+  ],
+  "instr": [
+   "go push the pink block to the right",
+   "sweep the pink block to the right"
+  ]
+ },
+ {
+  "cluster": 88,
+  "task": "push_pink_block_right",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1067
+  ],
+  "instr": [
+   "slide right the pink block"
+  ]
+ },
+ {
+  "cluster": 89,
+  "task": "push_red_block_right",
+  "n": 7,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 0.7142857142857143,
+   "ours": 1.0,
+   "ref": 0.8571428571428571
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1043,
+   1045,
+   1050,
+   1051,
+   1055,
+   1065,
+   1068
+  ],
+  "instr": [
+   "go push the red block to the right",
+   "push right the red block",
+   "push the red block to the right"
+  ]
+ },
+ {
+  "cluster": 90,
+  "task": "push_red_block_left",
+  "n": 15,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1049,
+   1052,
+   1053,
+   1056,
+   1057,
+   1058,
+   1059,
+   1061,
+   1062,
+   1063,
+   1064,
+   1070,
+   1073,
+   1077,
+   1080
+  ],
+  "instr": [
+   "go push the red block to the left",
+   "push the red block to the left",
+   "push the red block towards the left"
+  ]
+ },
+ {
+  "cluster": 92,
+  "task": "push_red_block_right",
+  "n": 5,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1066,
+   1072,
+   1079,
+   1082,
+   1085
+  ],
+  "instr": [
+   "push the red block towards the right",
+   "slide right the red block",
+   "slide the red block towards the right"
+  ]
+ },
+ {
+  "cluster": 91,
+  "task": "push_red_block_left",
+  "n": 1,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 1.0
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1071
+  ],
+  "instr": [
+   "slide the red block towards the left"
+  ]
+ },
+ {
+  "cluster": 94,
+  "task": "push_pink_block_right",
+  "n": 6,
+  "w5": 0,
+  "rate": {
+   "gt": 1.0,
+   "gtmf": 1.0,
+   "ours": 1.0,
+   "ref": 0.8333333333333334
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1016,
+   1018,
+   1019,
+   1021,
+   1031,
+   1035
+  ],
+  "instr": [
+   "go slide the pink block to the right",
+   "slide right the pink block",
+   "slide the pink block to the right"
+  ]
+ },
+ {
+  "cluster": 95,
+  "task": "push_blue_block_left",
+  "n": 5,
+  "w5": 0,
+  "rate": {
+   "gt": 0.6,
+   "gtmf": 0.6,
+   "ours": 0.8,
+   "ref": 0.4
+  },
+  "cl5_gain_if_gt": {
+   "gtmf": 0.0,
+   "ours": 0.0
+  },
+  "amb": 0,
+  "rows": [
+   1023,
+   1024,
+   1025,
+   1026,
+   1041
+  ],
+  "instr": [
+   "go slide the blue block to the left",
+   "push the blue block towards the left",
+   "slide left the blue block"
+  ]
+ }
+]

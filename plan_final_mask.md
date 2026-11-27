@@ -13,8 +13,11 @@ its §6–8 are superseded here. Last updated 2026-11-26.
   - Ref (EVF-SAM `M_i` + FLUX Step 2) 71.76 / 14.13, or 72.13 CL1 with colour naming.
   - Ours vs Ref at the action level: 46 better, 8 worse (p = 1e-7).
 
-  Ours ties ground-truth `M_f` on clean rows, and the gap is in colour-free instructions. The CL5 gap from
-  ground-truth `M_f` to ground-truth goals (55 → 67) is next to diagnose.
+  Ours ties ground-truth `M_f` on clean rows, and the gap is in colour-free instructions.
+- **The CL5 gap from ground-truth `M_f` to ground-truth goals (55 → 67) is mostly noise (§0.3).** CL-n multiplies
+  CL1 rates over chain windows that are counted several times. Two clusters (6 rows) explain all of it, and
+  intervals are about ±10. The remaining predictor failure is arm-only masks that miss a moved drawer front, slider
+  door or pushed block.
 - **Pipeline:** Step 1 learned `M_i` (EVF-SAM, test IoU 0.715) → Step 2 `M_f` (released FLUX-Kontext
   LoRA) → Step 3 goal image → frozen GR-MG.
 - **The bottleneck is `M_f`:**
@@ -232,6 +235,63 @@ windows, across all four recordings, so no row matched exactly.
   `sge_goal`.
 - **FLUX cache:** `~/.cache` was recreated around 2026-11-24, which wiped the FLUX.1-Kontext-dev cache and the HF
   login. The model was downloaded again (42 min; `run/final_mask/fetch_flux_then_pid.sh`) after logging in.
+
+### 0.3 CL5 gap diagnosis: a few clusters, double-counted windows, and noise (2026-11-27)
+
+`run/eval_v2/cl5_diag/cl5_diag.py` → `cl5_diag.txt`, `cl5_clusters.json`; image sheets `sheet.py` →
+`cl5_cluster_{21,26,6,73}.png`. Uses the existing v2 results only.
+
+- **CL-n is not a multi-step rollout.** `aggregate_chain_success.py` takes a size-weighted mean, over length-n sliding
+  windows of chain skeletons, of the product of per-cluster success counts. So it depends only on single-step (CL1)
+  rates. Error does not build up along a chain; a weak cluster is just multiplied in many times.
+- **Skeletons share tails, so windows repeat.** The chain definition is the original `build_chains` one.
+  - Clusters 21–28 sit in 5–6 of the 22 skeletons, and identical windows (e.g. 21→22→23→25→26) are counted up to
+    5 times. That's 68 five-step windows, of which 37 are unique.
+  - Cluster 21 (`move_slider_left`) is in 22 of them.
+- **The gap is a few clusters.** Giving one cluster the ground-truth-goal rate:
+  - Ground-truth `M_f`: fixing cluster 21 (3 rows) gives 55.42 → 62.60. Adding cluster 26 (`push_red_block_right`,
+    3 more rows) gives **69.07, above ground-truth goals (67.24)**.
+  - Ours: cluster 21 (5 rows) gives 54.58 → 66.35. Adding cluster 6 (`close_drawer`, 11 rows) gives 69.96.
+  - One row of cluster 21 moves ground-truth goals' CL5 by 2.3 points.
+- **CL5 is noisy.** Bootstrapping rows within clusters (1000 draws, 95% intervals), and before counting Step 3 noise:
+
+  | Method | CL5 | 95% interval |
+  |---|---|---|
+  | Ground-truth goals | 67.24 | 58.7 – 75.1 |
+  | Ground-truth `M_f` | 55.42 | 44.0 – 66.4 |
+  | Ours | 54.58 | 45.3 – 63.7 |
+
+- **Unique windows** (sensitivity; report it next to the original definition):
+
+  | Unique windows (all / unique) | Ground-truth goals | Ground-truth `M_f` | Ours | Ref |
+  |---|---|---|---|---|
+  | CL2 (114 / 64) | 79.24 | 74.51 | 74.01 | 46.73 |
+  | CL3 (92 / 49) | 67.51 | 61.98 | 62.01 | 28.38 |
+  | CL4 (78 / 42) | 59.19 | 52.58 | 50.11 | 17.24 |
+  | CL5 (68 / 37) | 53.59 | 46.26 | 40.69 | 11.42 |
+
+  The ranking is unchanged and Ref stays far behind, but ours falls 5.6 below ground-truth `M_f` at CL5. The reason
+  is that cluster 21's weight shifts.
+- **What the images show:**
+  - **Ours, `close_drawer` (cluster 6, 3 of 15 vs 14 of 15 for ground-truth `M_f`).** Our `M_f` covers the arm but
+    not the drawer front, so Step 3 leaves the drawer open. Ref fails the same way (2 of 15).
+  - **Ours, `push_blue_block_right` (cluster 73, 1 of 15 vs 12 of 15; CL1 only, in no 5-window).** Our `M_f`
+    covers the arm but not where the block ends up, so Step 3 erases the block.
+  - **Shared pattern for ours:** an arm-shaped blob that misses a moved part away from the arm (drawer front, slider
+    door, a pushed block). This is the clearest predictor failure left.
+  - **Ground-truth `M_f`, `push_red_block_right` (cluster 26, 11 of 15; ours 15 of 15).** The ground-truth masks
+    here are fragmented, and on row 380 they cover nearly the whole image. So ground-truth `M_f` is a noisy label,
+    not a clean ceiling.
+  - **`move_slider_left` (cluster 21; ground-truth goals and Ref 15 of 15, ground-truth `M_f` 12, ours 10).** Step
+    3 paints a spurious coloured block at the gripper, even with ground-truth `M_f`. Ours also misses the slider
+    door strip that the ground-truth and Ref masks include.
+- **Conclusion.**
+  - The CL5 gap from ground-truth `M_f` to ground-truth goals is not a systematic Step 3 or `M_i` weakness. It is
+    mostly 6 rows on heavily reused clusters, and the difference is within noise.
+  - No retraining is justified by it.
+  - For the paper: report CL5 with intervals and the unique-window variant, and lead with CL1 plus the
+    action-level tests.
+  - The actionable item is ours' arm-only masks on articulated and pushed objects (clusters 6, 73, 21).
 
 ---
 
@@ -1064,6 +1124,8 @@ RTX Pro 6000 is assumed ~2.5× faster (the proposal's assumption, not measured):
 | `run/final_mask/predict_mf.py`, `run_mf_{pilot,val,eval}.sh`; `sge_goal/final_mask/train_mf_predictor.py` | The `M_f` predictor (§4, §5.1) |
 | `run/final_mask/colour_rule/` (`rule.py`, `calib.py`, `apply_test.py`, `rules.py`, `run_all_colours.sh`, `rules_compare.txt`) | Test-time colour rule and rule comparison (§0.1) |
 | `run/final_mask/run_pid_v2_{oracle,rule,colour}.sh`, `run_pid_named.sh` | Colour-named `push_into_drawer` runs with the predictor (§0.1, §4) |
+| `run/eval_v2/cl5_diag/cl5_diag.py`, `sheet.py` | CL5 gap diagnosis, unique-window CL-n, bootstrap; cluster image sheets (§0.3) |
+| `run/final_mask/run_pid_v2_rule_mi.sh` | Ours with the colour also given to EVF-SAM `M_i`, to match Ref (§0.2) |
 | `run/final_mask/run_ref_v2_rule.sh` | Colour-named Ref (EVF-SAM `M_i` + FLUX Step 2 + Step 3) + full Ref v2 re-eval (§0.2) |
 | `run/final_mask/fetch_flux_then_pid.sh` | Re-download FLUX.1-Kontext-dev (needs HF login), then rerun the oracle |
 | `run/final_mask/make_mask_examples.py` → `mask_examples/` | Figure sheets of masks and goals |
