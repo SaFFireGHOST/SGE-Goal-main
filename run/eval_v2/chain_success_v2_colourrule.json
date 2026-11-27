@@ -7,6 +7,7 @@
     "sge_goal_union_gtmf",
     "sge_goal_union_mfpred",
     "sge_goal_union_mfpred_colourrule",
+    "sge_goal_union_mfpred_colourrule_mi",
     "sge_goal_union_ier",
     "sge_goal_union_ier_colourrule"
   ],
@@ -96,6 +97,33 @@
       "1": {
         "success_rate": 0.8666053357865685,
         "sum_successes": 942,
+        "num_instances": 1087
+      },
+      "2": {
+        "success_rate": 0.7976497268322853,
+        "sum_successes": 15476,
+        "num_instances": 19402
+      },
+      "3": {
+        "success_rate": 0.7087021128194464,
+        "sum_successes": 163589,
+        "num_instances": 230829
+      },
+      "4": {
+        "success_rate": 0.6208480165225593,
+        "sum_successes": 1748927,
+        "num_instances": 2816997
+      },
+      "5": {
+        "success_rate": 0.5457539383008185,
+        "sum_successes": 18777705,
+        "num_instances": 34406907
+      }
+    },
+    "sge_goal_union_mfpred_colourrule_mi": {
+      "1": {
+        "success_rate": 0.8647654093836247,
+        "sum_successes": 940,
         "num_instances": 1087
       },
       "2": {

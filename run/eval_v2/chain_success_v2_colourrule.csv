@@ -3,5 +3,6 @@ ground_truth,89.33,84.65,76.52,71.08,67.24
 sge_goal_union_gtmf,87.86,78.53,68.12,60.94,55.42
 sge_goal_union_mfpred,85.65,79.76,70.87,62.08,54.58
 sge_goal_union_mfpred_colourrule,86.66,79.76,70.87,62.08,54.58
+sge_goal_union_mfpred_colourrule_mi,86.48,79.76,70.87,62.08,54.58
 sge_goal_union_ier,71.76,47.53,31.36,21.58,14.13
 sge_goal_union_ier_colourrule,72.13,47.17,30.88,20.97,13.60

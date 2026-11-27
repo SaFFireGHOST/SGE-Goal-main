@@ -1,0 +1,1 @@
+{"hf_row": 194, "hf_id": "episode_0_atomic_0197", "task": "push_into_drawer", "instruction_used": "push the object that it falls into the drawer", "calvin_ann": "", "start_frame": 1260, "end_frame": 1324, "success": true, "skipped": false, "steps_used": 54}

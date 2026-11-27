@@ -98,6 +98,7 @@ windows, across all four recordings, so no row matched exactly.
 | `sge_goal_union_gtmf` | learned | ground truth | 87.86 | 78.53 | 68.12 | 60.94 | 55.42 |
 | `sge_goal_union_mfpred` (ours) | learned | predictor | 85.65 | 79.76 | 70.87 | 62.08 | 54.58 |
 | ours + colour rule (§0.1) | learned | predictor | **86.66** | 79.76 | 70.87 | 62.08 | 54.58 |
+| ours + colour rule, also into `M_i` (§0.2) | learned | predictor | 86.48 | 79.76 | 70.87 | 62.08 | 54.58 |
 | `sge_goal_union_ier` (Ref) | learned (EVF-SAM) | released Step 2 (FLUX) | 71.76 | 47.53 | 31.36 | 21.58 | 14.13 |
 | Ref + colour rule (§0.2) | learned (EVF-SAM) | released Step 2 (FLUX) | 72.13 | 47.17 | 30.88 | 20.97 | 13.60 |
 
@@ -219,6 +220,7 @@ windows, across all four recordings, so no row matched exactly.
   | **Ref + colour (all three generators)** | 12 | 8 | 11 | 1 | **32** |
   | Ours, original instruction | 12 | 3 | 1 | 0 | 16 |
   | Ours + colour (`M_f` and Step 3 only) | 12 | 4 | 11 | 0 | 27 |
+  | Ours + colour (all three generators, as Ref) | 12 | 2 | 11 | 0 | 25 |
   | Ground-truth `M_f` | 12 | 11 | 15 | 1 | 39 |
   | Ground-truth goals | 12 | 15 | 15 | 1 | 43 |
 
@@ -227,10 +229,18 @@ windows, across all four recordings, so no row matched exactly.
   - **Without colour, Ref beats ours on these rows (28 vs 16).** FLUX Step 2 hedges less on colour-free
     `push_into_drawer` instructions than our predictor does. With colour the gap narrows (32 vs 27), and the two
     runs differ in whether `M_i` got the colour too.
+  - **Ours with the colour also in `M_i`** (`run/final_mask/run_pid_v2_rule_mi.sh`, 2026-11-28; it waited about 11 h
+    for GPU memory):
+    - 25 / 43, vs 27 with `M_f` and Step 3 only: 2 wins, 4 losses (p = 0.69), so no difference.
+    - Vs Ref + colour: 4 wins, 11 losses (p = 0.12).
+    - CL1 86.48. CL2–5 are unchanged, because none of the chain rows changed.
+    - **Colouring `M_i` doesn't matter for ours.** The whole difference from Ref + colour is the blue scene (2 vs 8 of
+      15).
   - **Blue rows** (scene 769–785: pink held, blue pushed) are hard for every generated `M_f`: 8 / 15 at best vs 11
     for ground-truth `M_f`.
   - Over all 1087 rows, ours stays far ahead of Ref (85.65 vs 71.76 CL1).
-- **Difference from §0.1:** ours kept `M_i` from the original instruction and named only `M_f` and Step 3.
+- **Difference from §0.1:** ours kept `M_i` from the original instruction and named only `M_f` and Step 3. The matched
+  run (colour also into `M_i`) is below; it changes nothing.
 - **Not re-run on v2:** retrieval (`nnmf2`, by choice: CALVIN-only memorisation) and the training-free
   `sge_goal`.
 - **FLUX cache:** `~/.cache` was recreated around 2026-11-24, which wiped the FLUX.1-Kontext-dev cache and the HF
