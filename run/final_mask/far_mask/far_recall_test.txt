@@ -1,0 +1,40 @@
+rows with far area > 1%: 694/1087; mean far recall ours 0.504, Ref 0.230; ours area outside M_i 0.0288 vs GT far area 0.0356
+ours-fail/GT-M_f-ok rows 91: far area 0.023, far recall 0.257; other rows: far area 0.037, far recall 0.523
+far rows with ours far recall < 0.25: 169; ours success 0.78 vs GT M_f 0.88; rest of far rows ours 0.87 vs GT M_f 0.86
+far rows with ours far recall < 0.5: 320; ours success 0.79 vs GT M_f 0.85; rest of far rows ours 0.89 vs GT M_f 0.87
+
+task                           n  farA farRec refFar   rec  ours  gtmf   ref    gt
+place_in_drawer               36 0.104   0.49   0.11  0.52  0.36  0.47  0.53  0.50
+turn_on_lightbulb             30 0.095   0.66   0.23  0.75  1.00  1.00  0.83  1.00
+open_drawer                   31 0.093   0.85   0.63  0.72  1.00  0.90  1.00  0.90
+turn_off_lightbulb            30 0.089   0.65   0.16  0.69  1.00  0.93  0.17  0.97
+push_red_block_right          29 0.082   0.40   0.14  0.69  1.00  0.79  0.66  0.97
+push_pink_block_right         36 0.069   0.56   0.10  0.69  0.94  0.81  0.89  0.97
+place_in_slider               30 0.062   0.59   0.11  0.70  0.57  0.47  0.17  0.43
+turn_on_led                   30 0.053   0.62   0.23  0.73  1.00  1.00  0.60  1.00
+lift_red_block_drawer         30 0.043   0.61   0.20  0.68  1.00  1.00  0.90  1.00
+turn_off_led                  30 0.041   0.60   0.21  0.71  1.00  0.93  0.77  0.93
+lift_pink_block_drawer        30 0.038   0.61   0.44  0.74  1.00  1.00  0.93  1.00
+lift_red_block_slider         30 0.037   0.54   0.25  0.79  0.73  0.67  0.67  0.60
+close_drawer                  30 0.037   0.60   0.40  0.78  0.60  0.97  0.40  0.97
+push_pink_block_left          32 0.035   0.47   0.38  0.66  1.00  0.78  0.91  0.94
+lift_red_block_table          30 0.035   0.70   0.33  0.76  1.00  0.97  0.80  1.00
+stack_block                   30 0.034   0.61   0.25  0.76  0.53  0.57  0.37  0.60
+rotate_red_block_right        29 0.032   0.01   0.03  0.78  1.00  1.00  0.93  1.00
+lift_pink_block_slider        30 0.032   0.43   0.19  0.73  1.00  1.00  0.90  1.00
+push_blue_block_right         34 0.022   0.66   0.13  0.74  0.59  0.88  0.59  0.82
+lift_pink_block_table         30 0.022   0.48   0.29  0.79  0.63  0.57  0.43  0.70
+push_into_drawer              43 0.021   0.16   0.13  0.55  0.37  0.91  0.65  1.00
+push_blue_block_left          40 0.020   0.48   0.27  0.72  0.90  0.93  0.75  0.72
+push_red_block_left           35 0.018   0.39   0.28  0.74  0.97  1.00  0.80  1.00
+rotate_pink_block_left        30 0.018   0.18   0.10  0.76  0.93  1.00  0.97  0.97
+move_slider_right             30 0.016   0.56   0.20  0.65  0.70  0.77  0.17  0.77
+lift_blue_block_drawer        30 0.014   0.69   0.19  0.77  1.00  1.00  0.90  1.00
+rotate_blue_block_right       36 0.012   0.08   0.17  0.77  0.92  0.94  0.72  0.94
+rotate_red_block_left         35 0.011   0.26   0.14  0.81  0.91  0.89  0.74  0.91
+lift_blue_block_slider        30 0.009   0.27   0.15  0.85  1.00  1.00  0.97  1.00
+rotate_blue_block_left        34 0.009   0.05   0.10  0.79  1.00  1.00  0.94  1.00
+unstack_block                 34 0.008   0.05   0.04  0.69  1.00  1.00  1.00  1.00
+rotate_pink_block_right       33 0.007   0.00   0.01  0.76  0.88  0.88  0.76  0.88
+move_slider_left              30 0.007   0.31   0.54  0.86  0.80  0.87  0.63  0.90
+lift_blue_block_table         30 0.001    nan    nan  0.89  1.00  1.00  0.90  1.00

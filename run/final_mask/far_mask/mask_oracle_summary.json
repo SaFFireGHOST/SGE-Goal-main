@@ -1,0 +1,42 @@
+{
+ "by_cluster": {
+  "close_drawer": {
+   "sge_goal_union_mfpred": 3,
+   "mfo_recall": 5,
+   "mfo_prec": 8,
+   "sge_goal_union_gtmf": 14,
+   "ground_truth": 14
+  },
+  "move_slider_left": {
+   "sge_goal_union_mfpred": 10,
+   "mfo_recall": 8,
+   "mfo_prec": 8,
+   "sge_goal_union_gtmf": 12,
+   "ground_truth": 15
+  },
+  "push_blue_block_right": {
+   "sge_goal_union_mfpred": 1,
+   "mfo_recall": 1,
+   "mfo_prec": 4,
+   "sge_goal_union_gtmf": 12,
+   "ground_truth": 10
+  }
+ },
+ "total": {
+  "sge_goal_union_mfpred": 14,
+  "mfo_recall": 14,
+  "mfo_prec": 20,
+  "sge_goal_union_gtmf": 38,
+  "ground_truth": 39
+ },
+ "recall_vs_ours": [
+  10,
+  10,
+  1
+ ],
+ "prec_vs_ours": [
+  13,
+  7,
+  0.2632
+ ]
+}

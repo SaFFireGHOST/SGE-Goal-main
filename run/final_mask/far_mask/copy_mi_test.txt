@@ -1,0 +1,41 @@
+all rows: IoU(ours,M_i) 0.426  IoU(GT,M_i) 0.343  IoU(ours,GT) 0.525  IoU(Ref,M_i) 0.379  IoU(Ref,GT) 0.341
+rows where the arm really moves (IoU(GT,M_i) < 0.4): 656
+  ours copies M_i (IoU to M_i > IoU to GT + 0.1): 132; success ours 0.86, GT M_f 0.72, Ref 0.73
+  others: 524; success ours 0.87, GT M_f 0.88, Ref 0.66
+rows ours fails / GT M_f succeeds: 91; of them copy rows: 9; IoU(ours,M_i) 0.41 vs IoU(ours,GT) 0.44
+
+task                         n  GT~Mi   o~Mi   o~GT copy  ours  gtmf
+open_drawer                 31   0.06   0.01   0.51    0  1.00  0.90
+place_in_drawer             36   0.07   0.13   0.32    2  0.36  0.47
+turn_on_led                 30   0.17   0.19   0.62    1  1.00  1.00
+turn_off_lightbulb          30   0.19   0.22   0.53    2  1.00  0.93
+turn_off_led                30   0.20   0.25   0.51    3  1.00  0.93
+push_pink_block_right       36   0.20   0.33   0.38   15  0.94  0.81
+place_in_slider             30   0.20   0.24   0.52    1  0.57  0.47
+lift_pink_block_drawer      30   0.21   0.23   0.54    0  1.00  1.00
+turn_on_lightbulb           30   0.21   0.22   0.64    0  1.00  1.00
+push_pink_block_left        32   0.23   0.33   0.41    8  1.00  0.78
+lift_red_block_drawer       30   0.27   0.30   0.44    0  1.00  1.00
+push_blue_block_left        40   0.28   0.41   0.43   13  0.90  0.93
+stack_block                 30   0.28   0.37   0.53    3  0.53  0.57
+move_slider_right           30   0.30   0.41   0.45    7  0.70  0.77
+close_drawer                30   0.30   0.35   0.51    0  0.60  0.97
+lift_red_block_table        30   0.31   0.40   0.51    0  1.00  0.97
+push_red_block_right        29   0.34   0.45   0.42   11  1.00  0.79
+lift_red_block_slider       30   0.35   0.44   0.60    4  0.73  0.67
+lift_pink_block_table       30   0.37   0.55   0.55    7  0.63  0.57
+push_blue_block_right       34   0.38   0.30   0.52    0  0.59  0.88
+lift_pink_block_slider      30   0.39   0.46   0.53    3  1.00  1.00
+push_red_block_left         35   0.41   0.46   0.59    3  0.97  1.00
+unstack_block               34   0.41   0.66   0.40   15  1.00  1.00
+lift_blue_block_drawer      30   0.44   0.33   0.59    0  1.00  1.00
+rotate_pink_block_left      30   0.45   0.67   0.54    7  0.93  1.00
+push_into_drawer            43   0.45   0.37   0.36    1  0.37  0.91
+move_slider_left            30   0.45   0.54   0.69    0  0.80  0.87
+rotate_red_block_right      29   0.45   0.64   0.53   10  1.00  1.00
+rotate_blue_block_right     36   0.50   0.70   0.62    4  0.92  0.94
+rotate_red_block_left       35   0.53   0.67   0.66    3  0.91  0.89
+rotate_blue_block_left      34   0.54   0.72   0.63    3  1.00  1.00
+lift_blue_block_table       30   0.55   0.70   0.61    1  1.00  1.00
+lift_blue_block_slider      30   0.55   0.68   0.66    2  1.00  1.00
+rotate_pink_block_right     33   0.61   0.70   0.62    3  0.88  0.88

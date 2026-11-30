@@ -1,0 +1,9 @@
+{
+  "method_name": "mfo_prec",
+  "row_start": 87,
+  "row_end": 106,
+  "evaluated": 15,
+  "skipped": 4,
+  "success_count": 8,
+  "shard_success_rate": 0.5333333333333333
+}

@@ -16,8 +16,8 @@ its §6–8 are superseded here. Last updated 2026-11-26.
   Ours ties ground-truth `M_f` on clean rows, and the gap is in colour-free instructions.
 - **The CL5 gap from ground-truth `M_f` to ground-truth goals (55 → 67) is mostly noise (§0.3).** CL-n multiplies
   CL1 rates over chain windows that are counted several times. Two clusters (6 rows) explain all of it, and
-  intervals are about ±10. The remaining predictor failure is arm-only masks that miss a moved drawer front, slider
-  door or pushed block.
+  intervals are about ±10. Ours' bad clusters (`close_drawer`, `push_blue_block_right`) are not explained by missed
+  thin or far parts, loose masks or copying `M_i` (§0.4). At the action level ours ties ground-truth `M_f`.
 - **Pipeline:** Step 1 learned `M_i` (EVF-SAM, test IoU 0.715) → Step 2 `M_f` (released FLUX-Kontext
   LoRA) → Step 3 goal image → frozen GR-MG.
 - **The bottleneck is `M_f`:**
@@ -287,8 +287,8 @@ windows, across all four recordings, so no row matched exactly.
     not the drawer front, so Step 3 leaves the drawer open. Ref fails the same way (2 of 15).
   - **Ours, `push_blue_block_right` (cluster 73, 1 of 15 vs 12 of 15; CL1 only, in no 5-window).** Our `M_f`
     covers the arm but not where the block ends up, so Step 3 erases the block.
-  - **Shared pattern for ours:** an arm-shaped blob that misses a moved part away from the arm (drawer front, slider
-    door, a pushed block). This is the clearest predictor failure left.
+  - **Shared pattern for ours (first impression):** an arm-shaped blob that misses a moved part away from the arm
+    (drawer front, slider door, a pushed block). **§0.4 tested this, and it is not the cause.**
   - **Ground-truth `M_f`, `push_red_block_right` (cluster 26, 11 of 15; ours 15 of 15).** The ground-truth masks
     here are fragmented, and on row 380 they cover nearly the whole image. So ground-truth `M_f` is a noisy label,
     not a clean ceiling.
@@ -301,7 +301,57 @@ windows, across all four recordings, so no row matched exactly.
   - No retraining is justified by it.
   - For the paper: report CL5 with intervals and the unique-window variant, and lead with CL1 plus the
     action-level tests.
-  - The actionable item is ours' arm-only masks on articulated and pushed objects (clusters 6, 73, 21).
+  - The arm-only-mask lead was tested in §0.4 and is not a systematic cause.
+
+### 0.4 Our failing clusters: not missed parts, not loose masks, not copying `M_i` (2026-11-30)
+
+`run/final_mask/far_mask/`. Question from §0.3: does our `M_f` fail on clusters 6 (`close_drawer`), 21
+(`move_slider_left`) and 73 (`push_blue_block_right`) because it misses moved parts away from the arm?
+
+- **Far recall on test** (`far_recall.py` → `far_recall_test.{txt,json}`). "Far" means ground-truth `M_f` pixels more
+  than 8 px from the learned `M_i`; 694 rows have more than 1% of such pixels.
+  - Ours recovers 0.50 of the far region and Ref 0.23. Ours under-predicts it: area outside `M_i` 0.029 vs 0.036 in
+    the ground truth.
+  - On the 91 rows where ours fails and ground-truth `M_f` succeeds, far recall is 0.26 (0.52 elsewhere).
+  - Rows with far recall < 0.25: ours 0.78 vs ground-truth `M_f` 0.88.
+- **Threshold, on validation** (`probs.py` saves probability maps locally in `probs_{val,test}.npz`; `sweep_val.py`
+  → `sweep_val.{txt,json}`):
+  - A lower threshold, globally or only away from `M_i`, raises far recall (0.55 → 0.61 at 0.3) but lowers far
+    precision. IoU moves by at most +0.003.
+  - The predictor does find the far region (median max probability inside it 0.98) but under-segments it.
+- **`M_i`'s thin parts, on validation** (`union_val.py` → `union_val.{txt,json}`): adding `M_i` or its thin
+  structures lowers IoU (0.532 → 0.475 / 0.524), in every task.
+- **Probability maps** (`prob_examples.png`): smooth blobs. Thin bars (drawer handle, slider strip) are dropped.
+  Some ground-truth labels include static handles (row 883), so part of the "miss" is label noise.
+- **Oracle test on the 45 rows of clusters 6, 21 and 73** (`run_mask_oracle.sh`, `mask_oracle_summary.json`,
+  `mask_oracle_goals.png`; uses ground truth, diagnosis only; Step 3 and rollouts as usual; 2026-11-30, 16:41 →
+  17:31):
+
+  | Variant | `close_drawer` | `move_slider_left` | `push_blue_block_right` | Total / 45 |
+  |---|---|---|---|---|
+  | Ours | 3 | 10 | 1 | 14 |
+  | Ours + the ground-truth parts it missed (`mfo_recall`) | 5 | 8 | 1 | 14 (10 / 10 vs ours) |
+  | Ours trimmed to within 8 px of the ground truth (`mfo_prec`) | 8 | 8 | 4 | 20 (13 / 7, p = 0.26) |
+  | Ground-truth `M_f` | 14 | 12 | 12 | 38 |
+
+  **Adding the missed parts does nothing. Trimming helps a little, not significantly.**
+- **Copying `M_i`** (`copy_mi.py` → `copy_mi_test.{txt,json}`):
+  - Ours is closer to `M_i` than the ground truth is (IoU 0.43 vs 0.34).
+  - But rows where ours copies `M_i` (closer to `M_i` than to the ground truth by more than 0.1, while the arm
+    really moves) succeed *more*: 132 rows, ours 0.86 vs ground-truth `M_f` 0.72.
+  - Only 9 of the 91 lost rows are copy rows. `close_drawer` and `push_blue_block_right` have none.
+- **Conclusion:**
+  - The bad clusters come from no single mask property we can name: not recall, precision, thin parts or copying.
+  - The 15 rows of a cluster are shifted windows of one action with nearly identical inputs, so a cluster is
+    effectively one observation. Ours loses some actions and wins others (e.g. cluster 26, `push_red_block_right`,
+    15 vs 11).
+  - At the action level ours ties ground-truth `M_f` (18 better, 11 worse, p = 0.27), and on clean rows at CL1
+    (91.27 vs 91.16).
+  - The only systematic gap left is colour-free instructions (§0, §0.1). No predictor change is justified by these
+    clusters.
+- **Training-label check, inconclusive** (`label_noise.py` → `label_noise.{txt,json}`, 3,000 train rows): 25% of a
+  ground-truth `M_f` covers unchanged pixels. But "changed" pixels also include the area the arm leaves, so this
+  doesn't measure label noise cleanly.
 
 ---
 
@@ -1135,6 +1185,7 @@ RTX Pro 6000 is assumed ~2.5× faster (the proposal's assumption, not measured):
 | `run/final_mask/colour_rule/` (`rule.py`, `calib.py`, `apply_test.py`, `rules.py`, `run_all_colours.sh`, `rules_compare.txt`) | Test-time colour rule and rule comparison (§0.1) |
 | `run/final_mask/run_pid_v2_{oracle,rule,colour}.sh`, `run_pid_named.sh` | Colour-named `push_into_drawer` runs with the predictor (§0.1, §4) |
 | `run/eval_v2/cl5_diag/cl5_diag.py`, `sheet.py` | CL5 gap diagnosis, unique-window CL-n, bootstrap; cluster image sheets (§0.3) |
+| `run/final_mask/far_mask/` (`far_recall.py`, `probs.py`, `sweep_val.py`, `union_val.py`, `copy_mi.py`, `run_mask_oracle.sh`, `label_noise.py`) | Our failing clusters: far recall, threshold and `M_i` unions on validation, oracle masks, `M_i` copying (§0.4) |
 | `run/final_mask/run_pid_v2_rule_mi.sh` | Ours with the colour also given to EVF-SAM `M_i`, to match Ref (§0.2) |
 | `run/final_mask/run_ref_v2_rule.sh` | Colour-named Ref (EVF-SAM `M_i` + FLUX Step 2 + Step 3) + full Ref v2 re-eval (§0.2) |
 | `run/final_mask/fetch_flux_then_pid.sh` | Re-download FLUX.1-Kontext-dev (needs HF login), then rerun the oracle |

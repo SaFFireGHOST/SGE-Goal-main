@@ -1,0 +1,35 @@
+{"hf_row": 287, "hf_id": "episode_0_atomic_0294", "task": "move_slider_left", "instruction_used": "grasp the door handle and slide the door to the left", "calvin_ann": "", "start_frame": 1869, "end_frame": 1933, "success": true, "skipped": false, "steps_used": 45}
+{"hf_row": 288, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 289, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 290, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 291, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 292, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 293, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 294, "hf_id": "episode_0_atomic_0296", "task": "move_slider_left", "instruction_used": "push the door to the left side", "calvin_ann": "", "start_frame": 1871, "end_frame": 1935, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 295, "hf_id": "episode_0_atomic_0295", "task": "move_slider_left", "instruction_used": "grasp the door handle, then slide the door to the left", "calvin_ann": "", "start_frame": 1870, "end_frame": 1934, "success": true, "skipped": false, "steps_used": 49}
+{"hf_row": 296, "hf_id": "episode_0_atomic_0297", "task": "move_slider_left", "instruction_used": "grasp the door handle, then slide the door to the left", "calvin_ann": "", "start_frame": 1872, "end_frame": 1936, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 297, "hf_id": "episode_0_atomic_0298", "task": "move_slider_left", "instruction_used": "move the door to the left", "calvin_ann": "", "start_frame": 1873, "end_frame": 1937, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 298, "hf_id": "episode_0_atomic_0299", "task": "move_slider_left", "instruction_used": "slide the door all the way to the left", "calvin_ann": "", "start_frame": 1874, "end_frame": 1938, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 299, "hf_id": "episode_0_atomic_0300", "task": "move_slider_left", "instruction_used": "push the sliding door to the left", "calvin_ann": "", "start_frame": 1875, "end_frame": 1939, "success": true, "skipped": false, "steps_used": 49}
+{"hf_row": 300, "hf_id": "episode_0_atomic_0301", "task": "move_slider_left", "instruction_used": "slide the door all the way to the left", "calvin_ann": "", "start_frame": 1876, "end_frame": 1940, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 301, "hf_id": "episode_0_atomic_0303", "task": "move_slider_left", "instruction_used": "grasp the door handle, then move the door to the left", "calvin_ann": "", "start_frame": 1878, "end_frame": 1942, "success": true, "skipped": false, "steps_used": 47}
+{"hf_row": 302, "hf_id": "episode_0_atomic_0305", "task": "move_slider_left", "instruction_used": "grasp the door handle, then move the door to the left", "calvin_ann": "", "start_frame": 1880, "end_frame": 1944, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 303, "hf_id": "episode_0_atomic_0307", "task": "move_slider_left", "instruction_used": "move the door all the way to the left", "calvin_ann": "", "start_frame": 1882, "end_frame": 1946, "success": false, "skipped": false, "steps_used": 360}
+{"hf_row": 304, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 305, "hf_id": "episode_0_atomic_0304", "task": "move_slider_left", "instruction_used": "move the door to the left", "calvin_ann": "", "start_frame": 1879, "end_frame": 1943, "success": true, "skipped": false, "steps_used": 41}
+{"hf_row": 306, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 307, "hf_id": "episode_0_atomic_0308", "task": "move_slider_left", "instruction_used": "grasp the door handle, then slide the door to the left", "calvin_ann": "", "start_frame": 1883, "end_frame": 1947, "success": true, "skipped": false, "steps_used": 288}
+{"hf_row": 308, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 309, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 310, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 311, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 312, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 313, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 314, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 315, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 316, "hf_id": "episode_0_atomic_0302", "task": "move_slider_left", "instruction_used": "move the door all the way to the left", "calvin_ann": "", "start_frame": 1877, "end_frame": 1941, "success": true, "skipped": false, "steps_used": 52}
+{"hf_row": 317, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 318, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 319, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 320, "success": false, "skipped": true, "reason": "method_files_missing"}
+{"hf_row": 321, "hf_id": "episode_0_atomic_0306", "task": "move_slider_left", "instruction_used": "push the sliding door to the left", "calvin_ann": "", "start_frame": 1881, "end_frame": 1945, "success": true, "skipped": false, "steps_used": 43}

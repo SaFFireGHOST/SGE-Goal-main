@@ -1,0 +1,42 @@
+variant                     IoU recall   area
+ours (t 0.5)              0.532  0.723 0.1254
+ours | M_i                0.475  0.799 0.1732
+M_i only                  0.312  0.459 0.1095
+ours | thin(M_i, r3)      0.524  0.731 0.1302
+ours | thin(M_i, r5)      0.518  0.738 0.1341
+
+task                         n   ours (t 0.5)     ours | M_i       M_i only ours | thin(M_ ours | thin(M_
+close_drawer                28          0.496          0.422          0.244          0.492          0.480
+lift_blue_block_drawer      31          0.444          0.407          0.245          0.442          0.442
+lift_blue_block_slider      24          0.550          0.488          0.304          0.540          0.533
+lift_blue_block_table       23          0.537          0.477          0.359          0.527          0.523
+lift_pink_block_drawer      26          0.444          0.394          0.210          0.439          0.437
+lift_pink_block_slider      28          0.516          0.469          0.297          0.507          0.502
+lift_pink_block_table       23          0.487          0.489          0.389          0.485          0.483
+lift_red_block_drawer       34          0.500          0.450          0.241          0.492          0.486
+lift_red_block_slider       28          0.560          0.520          0.319          0.550          0.548
+lift_red_block_table        28          0.474          0.448          0.362          0.470          0.468
+move_slider_left            25          0.577          0.427          0.210          0.550          0.535
+move_slider_right           34          0.592          0.526          0.324          0.579          0.570
+open_drawer                 34          0.523          0.366          0.056          0.508          0.484
+place_in_drawer             26          0.445          0.399          0.188          0.442          0.440
+place_in_slider             31          0.611          0.500          0.204          0.599          0.589
+push_blue_block_left        28          0.591          0.510          0.403          0.580          0.569
+push_blue_block_right       25          0.610          0.564          0.328          0.605          0.603
+push_into_drawer            32          0.444          0.390          0.248          0.442          0.440
+push_pink_block_left        34          0.556          0.493          0.383          0.549          0.545
+push_pink_block_right       29          0.610          0.566          0.330          0.603          0.599
+push_red_block_left         30          0.614          0.522          0.399          0.599          0.586
+push_red_block_right        31          0.578          0.533          0.313          0.574          0.571
+rotate_blue_block_left      20          0.527          0.514          0.446          0.522          0.524
+rotate_blue_block_right     25          0.602          0.579          0.507          0.598          0.595
+rotate_pink_block_left      28          0.553          0.540          0.459          0.550          0.549
+rotate_pink_block_right     26          0.579          0.548          0.464          0.574          0.572
+rotate_red_block_left       33          0.576          0.552          0.422          0.570          0.565
+rotate_red_block_right      24          0.554          0.546          0.478          0.550          0.548
+stack_block                 28          0.429          0.422          0.326          0.426          0.425
+turn_off_led                34          0.540          0.454          0.292          0.526          0.518
+turn_off_lightbulb          33          0.499          0.410          0.248          0.484          0.478
+turn_on_led                 26          0.484          0.405          0.251          0.472          0.467
+turn_on_lightbulb           30          0.471          0.402          0.189          0.457          0.450
+unstack_block               27          0.523          0.469          0.341          0.514          0.511
