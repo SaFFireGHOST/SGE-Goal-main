@@ -1,0 +1,45 @@
+== train: 3036 colour-free rows, 2594 named, 442 unclear (kept)
+   place in drawer    534
+   place in slider    467
+   stack              577
+   push into drawer   542
+   unstack            474
+    101  push the block into the drawer  ->  push the {c} block into the drawer
+     84  stack the blocks  ->  stack the {c} block on top of another block
+     81  sweep the object into the drawer  ->  sweep the {c} block into the drawer
+     79  collapse the stacked blocks  ->  take the {c} block off the stack
+     78  place the grasped block on top of another block  ->  place the grasped {c} block on top of another block
+     78  push the object that it falls into the drawer  ->  push the {c} block that it falls into the drawer
+     77  slide the block into the drawer  ->  slide the {c} block into the drawer
+     77  stack blocks on top of each other  ->  stack the {c} block on top of another block
+     76  stack the object on top of another object  ->  stack the {c} block on top of another object
+     75  put the grasped block on top of a block  ->  put the grasped {c} block on top of a block
+     74  sweep the block into the drawer  ->  sweep the {c} block into the drawer
+     73  remove a block from the stack  ->  remove the {c} block from the stack
+     70  stack the block on top of another block  ->  stack the {c} block on top of another block
+     69  unstack the blocks  ->  take the {c} block off the stack
+     68  go to the tower of blocks and take off the top one  ->  take the {c} block off the stack
+     67  slide the object into the drawer  ->  slide the {c} block into the drawer
+     67  take off the stacked block  ->  take off the stacked {c} block
+     64  push the object into the drawer  ->  push the {c} block into the drawer
+     62  place the block on top of another block  ->  place the {c} block on top of another block
+     60  remove the top block  ->  remove the top {c} block
+     58  take off the block that is on top of the other one  ->  take off the {c} block that is on top of the other one
+     55  put the block on top of another block  ->  put the {c} block on top of another block
+     49  store the grasped object in the drawer  ->  store the grasped {c} block in the drawer
+     47  store the block in the drawer  ->  store the {c} block in the drawer
+     44  move to the drawer, then place the object  ->  move to the drawer, then place the {c} block
+     42  go towards the drawer and place the object  ->  go towards the drawer and place the {c} block
+     40  move to the drawer, then store the object  ->  move to the drawer, then store the {c} block
+     39  put the grasped object in the sliding cabinet  ->  put the grasped {c} block in the sliding cabinet
+     36  put the object in the drawer  ->  put the {c} block in the drawer
+     35  store the object in the drawer  ->  store the {c} block in the drawer
+== validation: 136 colour-free rows, 122 named, 14 unclear (kept)
+   stack              26
+   unstack            25
+   place in slider    24
+   push into drawer   26
+   place in drawer    21
+
+== test push_into_drawer: image-diff colour = oracle colour on 27/43, unclear/absent 16
+   shared rewrite reproduces the test-time named instruction on 42/42 rows

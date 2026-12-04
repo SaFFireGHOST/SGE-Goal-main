@@ -353,6 +353,59 @@ windows, across all four recordings, so no row matched exactly.
   ground-truth `M_f` covers unchanged pixels. But "changed" pixels also include the area the arm leaves, so this
   doesn't measure label noise cleanly.
 
+### 0.5 Colour-named retraining of the predictor: done, negative (2026-11-30 → 12-01)
+
+- **Why:** the only systematic gap left is colour-free instructions (§0.1, §0.4). The predictor never saw a colour in
+  a `push_into_drawer` training instruction, so even with the right colour it places `M_f` worse than ground truth
+  (27/43 with the rule, 34/43 with the best colour per row, ground-truth `M_f` 39/43). Upside is small: at most about
+  +1.1 CL1 from the push rows.
+- **Stage 0, relabel (done)** (`run/final_mask/colour_retrain/relabel.py` → `named_{train,validation}.json`,
+  `relabel.txt`, `relabel_sheet.png`):
+  - Rows: the 3,036 colour-free block instructions in train with two or more blocks visible
+    (`ambiguous_train.json`). The colour is that of the block that changes most between the start and goal images.
+  - Named 2,594; the 442 with no clear moved block keep their instruction. Validation: 122 of 136 named.
+  - The rewrite (`named.py`) is shared with test time: `the [grasped|stacked|top] object/block` → `the ... {c} block`,
+    else a template per family. On the 42 test push rows with a rule colour it reproduces the instructions already
+    used at test time exactly.
+  - Check: on the 43 test push rows the image-derived colour matches the true colour on all 27 where it is clear,
+    none wrong, 16 unclear. The 48-row sheet looks right.
+- **Stage 1, wrapper (done):** `colour_retrain/train_named.py` runs the unchanged `train_mf_predictor.py` and swaps
+  in the named instruction with probability 0.5 each time a relabelled row is drawn, using its own per-worker RNG.
+  Counterfactual pairs and validation keep the original instructions. CPU check: 50% named, other rows untouched;
+  10-step GPU smoke run passed (`run/_smoke_v2/`).
+- **Stage 2, training (done 2026-12-01 02:09):** `colour_retrain/run_mf_colour.sh` → `run/final_mask/training/mfpred_colour/`,
+  the pilot's recipe (14,888 rows, 2 epochs = 4,382 steps, seed 0, init `evf_union/best.pt`). Launched
+  2026-11-30 22:01, about 6 h. Logs `run/logs/fm_mf_colour.log`, `run/logs/fm_mf_train_mfpred_colour.log`.
+- **Checks queued by** `colour_retrain/run_after_training.sh` (log `run/logs/colour_checks.log`): Check A
+  (`check_a.py` → `check_a.{txt,json}`), then Check B (`run_check_b.sh`) only if A passed. Both were dry-run first.
+- **Training curve:** validation IoU 0.531 at the end (pilot 0.532); language test close-agreement 0.78 (pilot 0.778),
+  held-out cf hit 0.648 (pilot 0.62). Same as the pilot on everything the trainer measures.
+- **Check A: failed, so Check B did not run** (IoU at threshold 0.5, colour − pilot, paired bootstrap 95% CI):
+
+  | Set | n | Pilot | Colour-trained | Diff |
+  |---|---|---|---|---|
+  | Validation, all | 966 | 0.532 | 0.531 | −0.001 [−0.004, +0.002] |
+  | Validation colour-free rows, original instruction | 122 | 0.495 | 0.491 | −0.004 |
+  | Same rows, colour named | 122 | 0.423 | **0.496** | **+0.074** [+0.050, +0.099] |
+  | Test, all (original instructions) | 1087 | 0.525 | 0.522 | −0.004 [−0.006, −0.001] |
+  | Test push rows, original instruction | 43 | 0.363 | 0.387 | +0.024 [+0.003, +0.044] |
+  | Test push rows, rule colour named | 43 | **0.479** | 0.432 | **−0.048** [−0.070, −0.023] |
+
+- **What it means:**
+  - The new predictor learned to *tolerate* colour names, not to *use* them. On validation, naming the colour no
+    longer hurts (the pilot drops 0.495 → 0.423 when named; the new one stays at 0.491 → 0.496), but naming doesn't
+    help either. By family, colour-named vs original for the new predictor: push 0.467 / 0.460, stack 0.475 / 0.453,
+    place in drawer 0.442 / 0.440, slider 0.593 / 0.593, unstack 0.501 / 0.506.
+  - So the pilot's test-time gain from naming (push rows 0.363 → 0.479, and 16 → 27 successes) came from its
+    out-of-distribution reaction to an unseen colour word: it shrinks the mask to the arm region and drops the
+    drawer-floor blob (§4). Training on colour names removes that reaction, so the named test masks get worse
+    (worse on 28 of 43 rows, better on 6).
+  - Likely reason: the colour is almost redundant in training. `M_i` already covers the gripper and the block it
+    touches, so the target barely depends on the colour word and there is no pressure to ground it. A fix would need
+    pairs where only the colour word changes the target (same image, different block), which the data doesn't have.
+- **Recommendation:** keep the pilot predictor with the test-time colour rule (CL1 86.66). The colour-trained checkpoint
+  (`run/final_mask/training/mfpred_colour/`) is not used further.
+
 ---
 
 ## 1. Test results (GR-MG, all 1087 CALVIN test rows) — old mapping, superseded by §0
@@ -1187,6 +1240,8 @@ RTX Pro 6000 is assumed ~2.5× faster (the proposal's assumption, not measured):
 | `run/eval_v2/cl5_diag/cl5_diag.py`, `sheet.py` | CL5 gap diagnosis, unique-window CL-n, bootstrap; cluster image sheets (§0.3) |
 | `run/final_mask/far_mask/` (`far_recall.py`, `probs.py`, `sweep_val.py`, `union_val.py`, `copy_mi.py`, `run_mask_oracle.sh`, `label_noise.py`) | Our failing clusters: far recall, threshold and `M_i` unions on validation, oracle masks, `M_i` copying (§0.4) |
 | `run/final_mask/run_pid_v2_rule_mi.sh` | Ours with the colour also given to EVF-SAM `M_i`, to match Ref (§0.2) |
+| `run/final_mask/colour_retrain/` (`named.py`, `relabel.py`, `sheet.py`, `train_named.py`, `run_mf_colour.sh`, `check_a.py`, `run_check_b.sh`, `run_after_training.sh`) | Colour-named retraining of the predictor (§0.5) |
+| `run/report_failure_cases/` (`data.py`, `pick_examples.py`, `pick_colour.py`, `pick_ambiguous.py`, `mask_shape.py`, `build_report.py` → `report.pdf`) | Report for discussion (2026-12-04): success rates, ours vs ground-truth `M_f` vs FLUX failure cases, how `M_f` is predicted |
 | `run/final_mask/run_ref_v2_rule.sh` | Colour-named Ref (EVF-SAM `M_i` + FLUX Step 2 + Step 3) + full Ref v2 re-eval (§0.2) |
 | `run/final_mask/fetch_flux_then_pid.sh` | Re-download FLUX.1-Kontext-dev (needs HF login), then rerun the oracle |
 | `run/final_mask/make_mask_examples.py` → `mask_examples/` | Figure sheets of masks and goals |

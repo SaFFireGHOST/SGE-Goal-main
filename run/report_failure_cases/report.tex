@@ -1,0 +1,572 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{graphicx,booktabs,pdflscape,xcolor,caption,longtable,array,amsmath,float}
+\usepackage[hidelinks]{hyperref}
+\definecolor{notecol}{RGB}{40,40,140}
+\let\olditemize\itemize\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{1pt}\setlength{\topsep}{3pt}}
+\captionsetup{font=small}
+\newcommand{\Mi}{$M_i$}\newcommand{\Mf}{$M_f$}
+\title{Predicting the final edit region (\Mf) for SGE-Goal on CALVIN:\\ success rates, failure cases, and the deterministic predictor}
+\date{4 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\vspace{-8mm}
+
+\section*{Summary}
+\begin{itemize}
+\item SGE-Goal makes a goal image for a robot policy in three steps: where things are now (\Mi), where they will be
+  (\Mf), and a generated goal image. We replace the released FLUX-Kontext Step~2 that predicts \Mf{} with a small
+  \textbf{deterministic} mask predictor. Everything else (learned \Mi, released Step~3, frozen GR-MG policy) is unchanged.
+\item On all 1087 CALVIN test rows (one rollout each) the policy succeeds on \textbf{85.65\%} of rows with our
+  masks (\textbf{86.66\%} with a colour rule on 43 rows; the two variants are defined in Section~\ref{sec:ours}), against \textbf{71.76\%} with FLUX's masks, 87.86\% with ground-truth masks
+  (the paper's setting) and 89.33\% with the real end frames as goals.
+\item Ours + colour rule vs FLUX: ours succeeds on 222 rows where FLUX fails, FLUX on 60 where ours fails.
+  Counting each of the 78 distinct actions once (predictor only), ours is better on 46 and worse on 8.
+\item Ours + colour rule vs ground-truth masks: 69 vs 82 rows, a small difference.
+  On the 916 rows whose instruction is unambiguous the two are tied (91.27 vs 91.16\%). The remaining
+  gap is in the 171 rows whose instruction names no colour while several blocks are visible (62.0 vs 70.2\%). 11 of the
+  14 missing rows are \texttt{push\_into\_drawer} even with the colour named; the colour-free rows of other tasks,
+  which the rule does not touch, account for 3 (Table~\ref{tab:amb}).
+\item In the failure cases, the most common visible pattern in our goals is an \emph{arm-only} change: the arm moves
+  but the object does not (or the held object disappears). A controlled test (Section~\ref{sec:caveats}) shows that
+  pasting the missed ground-truth region back into our mask does not fix these rows, so the mask shape alone does not
+  explain them.
+\item \textbf{Conclusion (Section~\ref{sec:conclusion}).} FLUX's problem is \emph{where}: its masks are in the
+  wrong place. Ours is roughly in the right place, but draws the arm and the moved object as one blob (one piece in
+  83\% of rows, against 31\% for the ground truth), so its goals tend to get the
+  arm right and leave the block out.
+\item Most rows where both ours and the ground-truth mask fail (46 of 63) also fail with the
+  real end frame: these are start states the policy cannot handle, not goal-image errors.
+\end{itemize}
+
+\section{Setup and how to read the comparisons}
+
+\begin{center}\small
+\newcommand{\bx}[1]{\fbox{\begin{tabular}{@{}c@{}}#1\end{tabular}}}
+\bx{start image\\+ instruction} $\to$ \bx{Step 1: \Mi\\learned EVF-SAM\\(shared by all)} $\to$
+\colorbox{yellow!25}{\bx{Step 2: \Mf\\ours / FLUX /\\ground truth}} $\to$ \bx{Step 3: goal image\\released FLUX-\\Kontext LoRA} $\to$
+\bx{GR-MG policy\\(frozen) $\to$\\rollout success}
+\end{center}
+
+\begin{itemize}
+\item \textbf{\Mi} (initial edit region): the arm and the objects that will move, where they are now.
+  \textbf{\Mf} (final edit region): where they will be after the action. Step~3 receives the start image, \Mi, \Mf{}
+  and the instruction, and paints the goal image. The policy receives the start image, the goal image and the
+  original instruction.
+\item \textbf{The four goal sources compared} all use the same start states, the same policy and one rollout per row:
+  \begin{itemize}
+  \item \textbf{Ours}: learned \Mi{} $\to$ our deterministic \Mf{} $\to$ Step~3, in two variants (Section~\ref{sec:ours}).
+  \item \textbf{FLUX} (the released pipeline): learned \Mi{} $\to$ released FLUX-Kontext Step~2 \Mf{} $\to$ Step~3.
+  \item \textbf{Ground-truth \Mf}: learned \Mi{} $\to$ the dataset's \Mf{} $\to$ Step~3. The authors confirmed that this is
+    the setting of the paper's headline number.
+  \item \textbf{Real end frame}: the dataset's real final image, no generation.
+  \end{itemize}
+\item \textbf{Which comparison isolates our mask?} The goal made from the \emph{ground-truth \Mf}.
+  It differs from ours only in \Mf: same \Mi, same Step~3 generator, same seed, same start state and same policy.
+  So any difference between the two is caused by our mask. The real end frame also differs in everything Step~3
+  does (and is a perfect image), so a gap to it mixes mask errors with generator errors. We therefore sort the failure
+  cases by ours vs the ground-truth-\Mf{} goal, and show the real end frame as an extra column for context: if the
+  real frame fails too, the start state is hard for the policy whatever the goal.
+\end{itemize}
+
+\subsection{What ``ours'' means: two variants}
+\label{sec:ours}
+\begin{itemize}
+\item \textbf{Ours (predictor only)}: learned \Mi{} $\to$ our deterministic \Mf{} predictor $\to$ Step~3, with the
+  dataset's instruction unchanged on every row. This is the method itself.
+\item \textbf{Ours + colour rule}: identical, except on the 43 \texttt{push\_into\_drawer} test rows. Their instruction
+  usually names no block (``push the block into the drawer'') while two or three blocks are visible. A fixed rule looks
+  at the start image and the robot state only (no future information) and names one block: the one nearest the
+  gripper, ignoring blocks already in the drawer, held, or on top of a stack. It agrees with the block that actually
+  moved on 41 of 43 rows. The named instruction (``push the blue block into the drawer'') goes to our mask predictor
+  and to Step~3; the policy still gets the original instruction.
+\item The other 1044 rows are the same in both variants. In particular, the colour-free rows of other tasks
+  (\texttt{place\_in\_drawer}, \texttt{stack\_block}, \texttt{unstack\_block}, \texttt{place\_in\_slider}) are not named.
+\item The tables show both variants. The paired comparisons and the failure-case examples use ours + colour rule,
+  our best result.
+\end{itemize}
+
+\subsection{Which instructions count as colour-free (the 171 rows)}
+\label{sec:amb}
+Several tables split the rows into ``unambiguous'' and ``colour-free''. The split is a fixed rule applied once to
+all 1087 test rows. It uses only the instruction and the start image, and it is used only to report results;
+no method sees it. A row is counted as colour-free when all three hold:
+\begin{enumerate}
+\item the instruction names no block colour (none of ``red'', ``blue'', ``pink'');
+\item it is about a block: it contains one of \emph{block(s), object(s), cube, one, tower, stack}, and none of
+  \emph{light, LED, lamp, button, switch, bulb};
+\item the start image shows at least two block colours. Each colour is found with fixed RGB thresholds and counts if
+  it covers at least 30 pixels.
+\end{enumerate}
+This gives 171 of 1087 rows (15.7\%): \texttt{push\_into\_drawer} 42, \texttt{place\_in\_drawer} 36,
+\texttt{unstack\_block} 34, \texttt{stack\_block} 30, \texttt{place\_in\_slider} 29. A second rule built from CALVIN's
+task labels instead of the instruction words selects exactly the same 171 rows.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{strips/amb_examples.png}
+\caption{Start images and instructions. The first five are counted as colour-free (one per task type); the last two
+are not: the sixth names a colour, and in the seventh the rule sees only one block.}
+\end{figure}
+\begin{itemize}
+\item \textbf{The rule is deliberately broad.} ``Colour-free'' does not always mean a person could not tell which
+  block is meant. In ``place the grasped block on top of another block'' only one block is in the gripper, and in
+  ``remove the top block'' only one block sits on top. The genuinely unclear cases are mainly
+  \texttt{push\_into\_drawer} (``sweep the object into the drawer'' with three blocks on the table) and some
+  \texttt{place\_in\_drawer} rows. This fits the results: \texttt{unstack\_block} succeeds on 34 of 34 rows with every
+  goal source, while \texttt{push\_into\_drawer} has the largest gap (Table~\ref{tab:amb}).
+\item \textbf{The 43rd \texttt{push\_into\_drawer} row (row 792, last image) is not counted.} The pink block held in
+  the gripper is mostly hidden, so the rule sees only the blue block. It is also the row on which the colour rule
+  picks no block.
+\end{itemize}
+
+\section{Success rates}
+
+\begin{table}[H]\centering\small
+\caption{Policy success on the 1087 CALVIN test rows (frozen GR-MG, one rollout per row, corrected test mapping).
+CL$n$ is the success rate over chains of $n$ consecutive tasks, computed from the per-row results over the test
+set's chain skeletons; it is not a separate multi-step rollout. CL5 intervals are about $\pm10$ points. The two ``ours'' variants have
+the same CL2--5 because none of the 11 \texttt{push\_into\_drawer} rows that lie in chains changes outcome.}
+\begin{tabular}{lccccc}\toprule
+Goal source & CL1 & CL2 & CL3 & CL4 & CL5\\\midrule
+Real end frame & 89.33 & 84.65 & 76.52 & 71.08 & 67.24\\
+Ground-truth \Mf{} (paper's setting) & 87.86 & 78.53 & 68.12 & 60.94 & 55.42\\
+Ours (predictor only) & 85.65 & 79.76 & 70.87 & 62.08 & 54.58\\
+\textbf{Ours + colour rule} & \textbf{86.66} & \textbf{79.76} & \textbf{70.87} & \textbf{62.08} & \textbf{54.58}\\
+FLUX Step 2 (released) & 71.76 & 47.53 & 31.36 & 21.58 & 14.13\\
+FLUX Step 2 + colour rule & 72.13 & 47.17 & 30.88 & 20.97 & 13.60\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{CL1 on rows with an unambiguous instruction vs rows whose instruction names no colour while two or more
+blocks are visible (e.g.\ ``push the block into the drawer''; Section~\ref{sec:amb}).}
+\begin{tabular}{lccc}\toprule
+Goal source & All (1087) & Unambiguous (916) & Colour-free (171)\\\midrule
+Real end frame & 89.33 & 92.36 & 73.10\\
+Ground-truth \Mf & 87.86 & 91.16 & 70.18\\
+Ours (predictor only) & 85.65 & 91.27 & 55.56\\
+Ours + colour rule & 86.66 & 91.27 & 61.99\\
+FLUX Step 2 & 71.76 & 74.78 & 55.56\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{The 171 colour-free rows by task: successful rows. The colour rule names a block only on
+\texttt{push\_into\_drawer}. Last column: ours + colour rule minus ground-truth \Mf.}
+\label{tab:amb}
+\begin{tabular}{lrcrrrrr}\toprule
+Task & Rows & Colour named & Ours (predictor only) & Ours + colour rule & GT \Mf & Real frame & Diff.\\\midrule
+\texttt{push\_into\_drawer} & 42 & 42 & 16 & 27 & 38 & 42 & -11 \\
+\texttt{place\_in\_drawer} & 36 & -- & 13 & 13 & 17 & 18 & -4 \\
+\texttt{unstack\_block} & 34 & -- & 34 & 34 & 34 & 34 & 0 \\
+\texttt{stack\_block} & 30 & -- & 16 & 16 & 17 & 18 & -1 \\
+\texttt{place\_in\_slider} & 29 & -- & 16 & 16 & 14 & 13 & +2 \\
+\midrule
+\textbf{Total} & 171 & 42 & 95 & \textbf{106} & \textbf{120} & 125 & -14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item \textbf{\texttt{push\_into\_drawer}:} the rule recovers 11 rows (16 $\to$ 27), but 11 are still missing against
+  the ground-truth mask (38). Even with the best colour chosen for each row, ours reaches 34 of 43, so what is left
+  is where our predictor places the mask, not which block it picks.
+\item \textbf{The task types without a colour} net only $-3$ (\texttt{place\_in\_drawer} $-4$, \texttt{stack\_block}
+  $-1$, \texttt{unstack\_block} 0, \texttt{place\_in\_slider} $+2$). There the moved block is usually already in
+  the gripper, so \Mi{} marks it and a colour name adds little; on \texttt{place\_in\_drawer} and
+  \texttt{stack\_block} even the real frame succeeds on only about half the rows. Extending the rule to these tasks
+  could recover at most about 3--5 rows (0.3--0.5 CL1 points).
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Paired comparisons. Both goal sources are run on the same rows; most rows succeed or fail with both,
+so only the rows where exactly one succeeds tell them apart, and those are counted here. Rows come in groups of about
+15 shifted windows of one demonstrated action, so the action rows count each of the 78 actions once (better or worse
+in mean success; ties not shown).}
+\begin{tabular}{lcc}\toprule
+Comparison & Only the first succeeds & Only the second succeeds\\\midrule
+Ours + colour rule vs FLUX, rows & 222 & 60\\
+Ours (predictor only) vs FLUX, actions (78) & 46 & 8\\
+Ours + colour rule vs ground-truth \Mf, rows & 69 & 82\\
+Ours (predictor only) vs ground-truth \Mf, actions & 18 & 11\\
+Ground-truth \Mf{} vs FLUX, actions & 46 & 10\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Mask quality and the separate validation set. IoU = overlap with the ground-truth \Mf. Language test: 96
+validation rows, the instruction swapped for its opposite (e.g.\ left $\to$ right), same image and \Mi; agreement is
+the IoU between the two predicted masks (lower means the instruction matters more; real masks for opposite tasks
+agree about 0.3--0.4). Counterfactual hit: 115 held-out pairs with the same scene and different instructions; the
+share where the prediction is closer to the right one of the two true masks (0.5 = chance).
+\texttt{va\_val}: 300 held-out CALVIN contexts $\times$ 2 rollouts.}
+\begin{tabular}{lcc}\toprule
+ & Ours (predictor only) & FLUX Step 2\\\midrule
+\Mf{} IoU, 1087 test rows & \textbf{0.525} & 0.341\\
+Opposite-instruction agreement & \textbf{0.78} & 0.975\\
+Counterfactual hit (held-out pairs) & \textbf{0.62} & 0.47 (best variant)\\
+\texttt{va\_val} success (600 rollouts) & \textbf{80.8} & 64.2\\\bottomrule
+\end{tabular}
+\end{table}
+\noindent On \texttt{va\_val} the gain is $+16.7$ points (95\% CI $+11.5$, $+21.8$; 140 wins, 40 losses), in every task
+family: articulated 58.6 $\to$ 84.0, push 56.1 $\to$ 75.5, lift/place/stack 67.9 $\to$ 79.9, rotate 71.7 $\to$ 83.0.
+
+\section{How the final masks are generated}
+
+\subsection{FLUX Step 2 (released)}
+\begin{itemize}
+\item An image-editing diffusion model (FLUX.1-Kontext-dev, 12B parameters, with the authors' LoRA). It receives the
+  start image, \Mi{} as a second image, and a text prompt: the instruction followed by a fixed paragraph describing
+  the task. It \emph{draws} \Mf{} as an image in 10 denoising steps from random noise, and we threshold it.
+\item Each seed gives a different mask: two samples for the same input overlap only 0.42 (IoU). A vote over 8
+  samples scores better than a single sample (0.411 vs 0.349 on validation), and a single sample is no better than
+  copying \Mi{} (0.341 vs 0.343 on test).
+\item It barely uses the instruction: swapping the instruction for its opposite changes the mask less (agreement
+  0.975) than changing the seed does (0.42). The image and \Mi{} drive the output.
+\end{itemize}
+
+\subsection{Our deterministic predictor}
+\begin{itemize}
+\item \textbf{Architecture.} EVF-SAM, the same model as our Step~1: a BEiT-3 encoder reads the image and the
+  instruction together (early fusion) and produces a prompt embedding for SAM's mask decoder; SAM's ViT-H image
+  encoder is frozen. New for Step~2: \Mi{} enters through SAM's dense mask-prompt input (as logits $\pm10$), so the model sees
+  where the arm and objects are now. One output mask (a per-pixel probability), thresholded at 0.5.
+\item \textbf{Training.} Initialised from our Step~1 checkpoint (\Mi{} IoU 0.715). 14,888 training tuples (image,
+  instruction, \Mi{} $\to$ \Mf), loss BCE + Dice, 2 epochs (4,382 updates, batch 8, about 6~h on one A6000).
+  \Mi{} is our learned prediction half of the time and the ground truth otherwise, and is randomly damaged (shifted,
+  grown, shrunk, cut) a quarter of the time, so the model does not trust it blindly. 537 counterfactual pairs (same
+  scene, different instruction, different \Mf) are oversampled to about 15\% of the items, to force it to use the
+  instruction. The checkpoint was chosen on validation IoU; the test set was evaluated once.
+\item \textbf{Inference.} One forward pass per row, no sampling, so the same input always gives the same mask.
+\end{itemize}
+
+\subsection{Why deterministic and not generative}
+The natural objection is that \Mf{} is about the future, so it needs ``imagination'', which suggests a generative
+model. Two things separate here:
+\begin{itemize}
+\item \textbf{The imagining is still generative, in Step~3.} \Mf{} only says \emph{where} the arm and the moved object
+  end up; what the scene looks like there is painted by Step~3, which remains the FLUX-Kontext generator.
+\item \textbf{Where things end up is nearly determined by the inputs.} CALVIN is one fixed scene and camera, and each
+  instruction has one outcome: ``open the drawer'' puts the drawer front at its open position, ``push the blue block
+  left'' shifts that block left by about the usual distance. Given the start image, the instruction and \Mi{} (which
+  marks what will move), little real uncertainty is left: the exact arm pose, the exact distance. That residual
+  uncertainty is better expressed as a per-pixel probability than as one random guess.
+\item \textbf{The evidence agrees.} FLUX's samples disagree with each other (0.42), and their average beats any single
+  one (0.349 $\to$ 0.411 with 8 samples); a vote over 25 retrieved training masks reaches 0.50. BCE + Dice learns
+  that average directly, and reaches 0.525 on test in a single pass. Downstream, Step~3 and the policy need one mask,
+  not a distribution. The diffusion noise also hides the small region where two instructions differ, which is why
+  FLUX ignores the text; a per-pixel loss gets a direct gradient from the counterfactual pairs (opposite-instruction
+  agreement 0.78 vs 0.975).
+\item \textbf{Where a generative model would be the right choice:} when the outcome is genuinely multimodal, e.g.\
+  several valid places to put an object, or an instruction that does not say which object. A deterministic model then
+  averages the possibilities into one hedged mask. We see exactly this on the colour-free ``push the block into the
+  drawer'' rows (next subsection). On CALVIN these are 171 of 1087 rows, so deterministic is the better
+  trade-off here; on open-ended tasks it may not be.
+\end{itemize}
+
+\subsection{What the models do with colour}
+It is tempting to say that our model uses colour and FLUX does not. The data say something narrower:
+\begin{itemize}
+\item \textbf{Neither model reliably reads a colour word.} We retrained our predictor with colour names added to the
+  2,594 colour-free training instructions where the moved block is clear (2026-12-01). It learned to \emph{tolerate}
+  colour words (they no longer make masks worse), but not to \emph{use} them: on validation, naming the colour changed
+  its IoU by +0.006 (0.491 $\to$ 0.496). FLUX's mask hardly reacts to any change of instruction (agreement 0.975), colour included.
+\item \textbf{Where colour matters is ambiguity in the data.} 43 test rows are ``push the block into the drawer''
+  with two or three blocks visible. Without a colour, our deterministic model hedges between the blocks, and its goals
+  succeed on only 16 of 43; FLUX's single sample commits to something and succeeds on 28 of 43 (ground-truth \Mf: 39).
+\item \textbf{A test-time rule fixes most of it.} The rule names the block nearest the gripper, excluding blocks in the
+  drawer, held or stacked (start image and robot state only; it matches the true block on 41 of 43). With it ours goes
+  16 $\to$ 27 of 43, FLUX 28 $\to$ 32 (not significant). For ours the gain comes from the mask: given an unfamiliar colour
+  word it drops the hedge on the drawer floor and keeps the arm region, so Step~3 no longer drops the held block into
+  the drawer. That is a side effect, not colour grounding, which is why retraining on colour words removed it.
+\end{itemize}
+
+\section{Failure cases}
+\label{sec:failures}
+Rows are sorted by which goals succeeded. Each example shows, from left to right: the start image; the shared
+learned \Mi; then for ours, the ground-truth \Mf{} and FLUX: the mask (red, over the start image) and the goal image
+made from it; and finally the real end frame. A green frame means the rollout with that goal succeeded, red means
+it failed. ``IoU with GT \Mf'' is the overlap of each predicted mask with the ground-truth one.
+Examples are drawn at random (seed 0), at most one per task and per action, and the notes describe what is visible.
+``Ours'' here is ours + colour rule; on the \texttt{push\_into\_drawer} rows the label shows the named instruction
+that the masks and Step~3 received.
+
+\begin{table}[H]\centering\small
+\caption{The five groups of rows. ``Real frame OK'': the real end frame succeeds on that row. ``Colour-free'': the
+instruction names no colour while several blocks are visible.}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrr>{\raggedright\arraybackslash}p{6.3cm}}\toprule
+Group & Rows & Real frame OK & Colour-free & Most common tasks\\\midrule
+Goal from the ground-truth mask succeeds, ours fails & 82 & 68 (83\%) & 27 (33\%) & \texttt{push\_into\_drawer} (14); \texttt{close\_drawer} (11); \texttt{push\_blue\_block\_right} (11) \\
+Both fail (ours and the goal from the ground-truth mask) & 63 & 17 (27\%) & 38 (60\%) & \texttt{place\_in\_drawer} (16); \texttt{place\_in\_slider} (10); \texttt{stack\_block} (10) \\
+Ours succeeds, the goal from the ground-truth mask fails & 69 & 38 (55\%) & 13 (19\%) & \texttt{lift\_pink\_block\_table} (9); \texttt{push\_pink\_block\_left} (7); \texttt{push\_pink\_block\_right} (7) \\
+Ours succeeds, FLUX fails & 222 & 194 (87\%) & 34 (15\%) & \texttt{turn\_off\_lightbulb} (25); \texttt{move\_slider\_right} (16); \texttt{place\_in\_slider} (13) \\
+FLUX succeeds, ours fails & 60 & 39 (65\%) & 23 (38\%) & \texttt{place\_in\_drawer} (11); \texttt{push\_into\_drawer} (9); \texttt{move\_slider\_left} (6) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Ground-truth-mask goal succeeds, ours fails (82).} The real frame succeeds on
+  68 of them, so these are real losses. The visible pattern is an arm-only goal: our mask
+  covers the arm and the object's current place but not where it ends up, so Step~3 moves the arm but not the object,
+  or removes a held object without drawing it anywhere. They cluster in a few actions (\texttt{push\_into\_drawer},
+  \texttt{close\_drawer}, \texttt{push\_blue\_block\_right}).
+\item \textbf{Both fail (63).} The real frame fails on 46 of these: mostly
+  start states the policy cannot handle (\texttt{place\_in\_drawer}, \texttt{place\_in\_slider}, \texttt{stack\_block}).
+  Some show Step~3 errors that no mask fixes, such as a spurious block painted in the gripper.
+\item \textbf{Ours succeeds, ground-truth-mask goal fails (69).} Several are noisy ground-truth labels:
+  masks covering most of the desk, or missing the moved block, so Step~3 repaints the scene or erases the block. Ours
+  averages over many training examples and is tighter. The real frame fails on 31 of these, so part of this
+  group is rollout luck.
+\item \textbf{Ours succeeds, FLUX fails (222).} FLUX's masks are often scattered fragments, or stay where
+  the objects are now (close to \Mi), so its goals show the drawer still open, the arm in the wrong place, or objects
+  that are not in the scene. Largest gains: \texttt{turn\_off\_lightbulb} (5 $\to$ 30 of 30), \texttt{move\_slider\_right}
+  (5 $\to$ 21), \texttt{place\_in\_slider} (5 $\to$ 17), \texttt{turn\_on\_led} (18 $\to$ 30).
+\item \textbf{FLUX succeeds, ours fails (60).} The same arm-only pattern as the first group, plus the
+  colour-free push rows, where Step~3 sometimes moves the wrong block.
+\end{itemize}
+
+\begin{landscape}
+\subsection*{Goal from the ground-truth mask succeeds, ours fails (examples; 82 rows in total)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 883} \; \texttt{push\_blue\_block\_right} \; ``sweep the blue block to the right'' \hfill IoU with GT $M_f$: ours 0.25, FLUX 0.11\\ \textcolor{notecol}{Our mask covers only the arm, so the goal moves the arm but leaves the blue block where it was. The ground-truth mask also marks the block's new place, and that goal shows the block pushed right.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row883.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 111} \; \texttt{lift\_pink\_block\_table} \; ``grasp the pink block on the table and lift it up'' \hfill IoU with GT $M_f$: ours 0.50, FLUX 0.33\\ \textcolor{notecol}{Our mask stays on the arm and the block's current place; the goal shows the gripper at the block but the block still on the table. From the ground-truth mask the block is lifted.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row111.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 771} \; \texttt{push\_into\_drawer} \; ``slide the object into the drawer'' \;$\to$ masks got ``slide the blue block into the drawer'' \hfill IoU with GT $M_f$: ours 0.49, FLUX 0.21\\ \textcolor{notecol}{Colour-free instruction; the rule named the blue block. Our mask misses the drawer, where the block ends up: Step 3 erases the blue block from the table but does not draw it in the drawer.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row771.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 96} \; \texttt{close\_drawer} \; ``grasp the handle of the drawer and close it'' \hfill IoU with GT $M_f$: ours 0.60, FLUX 0.45\\ \textcolor{notecol}{Our goal does not clearly show the drawer closed; the goal from the ground-truth mask does.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row96.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 227} \; \texttt{place\_in\_drawer} \; ``place the grasped object in the drawer'' \hfill IoU with GT $M_f$: ours 0.34, FLUX 0.13\\ \textcolor{notecol}{Our mask is a blob on the table in front of the drawer. Step 3 removes the pink block from the gripper and draws it nowhere; from the ground-truth mask it sits in the drawer.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row227.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection*{Both fail (ours and the goal from the ground-truth mask) (examples; 63 rows in total)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 462} \; \texttt{stack\_block} \; ``place the block on top of another block'' \hfill IoU with GT $M_f$: ours 0.59, FLUX 0.26\\ \textcolor{notecol}{All four goals fail, the real end frame included: this start state is hard for the policy, whatever the goal.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row462.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 345} \; \texttt{place\_in\_slider} \; ``put the grasped object in the slider'' \hfill IoU with GT $M_f$: ours 0.45, FLUX 0.07\\ \textcolor{notecol}{Same: the real end frame fails too.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row345.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 298} \; \texttt{move\_slider\_left} \; ``slide the door all the way to the left'' \hfill IoU with GT $M_f$: ours 0.86, FLUX 0.26\\ \textcolor{notecol}{Our mask and the ground-truth mask are almost the same (IoU 0.86), and both goals fail; Step 3 paints a spurious blue block in our goal. Only FLUX's goal (arm pulled back) succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row298.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 783} \; \texttt{push\_into\_drawer} \; ``slide the block into the drawer'' \;$\to$ masks got ``slide the blue block into the drawer'' \hfill IoU with GT $M_f$: ours 0.55, FLUX 0.69\\ \textcolor{notecol}{Colour-free push into the drawer. Our goal keeps the blue block in the gripper instead of in the drawer; the goal from the ground-truth mask fails as well. The real frame succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row783.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 76} \; \texttt{place\_in\_drawer} \; ``go towards the drawer and store the object'' \hfill IoU with GT $M_f$: ours 0.41, FLUX 0.07\\ \textcolor{notecol}{Only FLUX's goal succeeds; the real end frame fails, so the policy is weak from this start state.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row76.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection*{Ours succeeds, the goal from the ground-truth mask fails (examples; 69 rows in total)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 972} \; \texttt{push\_pink\_block\_right} \; ``go slide the pink block to the right'' \hfill IoU with GT $M_f$: ours 0.05, FLUX 0.13\\ \textcolor{notecol}{The ground-truth mask misses the pink block, so Step 3 erases it. Our mask covers the block's path and the goal shows it pushed right.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row972.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 436} \; \texttt{turn\_off\_led} \; ``toggle the button to turn off the green light'' \hfill IoU with GT $M_f$: ours 0.16, FLUX 0.16\\ \textcolor{notecol}{The ground-truth mask covers most of the desk (a noisy label); the goal from it repaints a large area and the arm disappears. Our mask is tight around the arm.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row436.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 380} \; \texttt{push\_red\_block\_right} \; ``push the red block towards the right'' \hfill IoU with GT $M_f$: ours 0.24, FLUX 0.23\\ \textcolor{notecol}{Again a ground-truth mask that covers most of the desk; ours is tight and succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row380.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 958} \; \texttt{push\_pink\_block\_left} \; ``push the pink block towards the left'' \hfill IoU with GT $M_f$: ours 0.14, FLUX 0.09\\ \textcolor{notecol}{The goal from the ground-truth mask renders the blocks faded; ours keeps them.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row958.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 129} \; \texttt{place\_in\_slider} \; ``place the block in the slider'' \hfill IoU with GT $M_f$: ours 0.59, FLUX 0.20\\ \textcolor{notecol}{The goal from the ground-truth mask leaves the block on the table; ours keeps it in the gripper on the way to the slider.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row129.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection*{Ours succeeds, FLUX fails (examples; 222 rows in total)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 91} \; \texttt{close\_drawer} \; ``grasp the handle of the drawer and close it'' \hfill IoU with GT $M_f$: ours 0.55, FLUX 0.20\\ \textcolor{notecol}{FLUX's mask stays on the drawer front at its open position (close to $M_i$), and its goal still shows the drawer open. Ours shows the drawer closed.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row91.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 243} \; \texttt{turn\_off\_lightbulb} \; ``slide down the switch'' \hfill IoU with GT $M_f$: ours 0.63, FLUX 0.25\\ \textcolor{notecol}{FLUX's mask is scattered fragments; its goal leaves the arm in the middle with a dark artefact. Our mask follows the arm up to the switch.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row243.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 130} \; \texttt{place\_in\_slider} \; ``put the block in the slider'' \hfill IoU with GT $M_f$: ours 0.63, FLUX 0.17\\ \textcolor{notecol}{FLUX's mask is fragments on the table; its goal drops the block on the table. Ours keeps the block in the gripper towards the slider.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row130.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 791} \; \texttt{push\_into\_drawer} \; ``push the object that it falls into the drawer'' \;$\to$ masks got ``push the pink block that it falls into the drawer'' \hfill IoU with GT $M_f$: ours 0.43, FLUX 0.25\\ \textcolor{notecol}{Colour-free push into the drawer (rule: pink). FLUX's goal adds a red block that is not in the scene; ours moves the pink block to the drawer.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row791.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 458} \; \texttt{stack\_block} \; ``put the block on top of another block'' \hfill IoU with GT $M_f$: ours 0.78, FLUX 0.39\\ \textcolor{notecol}{FLUX's goal pulls the arm back to the left, away from the blocks; ours keeps the arm over the target block.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row458.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection*{FLUX succeeds, ours fails (examples; 60 rows in total)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 882} \; \texttt{push\_blue\_block\_right} \; ``go push the blue block to the right'' \hfill IoU with GT $M_f$: ours 0.52, FLUX 0.47\\ \textcolor{notecol}{Our goal changes the arm only and leaves the blue block in place; FLUX's goal and the ground-truth goal move the block.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row882.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 305} \; \texttt{move\_slider\_left} \; ``move the door to the left'' \hfill IoU with GT $M_f$: ours 0.69, FLUX 0.36\\ \textcolor{notecol}{Our mask covers the arm but not the sliding door, so the door is not moved in our goal.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row305.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 519} \; \texttt{lift\_pink\_block\_table} \; ``lift the pink block from the table'' \hfill IoU with GT $M_f$: ours 0.65, FLUX 0.45\\ \textcolor{notecol}{Our goal shows the gripper at the pink block, which is still on the table.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row519.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 781} \; \texttt{push\_into\_drawer} \; ``sweep the object into the drawer'' \;$\to$ masks got ``sweep the blue block into the drawer'' \hfill IoU with GT $M_f$: ours 0.35, FLUX 0.54\\ \textcolor{notecol}{Colour-free push (rule: blue, which is correct). Our goal moves the pink block instead and the blue one disappears.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row781.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 75} \; \texttt{place\_in\_drawer} \; ``go towards the drawer and store the object'' \hfill IoU with GT $M_f$: ours 0.17, FLUX 0.10\\ \textcolor{notecol}{Our mask is a blob on the table; Step 3 removes the red block from the gripper and draws it nowhere.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/row75.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+
+\section{The push-into-drawer rows: before and after naming the colour}
+\label{sec:colour}
+These 43 rows are the only ones the colour rule changes. Ours (predictor only) succeeds on 16 of them, ours + colour
+rule on 27: 12 rows are fixed by the colour, 1 is broken, and 16 still fail (on one of
+them the rule picks no block). The two example pages below show both of our masks and goals side by side, to check
+whether the remaining failures come from our mask merging the arm and the block.
+
+\begin{table}[H]\centering\small
+\caption{Shape of the masks on the 43 push-into-drawer rows. A ``piece'' is a connected region of at least 20 pixels
+(at $200\times200$). ``Separate piece'': the mask has a piece lying entirely more than 8 pixels from \Mi{} (for
+these rows, typically the block in the drawer). ``Destination covered'': the share of the ground-truth \Mf{} pixels
+lying more than 8 pixels from \Mi{} that the mask covers.}
+\begin{tabular}{lrccc}\toprule
+Mask & Rows & One piece & Separate piece & Destination covered\\\midrule
+Ground-truth \Mf & 43 & 14\% & 86\% & 100\% \\
+Ours (predictor only) & 43 & 72\% & 28\% & 19\% \\
+Ours + colour rule & 43 & 98\% & 2\% & 12\% \\
+\quad rows where it succeeds & 27 & 100\% & 0\% & 8\% \\
+\quad rows where it fails & 16 & 94\% & 6\% & 19\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item \textbf{Ours is one blob on these rows, with or without the colour.} The ground-truth mask has a separate piece
+  in the drawer on 86\% of the rows; ours + colour rule on 2\%.
+\item \textbf{Where ours + colour still fails, the visible reason is the one this shape suggests:} the
+  mask covers the arm, nothing marks the drawer, and the goal keeps the block at the gripper or erases it instead of
+  showing it in the drawer (first page below). The goal from the ground-truth mask, with its separate drawer piece,
+  shows the block in the drawer and succeeds on these rows.
+\item \textbf{But the same arm-only mask is also what fixed the 12 rows} (second page). Without the
+  colour, our mask hedges with a tail down to the drawer front, and Step~3 uses it to drop a block there, often the
+  wrong one. Naming the colour removes the tail; the goal changes little, and the rollout succeeds. The rows ours +
+  colour wins cover even less of the destination (8\%) than the rows it loses (19\%).
+\item So on these rows an arm-only goal succeeds about 6 times in 10 (27 of 43), while the ground-truth mask, which
+  marks the destination as its own piece, succeeds on 39 of 43. What is missing is not the merging itself but a
+  correctly placed separate piece for where the block ends up.
+\end{itemize}
+
+\begin{landscape}
+\subsection*{Ours + colour rule still fails (5 of 16)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/c_header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 771} \; ``slide the object into the drawer'' $\to$ ``slide the blue block into the drawer'' (rule: blue; block that moved: blue) \hfill IoU with GT $M_f$: no colour 0.22, + colour 0.49\\ \textcolor{notecol}{With the colour named, our mask shrinks to the arm; nothing marks the drawer, where the blue block should end up. Step 3 removes the blue block from the table and draws it nowhere. The ground-truth mask has a separate piece in the drawer, and that goal shows the block there.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row771.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 779} \; ``sweep the object into the drawer'' $\to$ ``sweep the blue block into the drawer'' (rule: blue; block that moved: blue) \hfill IoU with GT $M_f$: no colour 0.19, + colour 0.46\\ \textcolor{notecol}{Without the colour, the mask hedges down towards the drawer and Step 3 drops the pink block there. With the colour the mask is arm-only and the goal keeps the blue block at the gripper instead of in the drawer.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row779.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 785} \; ``push the block into the drawer'' $\to$ ``push the blue block into the drawer'' (rule: blue; block that moved: blue) \hfill IoU with GT $M_f$: no colour 0.26, + colour 0.58\\ \textcolor{notecol}{Same pattern: an arm-only mask with the colour named, and a goal that keeps the blue block at the gripper.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row785.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 788} \; ``sweep the block into the drawer'' $\to$ ``sweep the pink block into the drawer'' (rule: pink; block that moved: pink) \hfill IoU with GT $M_f$: no colour 0.40, + colour 0.52\\ \textcolor{notecol}{The ground-truth mask has a separate piece in the drawer, next to the blue block already there. Neither of our masks marks the drawer, and neither goal puts the pink block into it.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row788.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 795} \; ``slide the block into the drawer'' $\to$ ``slide the pink block into the drawer'' (rule: pink; block that moved: pink) \hfill IoU with GT $M_f$: no colour 0.39, + colour 0.55\\ \textcolor{notecol}{As 788: our masks never mark the drawer; the ground-truth mask does, as separate pieces.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row795.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+\begin{landscape}
+\subsection*{Fixed by the colour: ours (predictor only) fails, ours + colour rule succeeds (5 of 12)}
+\vspace{-2mm}\noindent\includegraphics[width=0.84\linewidth]{strips/c_header.png}\par
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 773} \; ``push the block into the drawer'' $\to$ ``push the blue block into the drawer'' (rule: blue; block that moved: blue) \hfill IoU with GT $M_f$: no colour 0.39, + colour 0.61\\ \textcolor{notecol}{Without the colour, the mask has a tail down to the drawer front and Step 3 drops the held pink block there (the wrong block). With the colour the mask is arm-only, the goal changes little, and the rollout succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row773.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 790} \; ``sweep the block into the drawer'' $\to$ ``sweep the pink block into the drawer'' (rule: pink; block that moved: blue) \hfill IoU with GT $M_f$: no colour 0.44, + colour 0.52\\ \textcolor{notecol}{The rule names pink although the blue block moved. The arm-only mask still gives a goal close to the start image, and the rollout succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row790.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 791} \; ``push the object that it falls into the drawer'' $\to$ ``push the pink block that it falls into the drawer'' (rule: pink; block that moved: pink) \hfill IoU with GT $M_f$: no colour 0.34, + colour 0.43\\ \textcolor{notecol}{Without the colour, the tail towards the drawer makes Step 3 drop the pink block on the drawer front. With the colour the mask is arm-only and the rollout succeeds.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row791.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 799} \; ``slide the object into the drawer'' $\to$ ``slide the pink block into the drawer'' (rule: pink; block that moved: pink) \hfill IoU with GT $M_f$: no colour 0.35, + colour 0.47\\ \textcolor{notecol}{Same: the tail of the colour-free mask moves a block into the drawer area; the arm-only mask does not.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row799.png}\end{minipage}\par\vspace{1mm}
+
+\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{Row 800} \; ``push the block into the drawer'' $\to$ ``push the pink block into the drawer'' (rule: pink; block that moved: pink) \hfill IoU with GT $M_f$: no colour 0.41, + colour 0.61\\ \textcolor{notecol}{Same pattern.}\\[0.5mm]\includegraphics[width=0.84\linewidth]{strips/c_row800.png}\end{minipage}\par\vspace{1mm}
+
+\end{landscape}
+
+
+\section{Caveats and what we tested about the failures}
+\label{sec:caveats}
+\begin{itemize}
+\item \textbf{One rollout and one Step~3 seed per row.} Step~3 is not fully deterministic: 4 of 41 rows flipped
+  between two runs with identical inputs. Differences of a few rows are within noise.
+\item \textbf{Rows are not independent.} Each action appears as about 15 shifted windows, so a group of failures
+  often comes from one or two actions. At the action level ours ties the ground-truth mask (18 better, 11 worse).
+\item \textbf{The arm-only pattern is not fixed by repairing the mask.} On the 45 rows of our three worst actions
+  (\texttt{close\_drawer}, \texttt{move\_slider\_left}, \texttt{push\_blue\_block\_right}) we replaced our mask with
+  (a) ours plus the ground-truth pixels it missed, and (b) ours trimmed to within 8 pixels of the ground truth.
+  Success: ours 14, (a) 14, (b) 20 (within noise), ground-truth \Mf{} 38. So the missing region alone does not explain
+  these failures; how Step~3 and the policy react to small differences in the mask matters too. Our masks are also
+  not copies of \Mi: rows where ours stays close to \Mi{} succeed 86\% of the time, more than the ground-truth
+  mask on the same rows (72\%).
+\item \textbf{CL2--5} are computed from CL1 results, not from real chained rollouts, and the CL5 gap between the
+  ground-truth mask and the real frame (55 vs 67) comes mostly from two actions counted in many windows.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\begin{itemize}
+\item \textbf{FLUX Step~2: the masks are in the wrong place.} In shape they resemble the ground truth (about 2.7
+  pieces per mask, and a separate piece away from \Mi{} in 29\% of rows, against 31\% for the ground
+  truth), but the pieces are scattered: they cover only 22\% of the region where the moved objects end up,
+  the IoU (0.341) is no better than copying \Mi, two seeds agree only 0.42, and swapping the instruction for its
+  opposite barely changes the mask. Its goals therefore show the drawer still open, the arm in the wrong place, or
+  objects that are not in the scene (group D in Section~\ref{sec:failures}).
+\item \textbf{Ours: roughly the right place, but one blob.} Ours covers twice as much of the destination
+  (44\% against 22\%) and reaches IoU 0.525, but it draws the arm and the moved object as one region: one piece in
+  83\% of rows, and a separate piece away from \Mi{} in only 1\% (ground truth: 31\% and
+  31\%). The visible result in our losses is the arm-only goal: Step~3 moves the arm to the right place but
+  leaves the block where it was, or removes a held block without drawing it at its destination (groups A and E, and
+  the push-into-drawer rows in Section~\ref{sec:colour}).
+\item \textbf{How far the evidence goes.} The blob shape is a good description of our losses but does not by itself
+  predict them: it is just as common where ours succeeds (one piece in 84\% of the other rows, 73\% in the
+  losses). What differs in the losses is how much of the destination is covered (29\% against 45\%). Pasting
+  the missed ground-truth region back into our mask on our three worst actions did not recover them (14 of 45 before
+  and after), and on the push-into-drawer rows an arm-only mask fixed 12 rows as well as failing 16. So the missing
+  ingredient is a separate, correctly placed piece for the object's destination, together with how Step~3 reacts to
+  it, rather than the merging alone.
+\item \textbf{Overall.} Ours + colour rule reaches 86.66\% CL1 against 87.86\% with ground-truth masks and 71.76\%
+  with FLUX, and ties the ground-truth mask on the 916 unambiguous rows (91.27 vs 91.16\%).
+\item \textbf{A direction this suggests (not tested):} predict the arm and the moved object as separate outputs, e.g.\
+  a second head for the object supervised with block masks taken from the goal image by colour segmentation, so
+  that the object's destination becomes a piece of its own.
+\end{itemize}
+
+\clearpage
+\appendix
+\section{Success by task}
+\small
+\begin{longtable}{lrrrrrrr}
+\caption{Successful rows per task (of $n$), sorted by ours + colour rule minus ground-truth \Mf. The two ours
+columns differ only on \texttt{push\_into\_drawer}.}\\\toprule
+Task & $n$ & Ours (pred.\ only) & Ours + rule & GT \Mf & FLUX & Real frame & Diff.\\\midrule\endhead
+\texttt{push\_into\_drawer} & 43 & 16 & 27 & 39 & 28 & 43 & -12 \\
+\texttt{close\_drawer} & 30 & 18 & 18 & 29 & 12 & 29 & -11 \\
+\texttt{push\_blue\_block\_right} & 34 & 20 & 20 & 30 & 20 & 28 & -10 \\
+\texttt{place\_in\_drawer} & 36 & 13 & 13 & 17 & 19 & 18 & -4 \\
+\texttt{move\_slider\_left} & 30 & 24 & 24 & 26 & 19 & 27 & -2 \\
+\texttt{move\_slider\_right} & 30 & 21 & 21 & 23 & 5 & 23 & -2 \\
+\texttt{rotate\_pink\_block\_left} & 30 & 28 & 28 & 30 & 29 & 29 & -2 \\
+\texttt{push\_blue\_block\_left} & 40 & 36 & 36 & 37 & 30 & 29 & -1 \\
+\texttt{push\_red\_block\_left} & 35 & 34 & 34 & 35 & 28 & 35 & -1 \\
+\texttt{rotate\_blue\_block\_right} & 36 & 33 & 33 & 34 & 26 & 34 & -1 \\
+\texttt{stack\_block} & 30 & 16 & 16 & 17 & 11 & 18 & -1 \\
+\texttt{lift\_blue\_block\_drawer} & 30 & 30 & 30 & 30 & 27 & 30 & 0 \\
+\texttt{lift\_blue\_block\_slider} & 30 & 30 & 30 & 30 & 29 & 30 & 0 \\
+\texttt{lift\_blue\_block\_table} & 30 & 30 & 30 & 30 & 27 & 30 & 0 \\
+\texttt{lift\_pink\_block\_drawer} & 30 & 30 & 30 & 30 & 28 & 30 & 0 \\
+\texttt{lift\_pink\_block\_slider} & 30 & 30 & 30 & 30 & 27 & 30 & 0 \\
+\texttt{lift\_red\_block\_drawer} & 30 & 30 & 30 & 30 & 27 & 30 & 0 \\
+\texttt{rotate\_blue\_block\_left} & 34 & 34 & 34 & 34 & 32 & 34 & 0 \\
+\texttt{rotate\_pink\_block\_right} & 33 & 29 & 29 & 29 & 25 & 29 & 0 \\
+\texttt{rotate\_red\_block\_right} & 29 & 29 & 29 & 29 & 27 & 29 & 0 \\
+\texttt{turn\_on\_led} & 30 & 30 & 30 & 30 & 18 & 30 & 0 \\
+\texttt{turn\_on\_lightbulb} & 30 & 30 & 30 & 30 & 25 & 30 & 0 \\
+\texttt{unstack\_block} & 34 & 34 & 34 & 34 & 34 & 34 & 0 \\
+\texttt{lift\_red\_block\_table} & 30 & 30 & 30 & 29 & 24 & 30 & +1 \\
+\texttt{rotate\_red\_block\_left} & 35 & 32 & 32 & 31 & 26 & 32 & +1 \\
+\texttt{lift\_pink\_block\_table} & 30 & 19 & 19 & 17 & 13 & 21 & +2 \\
+\texttt{lift\_red\_block\_slider} & 30 & 22 & 22 & 20 & 20 & 18 & +2 \\
+\texttt{turn\_off\_led} & 30 & 30 & 30 & 28 & 23 & 28 & +2 \\
+\texttt{turn\_off\_lightbulb} & 30 & 30 & 30 & 28 & 5 & 29 & +2 \\
+\texttt{open\_drawer} & 31 & 31 & 31 & 28 & 31 & 28 & +3 \\
+\texttt{place\_in\_slider} & 30 & 17 & 17 & 14 & 5 & 13 & +3 \\
+\texttt{push\_pink\_block\_right} & 36 & 34 & 34 & 29 & 32 & 35 & +5 \\
+\texttt{push\_red\_block\_right} & 29 & 29 & 29 & 23 & 19 & 28 & +6 \\
+\texttt{push\_pink\_block\_left} & 32 & 32 & 32 & 25 & 29 & 30 & +7 \\
+\bottomrule
+\end{longtable}
+\end{document}

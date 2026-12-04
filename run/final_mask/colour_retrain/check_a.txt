@@ -1,0 +1,17 @@
+Check A: mask IoU at threshold 0.5 (pilot vs mfpred_colour), paired bootstrap 95% CI on colour - pilot
+
+set                  n   pilot  colour    diff  95% CI
+val_all            966  0.5322  0.5312 -0.0010  [-0.0037, +0.0016]
+val_amb_orig       122  0.4947  0.4905 -0.0042  [-0.0147, +0.0066]
+val_amb_named      122  0.4228  0.4964 +0.0736  [+0.0500, +0.0985]
+test_all          1087  0.5254  0.5219 -0.0035  [-0.0059, -0.0010]
+test_clean         916  0.5459  0.5427 -0.0032  [-0.0057, -0.0007]
+test_amb           171  0.4155  0.4106 -0.0048  [-0.0129, +0.0031]
+test_push_orig      43  0.3627  0.3870 +0.0243  [+0.0034, +0.0442]
+test_push_named     43  0.4794  0.4317 -0.0476  [-0.0703, -0.0232]
+
+gates:
+  PASS  val_all >= 0.52
+  PASS  val_amb_named beats pilot (orig and named)
+  FAIL  test_push_named beats pilot
+CHECK_A_FAIL

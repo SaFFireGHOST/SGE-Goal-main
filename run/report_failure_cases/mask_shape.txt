@@ -1,0 +1,12 @@
+== all
+  ours  one piece 0.83  has detached piece 0.01  pieces 1.20  far recall 0.44 (n 953)  area 0.129
+  gtmf  one piece 0.31  has detached piece 0.31  pieces 2.64  far recall 1.00 (n 953)  area 0.121
+  flux  one piece 0.27  has detached piece 0.29  pieces 2.66  far recall 0.22 (n 953)  area 0.117
+== A_gtmf_ok_ours_fail
+  ours  one piece 0.73  has detached piece 0.02  pieces 1.32  far recall 0.29 (n 78)  area 0.128
+  gtmf  one piece 0.23  has detached piece 0.37  pieces 2.74  far recall 1.00 (n 78)  area 0.115
+  flux  one piece 0.18  has detached piece 0.23  pieces 3.02  far recall 0.17 (n 78)  area 0.117
+== rest
+  ours  one piece 0.84  has detached piece 0.01  pieces 1.19  far recall 0.45 (n 875)  area 0.129
+  gtmf  one piece 0.31  has detached piece 0.30  pieces 2.63  far recall 1.00 (n 875)  area 0.122
+  flux  one piece 0.27  has detached piece 0.29  pieces 2.63  far recall 0.23 (n 875)  area 0.117

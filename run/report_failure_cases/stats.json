@@ -1,0 +1,1323 @@
+{
+ "n": 1087,
+ "rate": {
+  "ours": 86.66053357865685,
+  "gtmf": 87.85648574057038,
+  "flux": 71.75712971481141,
+  "real": 89.32842686292548,
+  "ours_nocolour": 85.64857405703772
+ },
+ "cats": {
+  "A_gtmf_only": {
+   "n": 82,
+   "real_ok": 68,
+   "amb": 27,
+   "push_rows": 14,
+   "tasks": [
+    [
+     "push_into_drawer",
+     14
+    ],
+    [
+     "close_drawer",
+     11
+    ],
+    [
+     "push_blue_block_right",
+     11
+    ],
+    [
+     "place_in_drawer",
+     7
+    ],
+    [
+     "lift_pink_block_table",
+     7
+    ],
+    [
+     "move_slider_right",
+     6
+    ],
+    [
+     "stack_block",
+     4
+    ],
+    [
+     "move_slider_left",
+     3
+    ],
+    [
+     "lift_red_block_slider",
+     3
+    ],
+    [
+     "place_in_slider",
+     3
+    ],
+    [
+     "rotate_blue_block_right",
+     3
+    ],
+    [
+     "push_blue_block_left",
+     3
+    ],
+    [
+     "rotate_pink_block_left",
+     2
+    ],
+    [
+     "rotate_pink_block_right",
+     2
+    ],
+    [
+     "push_pink_block_right",
+     2
+    ],
+    [
+     "push_red_block_left",
+     1
+    ]
+   ],
+   "n_actions": 41,
+   "candidates": [
+    227,
+    883,
+    930,
+    734,
+    540,
+    111,
+    771,
+    64,
+    96,
+    532
+   ]
+  },
+  "B_both_fail": {
+   "n": 63,
+   "real_ok": 17,
+   "amb": 38,
+   "push_rows": 2,
+   "tasks": [
+    [
+     "place_in_drawer",
+     16
+    ],
+    [
+     "place_in_slider",
+     10
+    ],
+    [
+     "stack_block",
+     10
+    ],
+    [
+     "lift_red_block_slider",
+     5
+    ],
+    [
+     "lift_pink_block_table",
+     4
+    ],
+    [
+     "move_slider_right",
+     3
+    ],
+    [
+     "move_slider_left",
+     3
+    ],
+    [
+     "rotate_red_block_left",
+     3
+    ],
+    [
+     "push_blue_block_right",
+     3
+    ],
+    [
+     "rotate_pink_block_right",
+     2
+    ],
+    [
+     "push_into_drawer",
+     2
+    ],
+    [
+     "close_drawer",
+     1
+    ],
+    [
+     "push_blue_block_left",
+     1
+    ]
+   ],
+   "n_actions": 21,
+   "candidates": [
+    701,
+    462,
+    71,
+    884,
+    345,
+    783,
+    298,
+    76,
+    530,
+    1023
+   ]
+  },
+  "C_ours_only": {
+   "n": 69,
+   "real_ok": 38,
+   "amb": 13,
+   "push_rows": 2,
+   "tasks": [
+    [
+     "lift_pink_block_table",
+     9
+    ],
+    [
+     "push_pink_block_left",
+     7
+    ],
+    [
+     "push_pink_block_right",
+     7
+    ],
+    [
+     "place_in_slider",
+     6
+    ],
+    [
+     "push_red_block_right",
+     6
+    ],
+    [
+     "lift_red_block_slider",
+     5
+    ],
+    [
+     "move_slider_right",
+     4
+    ],
+    [
+     "open_drawer",
+     3
+    ],
+    [
+     "place_in_drawer",
+     3
+    ],
+    [
+     "stack_block",
+     3
+    ],
+    [
+     "turn_off_led",
+     2
+    ],
+    [
+     "turn_off_lightbulb",
+     2
+    ],
+    [
+     "rotate_pink_block_right",
+     2
+    ],
+    [
+     "rotate_blue_block_right",
+     2
+    ],
+    [
+     "push_into_drawer",
+     2
+    ],
+    [
+     "push_blue_block_left",
+     2
+    ],
+    [
+     "move_slider_left",
+     1
+    ],
+    [
+     "lift_red_block_table",
+     1
+    ],
+    [
+     "rotate_red_block_left",
+     1
+    ],
+    [
+     "push_blue_block_right",
+     1
+    ]
+   ],
+   "n_actions": 36,
+   "candidates": [
+    436,
+    972,
+    703,
+    598,
+    958,
+    464,
+    739,
+    69,
+    380,
+    129
+   ]
+  },
+  "D_ours_not_flux": {
+   "n": 222,
+   "real_ok": 194,
+   "amb": 34,
+   "push_rows": 8,
+   "tasks": [
+    [
+     "turn_off_lightbulb",
+     25
+    ],
+    [
+     "move_slider_right",
+     16
+    ],
+    [
+     "place_in_slider",
+     13
+    ],
+    [
+     "turn_on_led",
+     12
+    ],
+    [
+     "move_slider_left",
+     11
+    ],
+    [
+     "lift_pink_block_table",
+     11
+    ],
+    [
+     "push_red_block_right",
+     10
+    ],
+    [
+     "rotate_blue_block_right",
+     10
+    ],
+    [
+     "push_blue_block_left",
+     10
+    ],
+    [
+     "close_drawer",
+     8
+    ],
+    [
+     "stack_block",
+     8
+    ],
+    [
+     "push_into_drawer",
+     8
+    ],
+    [
+     "rotate_red_block_left",
+     8
+    ],
+    [
+     "turn_off_led",
+     7
+    ],
+    [
+     "lift_red_block_slider",
+     6
+    ],
+    [
+     "lift_red_block_table",
+     6
+    ],
+    [
+     "push_red_block_left",
+     6
+    ],
+    [
+     "rotate_pink_block_right",
+     6
+    ],
+    [
+     "push_blue_block_right",
+     6
+    ],
+    [
+     "place_in_drawer",
+     5
+    ],
+    [
+     "turn_on_lightbulb",
+     5
+    ],
+    [
+     "lift_pink_block_slider",
+     3
+    ],
+    [
+     "lift_blue_block_drawer",
+     3
+    ],
+    [
+     "lift_red_block_drawer",
+     3
+    ],
+    [
+     "lift_blue_block_table",
+     3
+    ],
+    [
+     "push_pink_block_left",
+     3
+    ],
+    [
+     "push_pink_block_right",
+     3
+    ],
+    [
+     "lift_pink_block_drawer",
+     2
+    ],
+    [
+     "rotate_red_block_right",
+     2
+    ],
+    [
+     "rotate_blue_block_left",
+     2
+    ],
+    [
+     "lift_blue_block_slider",
+     1
+    ]
+   ],
+   "n_actions": 90,
+   "candidates": [
+    676,
+    91,
+    555,
+    243,
+    130,
+    165,
+    705,
+    458,
+    791,
+    900
+   ]
+  },
+  "E_flux_not_ours": {
+   "n": 60,
+   "real_ok": 39,
+   "amb": 23,
+   "push_rows": 9,
+   "tasks": [
+    [
+     "place_in_drawer",
+     11
+    ],
+    [
+     "push_into_drawer",
+     9
+    ],
+    [
+     "move_slider_left",
+     6
+    ],
+    [
+     "push_blue_block_right",
+     6
+    ],
+    [
+     "lift_pink_block_table",
+     5
+    ],
+    [
+     "lift_red_block_slider",
+     4
+    ],
+    [
+     "push_blue_block_left",
+     4
+    ],
+    [
+     "stack_block",
+     3
+    ],
+    [
+     "rotate_blue_block_right",
+     3
+    ],
+    [
+     "close_drawer",
+     2
+    ],
+    [
+     "rotate_red_block_left",
+     2
+    ],
+    [
+     "rotate_pink_block_right",
+     2
+    ],
+    [
+     "place_in_slider",
+     1
+    ],
+    [
+     "rotate_pink_block_left",
+     1
+    ],
+    [
+     "push_pink_block_right",
+     1
+    ]
+   ],
+   "n_actions": 34,
+   "candidates": [
+    98,
+    635,
+    519,
+    734,
+    781,
+    75,
+    882,
+    930,
+    305,
+    504
+   ]
+  }
+ },
+ "per_task": {
+  "open_drawer": {
+   "n": 31,
+   "ours": 31,
+   "gtmf": 28,
+   "flux": 31,
+   "real": 28,
+   "ours_nocolour": 31
+  },
+  "turn_on_led": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 18,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "lift_blue_block_slider": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 29,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "move_slider_left": {
+   "n": 30,
+   "ours": 24,
+   "gtmf": 26,
+   "flux": 19,
+   "real": 27,
+   "ours_nocolour": 24
+  },
+  "lift_red_block_slider": {
+   "n": 30,
+   "ours": 22,
+   "gtmf": 20,
+   "flux": 20,
+   "real": 18,
+   "ours_nocolour": 22
+  },
+  "place_in_drawer": {
+   "n": 36,
+   "ours": 13,
+   "gtmf": 17,
+   "flux": 19,
+   "real": 18,
+   "ours_nocolour": 13
+  },
+  "close_drawer": {
+   "n": 30,
+   "ours": 18,
+   "gtmf": 29,
+   "flux": 12,
+   "real": 29,
+   "ours_nocolour": 18
+  },
+  "lift_pink_block_table": {
+   "n": 30,
+   "ours": 19,
+   "gtmf": 17,
+   "flux": 13,
+   "real": 21,
+   "ours_nocolour": 19
+  },
+  "place_in_slider": {
+   "n": 30,
+   "ours": 17,
+   "gtmf": 14,
+   "flux": 5,
+   "real": 13,
+   "ours_nocolour": 17
+  },
+  "turn_on_lightbulb": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 25,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "turn_off_led": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 28,
+   "flux": 23,
+   "real": 28,
+   "ours_nocolour": 30
+  },
+  "lift_blue_block_table": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 27,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "push_into_drawer": {
+   "n": 43,
+   "ours": 27,
+   "gtmf": 39,
+   "flux": 28,
+   "real": 43,
+   "ours_nocolour": 16
+  },
+  "lift_pink_block_slider": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 27,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "turn_off_lightbulb": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 28,
+   "flux": 5,
+   "real": 29,
+   "ours_nocolour": 30
+  },
+  "move_slider_right": {
+   "n": 30,
+   "ours": 21,
+   "gtmf": 23,
+   "flux": 5,
+   "real": 23,
+   "ours_nocolour": 21
+  },
+  "lift_blue_block_drawer": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 27,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "lift_red_block_drawer": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 27,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "push_red_block_right": {
+   "n": 29,
+   "ours": 29,
+   "gtmf": 23,
+   "flux": 19,
+   "real": 28,
+   "ours_nocolour": 29
+  },
+  "lift_pink_block_drawer": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 30,
+   "flux": 28,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "lift_red_block_table": {
+   "n": 30,
+   "ours": 30,
+   "gtmf": 29,
+   "flux": 24,
+   "real": 30,
+   "ours_nocolour": 30
+  },
+  "push_red_block_left": {
+   "n": 35,
+   "ours": 34,
+   "gtmf": 35,
+   "flux": 28,
+   "real": 35,
+   "ours_nocolour": 34
+  },
+  "rotate_pink_block_left": {
+   "n": 30,
+   "ours": 28,
+   "gtmf": 30,
+   "flux": 29,
+   "real": 29,
+   "ours_nocolour": 28
+  },
+  "stack_block": {
+   "n": 30,
+   "ours": 16,
+   "gtmf": 17,
+   "flux": 11,
+   "real": 18,
+   "ours_nocolour": 16
+  },
+  "unstack_block": {
+   "n": 34,
+   "ours": 34,
+   "gtmf": 34,
+   "flux": 34,
+   "real": 34,
+   "ours_nocolour": 34
+  },
+  "push_pink_block_left": {
+   "n": 32,
+   "ours": 32,
+   "gtmf": 25,
+   "flux": 29,
+   "real": 30,
+   "ours_nocolour": 32
+  },
+  "rotate_red_block_left": {
+   "n": 35,
+   "ours": 32,
+   "gtmf": 31,
+   "flux": 26,
+   "real": 32,
+   "ours_nocolour": 32
+  },
+  "rotate_pink_block_right": {
+   "n": 33,
+   "ours": 29,
+   "gtmf": 29,
+   "flux": 25,
+   "real": 29,
+   "ours_nocolour": 29
+  },
+  "rotate_red_block_right": {
+   "n": 29,
+   "ours": 29,
+   "gtmf": 29,
+   "flux": 27,
+   "real": 29,
+   "ours_nocolour": 29
+  },
+  "rotate_blue_block_right": {
+   "n": 36,
+   "ours": 33,
+   "gtmf": 34,
+   "flux": 26,
+   "real": 34,
+   "ours_nocolour": 33
+  },
+  "rotate_blue_block_left": {
+   "n": 34,
+   "ours": 34,
+   "gtmf": 34,
+   "flux": 32,
+   "real": 34,
+   "ours_nocolour": 34
+  },
+  "push_blue_block_right": {
+   "n": 34,
+   "ours": 20,
+   "gtmf": 30,
+   "flux": 20,
+   "real": 28,
+   "ours_nocolour": 20
+  },
+  "push_pink_block_right": {
+   "n": 36,
+   "ours": 34,
+   "gtmf": 29,
+   "flux": 32,
+   "real": 35,
+   "ours_nocolour": 34
+  },
+  "push_blue_block_left": {
+   "n": 40,
+   "ours": 36,
+   "gtmf": 37,
+   "flux": 30,
+   "real": 29,
+   "ours_nocolour": 36
+  }
+ },
+ "clean_amb": {
+  "ours": {
+   "clean": 91.26637554585153,
+   "amb": 61.98830409356725
+  },
+  "gtmf": {
+   "clean": 91.15720524017468,
+   "amb": 70.17543859649123
+  },
+  "flux": {
+   "clean": 74.78165938864629,
+   "amb": 55.55555555555556
+  },
+  "real": {
+   "clean": 92.35807860262008,
+   "amb": 73.09941520467837
+  },
+  "ours_nocolour": {
+   "clean": 91.26637554585153,
+   "amb": 55.55555555555556
+  }
+ },
+ "examples": {
+  "227": {
+   "iou_ours": 0.3365373062597621,
+   "iou_flux": 0.13447521865889212,
+   "area_ours": 0.11931397928994082,
+   "area_gt": 0.13780510355029585,
+   "area_flux": 0.07805565828402367,
+   "task": "place_in_drawer",
+   "instr": "place the grasped object in the drawer",
+   "ours_instr": "place the grasped object in the drawer",
+   "amb": true
+  },
+  "883": {
+   "iou_ours": 0.24883622513753703,
+   "iou_flux": 0.11002558734589439,
+   "area_ours": 0.06742326183431953,
+   "area_gt": 0.0689950073964497,
+   "area_flux": 0.041304548816568046,
+   "task": "push_blue_block_right",
+   "instr": "sweep the blue block to the right",
+   "ours_instr": "sweep the blue block to the right",
+   "amb": false
+  },
+  "930": {
+   "iou_ours": 0.34183305268222275,
+   "iou_flux": 0.2871308471653374,
+   "area_ours": 0.08526719674556213,
+   "area_gt": 0.043662167159763315,
+   "area_flux": 0.09435096153846154,
+   "task": "push_blue_block_left",
+   "instr": "push left the blue block",
+   "ours_instr": "push left the blue block",
+   "amb": false
+  },
+  "734": {
+   "iou_ours": 0.4609484613226078,
+   "iou_flux": 0.42787212787212786,
+   "area_ours": 0.1726608727810651,
+   "area_gt": 0.18835521449704143,
+   "area_flux": 0.14201183431952663,
+   "task": "rotate_blue_block_right",
+   "instr": "grasp the blue block, then turn it right",
+   "ours_instr": "grasp the blue block, then turn it right",
+   "amb": false
+  },
+  "540": {
+   "iou_ours": 0.3175653324512074,
+   "iou_flux": 0.2528672856362643,
+   "area_ours": 0.11009153106508876,
+   "area_gt": 0.07403383875739646,
+   "area_flux": 0.13805935650887574,
+   "task": "move_slider_right",
+   "instr": "move the door all the way to the right and let go",
+   "ours_instr": "move the door all the way to the right and let go",
+   "amb": false
+  },
+  "111": {
+   "iou_ours": 0.49752788317810737,
+   "iou_flux": 0.3276009399700919,
+   "area_ours": 0.17009522928994084,
+   "area_gt": 0.13094027366863906,
+   "area_flux": 0.15634245562130178,
+   "task": "lift_pink_block_table",
+   "instr": "grasp the pink block on the table and lift it up",
+   "ours_instr": "grasp the pink block on the table and lift it up",
+   "amb": false
+  },
+  "771": {
+   "iou_ours": 0.48630683328901886,
+   "iou_flux": 0.2082295898309527,
+   "area_ours": 0.1411103920118343,
+   "area_gt": 0.11730306952662722,
+   "area_flux": 0.0958071375739645,
+   "task": "push_into_drawer",
+   "instr": "slide the object into the drawer",
+   "ours_instr": "slide the blue block into the drawer",
+   "amb": true
+  },
+  "64": {
+   "iou_ours": 0.303503219469606,
+   "iou_flux": 0.25143906919779546,
+   "area_ours": 0.19001941568047337,
+   "area_gt": 0.08605306952662722,
+   "area_flux": 0.15012481508875739,
+   "task": "lift_red_block_slider",
+   "instr": "in the cabinet grasp the red block",
+   "ours_instr": "in the cabinet grasp the red block",
+   "amb": false
+  },
+  "96": {
+   "iou_ours": 0.6032563150963726,
+   "iou_flux": 0.44879486369855803,
+   "area_ours": 0.17083487426035504,
+   "area_gt": 0.13870654585798817,
+   "area_flux": 0.17945636094674555,
+   "task": "close_drawer",
+   "instr": "grasp the handle of the drawer and close it",
+   "ours_instr": "grasp the handle of the drawer and close it",
+   "amb": false
+  },
+  "532": {
+   "iou_ours": 0.45951359084406296,
+   "iou_flux": 0.4122497055359246,
+   "area_ours": 0.15370747041420119,
+   "area_gt": 0.08210059171597633,
+   "area_flux": 0.13960798816568049,
+   "task": "rotate_pink_block_left",
+   "instr": "grasp the pink block and turn it left",
+   "ours_instr": "grasp the pink block and turn it left",
+   "amb": false
+  },
+  "701": {
+   "iou_ours": 0.6152783012941324,
+   "iou_flux": 0.4984076433121019,
+   "area_ours": 0.15294471153846154,
+   "area_gt": 0.14420765532544377,
+   "area_flux": 0.16029493343195267,
+   "task": "rotate_red_block_left",
+   "instr": "grasp the red block and turn it left",
+   "ours_instr": "grasp the red block and turn it left",
+   "amb": false
+  },
+  "462": {
+   "iou_ours": 0.5931603773584906,
+   "iou_flux": 0.26456788254881186,
+   "area_ours": 0.11466808431952663,
+   "area_gt": 0.10392011834319527,
+   "area_flux": 0.08919656065088757,
+   "task": "stack_block",
+   "instr": "place the block on top of another block",
+   "ours_instr": "place the block on top of another block",
+   "amb": true
+  },
+  "71": {
+   "iou_ours": 0.31720847664484636,
+   "iou_flux": 0.2747882114306169,
+   "area_ours": 0.1906203772189349,
+   "area_gt": 0.08378790680473373,
+   "area_flux": 0.16316105769230768,
+   "task": "lift_red_block_slider",
+   "instr": "in the cabinet grasp the red block",
+   "ours_instr": "in the cabinet grasp the red block",
+   "amb": false
+  },
+  "884": {
+   "iou_ours": 0.29347568208778174,
+   "iou_flux": 0.2607176881549698,
+   "area_ours": 0.07824056952662722,
+   "area_gt": 0.047776442307692304,
+   "area_flux": 0.04398576183431953,
+   "task": "push_blue_block_right",
+   "instr": "slide the blue block to the right",
+   "ours_instr": "slide the blue block to the right",
+   "amb": false
+  },
+  "345": {
+   "iou_ours": 0.450640181883451,
+   "iou_flux": 0.06900646523288033,
+   "area_ours": 0.1364644970414201,
+   "area_gt": 0.1437453772189349,
+   "area_flux": 0.043523483727810654,
+   "task": "place_in_slider",
+   "instr": "put the grasped object in the slider",
+   "ours_instr": "put the grasped object in the slider",
+   "amb": true
+  },
+  "783": {
+   "iou_ours": 0.5509739798094696,
+   "iou_flux": 0.6863144693525631,
+   "area_ours": 0.13993158284023668,
+   "area_gt": 0.11219489644970414,
+   "area_flux": 0.13644138313609466,
+   "task": "push_into_drawer",
+   "instr": "slide the block into the drawer",
+   "ours_instr": "slide the blue block into the drawer",
+   "amb": true
+  },
+  "298": {
+   "iou_ours": 0.8603744149765991,
+   "iou_flux": 0.25745257452574527,
+   "area_ours": 0.08665403106508876,
+   "area_gt": 0.07872596153846154,
+   "area_flux": 0.060697115384615384,
+   "task": "move_slider_left",
+   "instr": "slide the door all the way to the left",
+   "ours_instr": "slide the door all the way to the left",
+   "amb": false
+  },
+  "76": {
+   "iou_ours": 0.4107095753099446,
+   "iou_flux": 0.0744948225595657,
+   "area_ours": 0.11341993343195267,
+   "area_gt": 0.13380639792899407,
+   "area_flux": 0.11323502218934911,
+   "task": "place_in_drawer",
+   "instr": "go towards the drawer and store the object",
+   "ours_instr": "go towards the drawer and store the object",
+   "amb": true
+  },
+  "530": {
+   "iou_ours": 0.7118112834048169,
+   "iou_flux": 0.5517652316401013,
+   "area_ours": 0.12481508875739646,
+   "area_gt": 0.11503790680473373,
+   "area_flux": 0.1257396449704142,
+   "task": "lift_pink_block_table",
+   "instr": "grasp the pink block, then lift it up",
+   "ours_instr": "grasp the pink block, then lift it up",
+   "amb": false
+  },
+  "1023": {
+   "iou_ours": 0.20203259155423164,
+   "iou_flux": 0.19965195380477774,
+   "area_ours": 0.1158700073964497,
+   "area_gt": 0.04269138313609468,
+   "area_flux": 0.13258136094674555,
+   "task": "push_blue_block_left",
+   "instr": "push the blue block towards the left",
+   "ours_instr": "push the blue block towards the left",
+   "amb": false
+  },
+  "436": {
+   "iou_ours": 0.16381746583275422,
+   "iou_flux": 0.16453365665274597,
+   "area_ours": 0.08186945266272189,
+   "area_gt": 0.4987749630177515,
+   "area_flux": 0.10063794378698225,
+   "task": "turn_off_led",
+   "instr": "toggle the button to turn off the green light",
+   "ours_instr": "toggle the button to turn off the green light",
+   "amb": false
+  },
+  "972": {
+   "iou_ours": 0.046797681323342284,
+   "iou_flux": 0.13106796116504854,
+   "area_ours": 0.13879900147928995,
+   "area_gt": 0.032336353550295856,
+   "area_flux": 0.1346153846153846,
+   "task": "push_pink_block_right",
+   "instr": "go slide the pink block to the right",
+   "ours_instr": "go slide the pink block to the right",
+   "amb": false
+  },
+  "703": {
+   "iou_ours": 0.6081607030759573,
+   "iou_flux": 0.5086670651524208,
+   "area_ours": 0.15437777366863906,
+   "area_gt": 0.1416882396449704,
+   "area_flux": 0.1500092455621302,
+   "task": "rotate_red_block_left",
+   "instr": "rotate the red block 90 degrees to the left",
+   "ours_instr": "rotate the red block 90 degrees to the left",
+   "amb": false
+  },
+  "598": {
+   "iou_ours": 0.6356997282608695,
+   "iou_flux": 0.5321888412017167,
+   "area_ours": 0.11547707100591716,
+   "area_gt": 0.10713295118343195,
+   "area_flux": 0.11566198224852071,
+   "task": "lift_pink_block_table",
+   "instr": "pick up the pink block on the table",
+   "ours_instr": "pick up the pink block on the table",
+   "amb": false
+  },
+  "958": {
+   "iou_ours": 0.1357254290171607,
+   "iou_flux": 0.08997085964060224,
+   "area_ours": 0.1507720044378698,
+   "area_gt": 0.06797799556213018,
+   "area_flux": 0.1395155325443787,
+   "task": "push_pink_block_left",
+   "instr": "push the pink block towards the left",
+   "ours_instr": "push the pink block towards the left",
+   "amb": false
+  },
+  "464": {
+   "iou_ours": 0.46636277900031436,
+   "iou_flux": 0.19122203098106713,
+   "area_ours": 0.1124953772189349,
+   "area_gt": 0.10313424556213018,
+   "area_flux": 0.056837093195266274,
+   "task": "stack_block",
+   "instr": "stack the object on top of another object",
+   "ours_instr": "stack the object on top of another object",
+   "amb": true
+  },
+  "739": {
+   "iou_ours": 0.6901220865704772,
+   "iou_flux": 0.5520322545494171,
+   "area_ours": 0.18359375,
+   "area_gt": 0.16838480029585798,
+   "area_flux": 0.16082655325443787,
+   "task": "rotate_blue_block_right",
+   "instr": "rotate the blue block towards the right",
+   "ours_instr": "rotate the blue block towards the right",
+   "amb": false
+  },
+  "69": {
+   "iou_ours": 0.6990380679492427,
+   "iou_flux": 0.5333268933539412,
+   "area_ours": 0.1945266272189349,
+   "area_gt": 0.18923354289940827,
+   "area_flux": 0.17765347633136094,
+   "task": "lift_red_block_slider",
+   "instr": "pick up the red block from the sliding cabinet",
+   "ours_instr": "pick up the red block from the sliding cabinet",
+   "amb": false
+  },
+  "380": {
+   "iou_ours": 0.2430828016785507,
+   "iou_flux": 0.2303508954241574,
+   "area_ours": 0.18135170118343194,
+   "area_gt": 0.6608265532544378,
+   "area_flux": 0.16015625,
+   "task": "push_red_block_right",
+   "instr": "push the red block towards the right",
+   "ours_instr": "push the red block towards the right",
+   "amb": false
+  },
+  "129": {
+   "iou_ours": 0.5947051226861817,
+   "iou_flux": 0.20099608680184988,
+   "area_ours": 0.14714312130177515,
+   "area_gt": 0.1953587278106509,
+   "area_flux": 0.11677144970414201,
+   "task": "place_in_slider",
+   "instr": "place the block in the slider",
+   "ours_instr": "place the block in the slider",
+   "amb": true
+  },
+  "676": {
+   "iou_ours": 0.8252318066872717,
+   "iou_flux": 0.570640756302521,
+   "area_ours": 0.06897189349112426,
+   "area_gt": 0.08117603550295859,
+   "area_flux": 0.05706823224852071,
+   "task": "rotate_pink_block_right",
+   "instr": "grasp the pink block, then turn it right",
+   "ours_instr": "grasp the pink block, then turn it right",
+   "amb": false
+  },
+  "91": {
+   "iou_ours": 0.554137323943662,
+   "iou_flux": 0.19723435225618632,
+   "area_ours": 0.17959504437869822,
+   "area_gt": 0.1468657544378698,
+   "area_flux": 0.1573132396449704,
+   "task": "close_drawer",
+   "instr": "grasp the handle of the drawer and close it",
+   "ours_instr": "grasp the handle of the drawer and close it",
+   "amb": false
+  },
+  "555": {
+   "iou_ours": 0.33425504229017566,
+   "iou_flux": 0.21504327684993296,
+   "area_ours": 0.11547707100591716,
+   "area_gt": 0.07412629437869822,
+   "area_flux": 0.15625,
+   "task": "move_slider_right",
+   "instr": "push the sliding door to the right",
+   "ours_instr": "push the sliding door to the right",
+   "amb": false
+  },
+  "243": {
+   "iou_ours": 0.6264241455126924,
+   "iou_flux": 0.24907879263034105,
+   "area_ours": 0.16267566568047337,
+   "area_gt": 0.21348002958579881,
+   "area_flux": 0.1547707100591716,
+   "task": "turn_off_lightbulb",
+   "instr": "slide down the switch",
+   "ours_instr": "slide down the switch",
+   "amb": false
+  },
+  "130": {
+   "iou_ours": 0.6347144456886898,
+   "iou_flux": 0.17087867613994065,
+   "area_ours": 0.15363812869822485,
+   "area_gt": 0.18377866124260356,
+   "area_flux": 0.11714127218934911,
+   "task": "place_in_slider",
+   "instr": "put the block in the slider",
+   "ours_instr": "put the block in the slider",
+   "amb": true
+  },
+  "165": {
+   "iou_ours": 0.7627756858526089,
+   "iou_flux": 0.38042430086788814,
+   "area_ours": 0.08369545118343195,
+   "area_gt": 0.06779308431952663,
+   "area_flux": 0.0645571375739645,
+   "task": "turn_off_led",
+   "instr": "turn off the green lamp",
+   "ours_instr": "turn off the green lamp",
+   "amb": false
+  },
+  "705": {
+   "iou_ours": 0.708438111204247,
+   "iou_flux": 0.4731404958677686,
+   "area_ours": 0.14360669378698224,
+   "area_gt": 0.1390532544378698,
+   "area_flux": 0.1411103920118343,
+   "task": "rotate_red_block_left",
+   "instr": "take the red block and turn it left",
+   "ours_instr": "take the red block and turn it left",
+   "amb": false
+  },
+  "458": {
+   "iou_ours": 0.7799472295514512,
+   "iou_flux": 0.39326416057152574,
+   "area_ours": 0.1157082100591716,
+   "area_gt": 0.11818139792899408,
+   "area_flux": 0.07114460059171597,
+   "task": "stack_block",
+   "instr": "put the block on top of another block",
+   "ours_instr": "put the block on top of another block",
+   "amb": true
+  },
+  "791": {
+   "iou_ours": 0.4339622641509434,
+   "iou_flux": 0.25280580433057476,
+   "area_ours": 0.11348927514792899,
+   "area_gt": 0.1517659023668639,
+   "area_flux": 0.10366586538461539,
+   "task": "push_into_drawer",
+   "instr": "push the object that it falls into the drawer",
+   "ours_instr": "push the pink block that it falls into the drawer",
+   "amb": true
+  },
+  "900": {
+   "iou_ours": 0.7240597240597241,
+   "iou_flux": 0.4912156166814552,
+   "area_ours": 0.1010308801775148,
+   "area_gt": 0.10981416420118344,
+   "area_flux": 0.08441198224852071,
+   "task": "push_blue_block_right",
+   "instr": "slide the blue block to the right",
+   "ours_instr": "slide the blue block to the right",
+   "amb": false
+  },
+  "98": {
+   "iou_ours": 0.5632485456826737,
+   "iou_flux": 0.30843935126735944,
+   "area_ours": 0.16958672337278108,
+   "area_gt": 0.14718934911242604,
+   "area_flux": 0.1642242973372781,
+   "task": "close_drawer",
+   "instr": "go close the drawer",
+   "ours_instr": "go close the drawer",
+   "amb": false
+  },
+  "635": {
+   "iou_ours": 0.4414787134659015,
+   "iou_flux": 0.3053576141462127,
+   "area_ours": 0.14825258875739644,
+   "area_gt": 0.10140070266272189,
+   "area_flux": 0.12724204881656806,
+   "task": "rotate_red_block_left",
+   "instr": "grasp the red block, then rotate it left",
+   "ours_instr": "grasp the red block, then rotate it left",
+   "amb": false
+  },
+  "519": {
+   "iou_ours": 0.6514491665415227,
+   "iou_flux": 0.45048757038868287,
+   "area_ours": 0.1299694896449704,
+   "area_gt": 0.1242141272189349,
+   "area_flux": 0.11989182692307693,
+   "task": "lift_pink_block_table",
+   "instr": "lift the pink block from the table",
+   "ours_instr": "lift the pink block from the table",
+   "amb": false
+  },
+  "781": {
+   "iou_ours": 0.3454008127077946,
+   "iou_flux": 0.535593220338983,
+   "area_ours": 0.12671042899408283,
+   "area_gt": 0.12583210059171598,
+   "area_flux": 0.12546227810650887,
+   "task": "push_into_drawer",
+   "instr": "sweep the object into the drawer",
+   "ours_instr": "sweep the blue block into the drawer",
+   "amb": true
+  },
+  "75": {
+   "iou_ours": 0.16872296106393206,
+   "iou_flux": 0.09879518072289156,
+   "area_ours": 0.11378975591715976,
+   "area_gt": 0.05480306952662722,
+   "area_flux": 0.061136279585798814,
+   "task": "place_in_drawer",
+   "instr": "go towards the drawer and store the object",
+   "ours_instr": "go towards the drawer and store the object",
+   "amb": true
+  },
+  "882": {
+   "iou_ours": 0.5162162162162162,
+   "iou_flux": 0.4676498572787821,
+   "area_ours": 0.07114460059171597,
+   "area_gt": 0.045557507396449703,
+   "area_flux": 0.02574889053254438,
+   "task": "push_blue_block_right",
+   "instr": "go push the blue block to the right",
+   "ours_instr": "go push the blue block to the right",
+   "amb": false
+  },
+  "305": {
+   "iou_ours": 0.687305215042593,
+   "iou_flux": 0.36028928336620647,
+   "area_ours": 0.09217825443786982,
+   "area_gt": 0.09552977071005918,
+   "area_flux": 0.04793823964497041,
+   "task": "move_slider_left",
+   "instr": "move the door to the left",
+   "ours_instr": "move the door to the left",
+   "amb": false
+  },
+  "504": {
+   "iou_ours": 0.39461720312784143,
+   "iou_flux": 0.39884763124199746,
+   "area_ours": 0.11545395710059171,
+   "area_gt": 0.061806582840236685,
+   "area_flux": 0.08970506656804733,
+   "task": "stack_block",
+   "instr": "put the grasped block on top of a block",
+   "ours_instr": "put the grasped block on top of a block",
+   "amb": true
+  }
+ }
+}

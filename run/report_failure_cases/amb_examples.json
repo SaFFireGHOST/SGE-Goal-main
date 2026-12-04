@@ -1,0 +1,77 @@
+[
+ {
+  "row": 645,
+  "task": "push_into_drawer",
+  "instr": "sweep the object into the drawer",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "counted"
+ },
+ {
+  "row": 79,
+  "task": "place_in_drawer",
+  "instr": "store the object in the drawer",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "counted"
+ },
+ {
+  "row": 466,
+  "task": "stack_block",
+  "instr": "place the grasped block on top of another block",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "counted"
+ },
+ {
+  "row": 481,
+  "task": "unstack_block",
+  "instr": "remove the top block",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "counted"
+ },
+ {
+  "row": 338,
+  "task": "place_in_slider",
+  "instr": "place the block in the sliding cabinet",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "counted"
+ },
+ {
+  "row": 991,
+  "task": "rotate_blue_block_left",
+  "instr": "grasp the blue block, then turn it left",
+  "visible": [
+   "blue",
+   "pink",
+   "red"
+  ],
+  "kind": "names a colour"
+ },
+ {
+  "row": 792,
+  "task": "push_into_drawer",
+  "instr": "slide the block into the drawer",
+  "visible": [
+   "blue"
+  ],
+  "kind": "one block visible"
+ }
+]

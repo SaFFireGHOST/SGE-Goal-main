@@ -1,0 +1,309 @@
+{
+ "sets": {
+  "fail": [
+   771,
+   779,
+   785,
+   788,
+   795
+  ],
+  "fixed": [
+   773,
+   790,
+   791,
+   799,
+   800
+  ]
+ },
+ "examples": {
+  "771": {
+   "task": "push_into_drawer",
+   "instr": "slide the object into the drawer",
+   "named": "slide the blue block into the drawer",
+   "rule": "blue",
+   "true": "blue",
+   "iou0": 0.21780069498935098,
+   "iou1": 0.48630683328901886,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.35365853658536583
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.23170731707317074
+   },
+   "shapeg": {
+    "pieces": 4,
+    "detached": 2,
+    "far_rec": 1.0
+   }
+  },
+  "779": {
+   "task": "push_into_drawer",
+   "instr": "sweep the object into the drawer",
+   "named": "sweep the blue block into the drawer",
+   "rule": "blue",
+   "true": "blue",
+   "iou0": 0.19033014613025437,
+   "iou1": 0.4619558663933438,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.057707509881422925
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.08221343873517786
+   },
+   "shapeg": {
+    "pieces": 3,
+    "detached": 2,
+    "far_rec": 1.0
+   }
+  },
+  "785": {
+   "task": "push_into_drawer",
+   "instr": "push the block into the drawer",
+   "named": "push the blue block into the drawer",
+   "rule": "blue",
+   "true": "blue",
+   "iou0": 0.2630250403877221,
+   "iou1": 0.5827627869512686,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.24509803921568626
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.2965686274509804
+   },
+   "shapeg": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 1.0
+   }
+  },
+  "788": {
+   "task": "push_into_drawer",
+   "instr": "sweep the block into the drawer",
+   "named": "sweep the pink block into the drawer",
+   "rule": "pink",
+   "true": "pink",
+   "iou0": 0.39627268268759197,
+   "iou1": 0.522553682086756,
+   "shape0": {
+    "pieces": 2,
+    "detached": 1,
+    "far_rec": 0.021705426356589147
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.0
+   },
+   "shapeg": {
+    "pieces": 3,
+    "detached": 1,
+    "far_rec": 1.0
+   }
+  },
+  "795": {
+   "task": "push_into_drawer",
+   "instr": "slide the block into the drawer",
+   "named": "slide the pink block into the drawer",
+   "rule": "pink",
+   "true": "pink",
+   "iou0": 0.38960739030023095,
+   "iou1": 0.547216837441152,
+   "shape0": {
+    "pieces": 2,
+    "detached": 1,
+    "far_rec": 0.026948989412897015
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.0
+   },
+   "shapeg": {
+    "pieces": 6,
+    "detached": 4,
+    "far_rec": 1.0
+   }
+  },
+  "773": {
+   "task": "push_into_drawer",
+   "instr": "push the block into the drawer",
+   "named": "push the blue block into the drawer",
+   "rule": "blue",
+   "true": "blue",
+   "iou0": 0.38785276073619634,
+   "iou1": 0.6073573573573574,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.28820960698689957
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.26200873362445415
+   },
+   "shapeg": {
+    "pieces": 3,
+    "detached": 1,
+    "far_rec": 1.0
+   }
+  },
+  "790": {
+   "task": "push_into_drawer",
+   "instr": "sweep the block into the drawer",
+   "named": "sweep the pink block into the drawer",
+   "rule": "pink",
+   "true": "blue",
+   "iou0": 0.4406739156410563,
+   "iou1": 0.5189873417721519,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.04980842911877394
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.0007662835249042146
+   },
+   "shapeg": {
+    "pieces": 5,
+    "detached": 4,
+    "far_rec": 1.0
+   }
+  },
+  "791": {
+   "task": "push_into_drawer",
+   "instr": "push the object that it falls into the drawer",
+   "named": "push the pink block that it falls into the drawer",
+   "rule": "pink",
+   "true": "pink",
+   "iou0": 0.33822426903716396,
+   "iou1": 0.4339622641509434,
+   "shape0": {
+    "pieces": 3,
+    "detached": 2,
+    "far_rec": 0.0211864406779661
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.0
+   },
+   "shapeg": {
+    "pieces": 6,
+    "detached": 4,
+    "far_rec": 1.0
+   }
+  },
+  "799": {
+   "task": "push_into_drawer",
+   "instr": "slide the object into the drawer",
+   "named": "slide the pink block into the drawer",
+   "rule": "pink",
+   "true": "pink",
+   "iou0": 0.35091926458832934,
+   "iou1": 0.46875860170657857,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.03008298755186722
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.0
+   },
+   "shapeg": {
+    "pieces": 6,
+    "detached": 4,
+    "far_rec": 1.0
+   }
+  },
+  "800": {
+   "task": "push_into_drawer",
+   "instr": "push the block into the drawer",
+   "named": "push the pink block into the drawer",
+   "rule": "pink",
+   "true": "pink",
+   "iou0": 0.412642132290011,
+   "iou1": 0.6127070983432132,
+   "shape0": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.1378737541528239
+   },
+   "shape1": {
+    "pieces": 1,
+    "detached": 0,
+    "far_rec": 0.014950166112956811
+   },
+   "shapeg": {
+    "pieces": 3,
+    "detached": 2,
+    "far_rec": 1.0
+   }
+  }
+ },
+ "summary": {
+  "counts": {
+   "push": 43,
+   "fail": 16,
+   "fixed": 12,
+   "broke": 1,
+   "ok": 27
+  },
+  "shape": {
+   "ours+colour, fails": {
+    "n": 16,
+    "one_piece": 0.9375,
+    "detached": 0.0625,
+    "far_rec": 0.1922443913686553,
+    "n_far": 16
+   },
+   "ours+colour, succeeds": {
+    "n": 27,
+    "one_piece": 1.0,
+    "detached": 0.0,
+    "far_rec": 0.07878124210772504,
+    "n_far": 27
+   },
+   "ours no colour, all 43": {
+    "n": 43,
+    "one_piece": 0.7209302325581395,
+    "detached": 0.27906976744186046,
+    "far_rec": 0.18591479039620545,
+    "n_far": 43
+   },
+   "ours+colour, all 43": {
+    "n": 43,
+    "one_piece": 0.9767441860465116,
+    "detached": 0.023255813953488372,
+    "far_rec": 0.12100008834435026,
+    "n_far": 43
+   },
+   "GT, all 43": {
+    "n": 43,
+    "one_piece": 0.13953488372093023,
+    "detached": 0.8604651162790697,
+    "far_rec": 1.0,
+    "n_far": 43
+   }
+  },
+  "rule_wrong_in_fail": [
+   792
+  ]
+ }
+}
