@@ -82,6 +82,7 @@ test, so 86.66% is a secondary result.
 | Learned initial mask: training and prediction | [`sge_goal/grounding/learned_ier/`](sge_goal/grounding/learned_ier/) |
 | Learned final mask: training | [`sge_goal/final_mask/train_mf_predictor.py`](sge_goal/final_mask/train_mf_predictor.py) |
 | Learned final mask: prediction | [`run/final_mask/predict_mf.py`](run/final_mask/predict_mf.py) |
+| Trained mask models | [Hugging Face: SaFFire/sge-goal](https://huggingface.co/SaFFire/sge-goal), folders `calvin-initial-mask-evf-union/` and `calvin-final-mask-evf/` |
 | Colour-naming rule | [`run/final_mask/colour_rule/`](run/final_mask/colour_rule/) |
 | Corrected test mapping | [`run/calvin/build_mapping_v2.py`](run/calvin/build_mapping_v2.py) |
 | Results, original mapping | `run/eval_<method>/table.csv` |
@@ -102,8 +103,9 @@ bash run/calvin/run_eval_v2.sh           # evaluation on the corrected mapping
 ```
 
 These scripts were written for one workstation, so change the absolute paths at the top of each
-one first. Trained weights, CALVIN recordings and generated images are not in this repository
-because of their size. Setup of the original code is in [Getting Started](#getting-started).
+one first. The trained mask models are on
+[Hugging Face](https://huggingface.co/SaFFire/sge-goal). CALVIN recordings and generated images
+are not included because of their size. Setup of the original code is in [Getting Started](#getting-started).
 
 ---
 
