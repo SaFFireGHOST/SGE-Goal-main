@@ -1899,8 +1899,7 @@ are recorded above.
 - **Git:**
   - commit only when asked; work branch `followup/learned-mask-variant-a`, merged into `main` and pushed on
     2026-11-07 (a fresh clone of `main` has all code and results above);
-  - identity `git -c user.name="SaFFireGHOST" -c user.email="Koushik.Mupparapu@iiitb.ac.in"`;
-  - messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+  - identity `git -c user.name="SaFFireGHOST" -c user.email="Koushik.Mupparapu@iiitb.ac.in"`.
 
 ### 7.1 Setting up on another server
 
