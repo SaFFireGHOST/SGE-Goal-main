@@ -1,0 +1,35 @@
+Best-of-N on va_val, 4 start states per context (n=300), pick cross-validated over held-out starts
+
+single pipelines (4 starts): mfpred 0.803  ioudpo 0.642  onestep 0.639  ref 0.637  cue_txt 0.835  gt 0.848
+ours - gt -0.044 [-0.082, -0.007] (38 / 51)
+
+ours: picked on 3 starts 0.803, on 1 start 0.803, optimistic 0.803
+  pick3 - gt   -0.044 [-0.081, -0.008] (38 / 51)
+  pick3 - ours +0.000 [+0.000, +0.000] (0 / 0)
+  pick1 - gt   -0.044 [-0.081, -0.008] (38 / 51)
+
+ours + cue_txt: picked on 3 starts 0.833, on 1 start 0.831, optimistic 0.861
+  pick3 - gt   -0.015 [-0.048, +0.016] (37 / 45)
+  pick3 - ours +0.029 [+0.009, +0.052] (15 / 13)
+  pick1 - gt   -0.017 [-0.048, +0.016] (40 / 51)
+
+ours + ioudpo: picked on 3 starts 0.827, on 1 start 0.823, optimistic 0.849
+  pick3 - gt   -0.021 [-0.055, +0.013] (40 / 47)
+  pick3 - ours +0.023 [+0.006, +0.043] (15 / 13)
+  pick1 - gt   -0.025 [-0.057, +0.010] (42 / 50)
+
+masks (ours, ioudpo, onestep, ref): picked on 3 starts 0.846, on 1 start 0.835, optimistic 0.885
+  pick3 - gt   -0.002 [-0.035, +0.031] (44 / 41)
+  pick3 - ours +0.043 [+0.019, +0.068] (25 / 17)
+  pick1 - gt   -0.013 [-0.044, +0.018] (45 / 49)
+
+all 5: picked on 3 starts 0.861, on 1 start 0.848, optimistic 0.907
+  pick3 - gt   +0.013 [-0.017, +0.043] (44 / 36)
+  pick3 - ours +0.058 [+0.030, +0.086] (31 / 20)
+  pick1 - gt   +0.001 [-0.029, +0.030] (45 / 46)
+
+[ref] gt succeeds 4/4 (n=223): gt 1.000 ours 0.892 best-of-5 0.945; best5 - gt -0.055 [-0.078, -0.034] (0 / 25)
+[ref] gt fails >= 1 (n=77): gt 0.406 ours 0.545 best-of-5 0.617; best5 - gt +0.211 [+0.120, +0.299] (44 / 11)
+[ref] ours fails >= 1 (n=90): gt 0.633 ours 0.344 best-of-5 0.536; best5 - gt -0.097 [-0.178, -0.019] (18 / 36)
+
+decision (plan §0.9): best5_minus_gt_ge_0.03_ci_pos: False  best5_above_ours_ci_pos: True

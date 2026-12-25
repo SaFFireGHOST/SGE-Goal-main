@@ -1,0 +1,16 @@
+{"episode": 1147, "task": "rotate_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 74}
+{"episode": 1147, "task": "rotate_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 74}
+{"episode": 1235, "task": "push_red_block_right", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 54}
+{"episode": 1235, "task": "push_red_block_right", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 140}
+{"episode": 1472, "task": "place_in_slider", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 34}
+{"episode": 1472, "task": "place_in_slider", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 126}
+{"episode": 1603, "task": "unstack_block", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 62}
+{"episode": 1603, "task": "unstack_block", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 58}
+{"episode": 1755, "task": "lift_pink_block_drawer", "variant": "po_demo_mask_jpg", "perturb": 0, "success": false, "steps_used": 360}
+{"episode": 1755, "task": "lift_pink_block_drawer", "variant": "po_demo_mask_jpg", "perturb": 1, "success": false, "steps_used": 360}
+{"episode": 1791, "task": "rotate_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 169}
+{"episode": 1791, "task": "rotate_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 170}
+{"episode": 1822, "task": "rotate_red_block_left", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 96}
+{"episode": 1822, "task": "rotate_red_block_left", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 127}
+{"episode": 2021, "task": "place_in_drawer", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 50}
+{"episode": 2021, "task": "place_in_drawer", "variant": "po_demo_mask_jpg", "perturb": 1, "success": false, "steps_used": 360}

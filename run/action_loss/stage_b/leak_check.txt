@@ -1,0 +1,7 @@
+Nearest HF image (32x32 RGB mean |diff|, 0-255) for each d_train start image
+
+HF train      vs d_train train split  n=4824 median 4.91  p10 1.26  <2: 0.17  <6: 0.71
+HF train      vs va_val               n= 300 median 4.88  p10 1.62  <2: 0.14  <6: 0.74
+HF validation vs d_train train split  n=4824 median 8.01  p10 5.68  <2: 0.01  <6: 0.13
+HF validation vs va_val               n= 300 median 8.12  p10 5.72  <2: 0.02  <6: 0.13
+reference: d_train vs its nearest other d_train context: median 4.37  <2: 0.25  <6: 0.79

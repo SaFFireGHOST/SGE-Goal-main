@@ -1,0 +1,39 @@
+Stage B: cue_txt on va_val (frozen GR-MG, 2 start states per context)
+
+all va_val (n=300)
+  success: ours 0.808  head 0.840  rand 0.812
+  head-ours  +0.032 [+0.005, +0.060]  better 28 / worse 19  (n 300)
+  head-rand  +0.028 [+0.000, +0.055]  better 29 / worse 16  (n 300)
+  rand-ours  +0.003 [-0.020, +0.027]  better 18 / worse 18  (n 300)
+
+ours solved 2/2 (n=225)
+  success: ours 1.000  head 0.982  rand 0.978
+  head-ours  -0.018 [-0.031, -0.007]  better 0 / worse 8  (n 225)
+  head-rand  +0.004 [-0.011, +0.022]  better 6 / worse 5  (n 225)
+  rand-ours  -0.022 [-0.040, -0.009]  better 0 / worse 8  (n 225)
+
+ours failed >= 1 (n=75)
+  success: ours 0.233  head 0.413  rand 0.313
+  head-ours  +0.180 [+0.080, +0.280]  better 28 / worse 11  (n 75)
+  head-rand  +0.100 [+0.007, +0.193]  better 23 / worse 11  (n 75)
+  rand-ours  +0.080 [+0.000, +0.160]  better 18 / worse 10  (n 75)
+
+set F (biased, ref.) (n=44)
+  success: ours 0.250  head 0.511  rand 0.432
+  head-ours  +0.261 [+0.125, +0.398]  better 21 / worse 5  (n 44)
+  head-rand  +0.080 [-0.068, +0.227]  better 13 / worse 8  (n 44)
+  rand-ours  +0.182 [+0.080, +0.295]  better 15 / worse 3  (n 44)
+
+set G (ref.) (n=43)
+  success: ours 0.430  head 0.477  rand 0.372
+  head-ours  +0.047 [-0.058, +0.151]  better 7 / worse 6  (n 43)
+  head-rand  +0.105 [+0.023, +0.198]  better 11 / worse 3  (n 43)
+  rand-ours  -0.058 [-0.128, +0.012]  better 3 / worse 8  (n 43)
+
+offline demo-action loss (all windows): loss_x0 0.0155  loss_head 0.0148  loss_rand 0.0155  l2 6.4287
+corr(per-context loss cut, success change vs ours): +0.299
+
+decision checks (plan §0.7):
+  head_minus_ours_ge_0.03_ci_pos: True
+  head_minus_rand_ci_pos: False
+  no_loss_where_ours_solved (>= -0.03): True

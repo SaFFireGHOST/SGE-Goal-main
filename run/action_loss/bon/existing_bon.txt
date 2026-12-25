@@ -1,0 +1,26 @@
+Best-of-N on va_val from existing rollouts (n=300); pick on start 1, score on start 0
+
+single pipelines, start 0: mfpred 0.823  ioudpo 0.663  onestep 0.640  ref 0.643  asparse 0.643  adense 0.627  cue_txt 0.853  cue_txt_rand 0.827  gt 0.857
+ours - gt -0.033 [-0.080, +0.013] (22 / 32)
+
+masks (ours, ioudpo, onestep, ref): picked 0.850 (optimistic 0.917)
+  - gt   -0.007 [-0.050, +0.037] (21 / 23)
+  - ours +0.027 [+0.003, +0.050] (11 / 3)
+  picks {'mfpred': 271, 'ioudpo': 16, 'onestep': 7, 'ref': 6}
+
+Step 3 variants on ref masks (ref, asparse, adense): picked 0.660 (optimistic 0.790)
+  - gt   -0.197 [-0.257, -0.137] (17 / 76)
+  - ours -0.163 [-0.220, -0.103] (19 / 68)
+  picks {'ref': 272, 'asparse': 16, 'adense': 12}
+
+ours + its cue variants (mfpred, cue_txt, cue_txt_rand): picked 0.853 (optimistic 0.903)
+  - gt   -0.003 [-0.050, +0.043] (24 / 25)
+  - ours +0.030 [+0.007, +0.053] (11 / 2)
+  picks {'mfpred': 274, 'cue_txt': 21, 'cue_txt_rand': 5}
+
+all 8: picked 0.870 (optimistic 0.953)
+  - gt   +0.013 [-0.030, +0.057] (23 / 19)
+  - ours +0.047 [+0.020, +0.077] (17 / 3)
+  picks {'mfpred': 262, 'ioudpo': 16, 'onestep': 7, 'ref': 6, 'asparse': 2, 'adense': 0, 'cue_txt': 4, 'cue_txt_rand': 3}
+
+gt fails at start 0 on 43 contexts; some candidate succeeds there (same start): 0.791

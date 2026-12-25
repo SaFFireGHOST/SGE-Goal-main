@@ -46,3 +46,13 @@ run/pydeps/
 run/pydeps_grmg/
 run/third_party/
 run/final_mask/step2_samples/
+run/action_loss/frames/
+run/action_loss/stage_b/*/*.pt
+run/action_loss/rl/r1/probs.npz
+run/calvin/d_val/
+run/final_mask/far_mask/probs_*.npz
+run/policy_ft/frames/
+run/policy_ft/modal_dl/
+run/pydeps_h5/
+run/_hf_followup/
+run/_smoke_v2/

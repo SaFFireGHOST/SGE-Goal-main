@@ -18,6 +18,18 @@ its §6–8 are superseded here. Last updated 2026-11-26.
   CL1 rates over chain windows that are counted several times. Two clusters (6 rows) explain all of it, and
   intervals are about ±10. Ours' bad clusters (`close_drawer`, `push_blue_block_right`) are not explained by missed
   thin or far parts, loose masks or copying `M_i` (§0.4). At the action level ours ties ground-truth `M_f`.
+- **Action-loss upper bound (§0.6, done 2026-12-03):** goal pixels optimised per context against GR-MG's loss on
+  the demo actions raise success on our failing contexts (set F) from 0.40 (random change, same size) to 0.78
+  (+0.39 [+0.26, +0.52]), close to the real end frame. On contexts where the real end frame fails (set G) they
+  beat it: 0.55 vs 0.15. A 25 × 25 low-resolution δ does as well and JPEG keeps most of it. The changes are colour
+  and texture washes over the arm, not moved objects, and the oracle uses the demo's own actions.
+- **Learned cue (§0.7, done 2026-12-04):** a head trained on the demo-action loss without the demo. The image
+  version learns nothing that transfers. The instruction-only version gives +0.032 [+0.005, +0.060] over ours on
+  va_val, but only +0.028 [+0.000, +0.055] over a matched random change: a per-task cue, borderline.
+- **Goal (set 2026-12-11):** predicted goal images with *higher* downstream success than ground-truth goals (same
+  frozen policy, no demo at test time). Five routes compared; chosen: best-of-N upper bound first (§0.9). From existing
+  rollouts, the best of 8 pipelines picked on one start state reaches ground truth (+0.013 [−0.030, +0.057]);
+  a 4-start-state run is going.
 - **Pipeline:** Step 1 learned `M_i` (EVF-SAM, test IoU 0.715) → Step 2 `M_f` (released FLUX-Kontext
   LoRA) → Step 3 goal image → frozen GR-MG.
 - **The bottleneck is `M_f`:**
@@ -406,7 +418,610 @@ windows, across all four recordings, so no row matched exactly.
 - **Recommendation:** keep the pilot predictor with the test-time colour rule (CL1 86.66). The colour-trained checkpoint
   (`run/final_mask/training/mfpred_colour/`) is not used further.
 
+### 0.6 Plan: upper bound for an action loss on the goal image (2026-12-01; done 2026-12-03: room exists, all checks pass)
+
+**Question.** Can a loss on the frozen policy's *actions* make a goal image better? This is the proposal's §4.2 idea.
+- A-dense tried it (§2) and lost 5.7 on `va_val`, but with no control run, only low-noise estimates built from
+  the true end frame, and on Step 3.
+- As the proposal wrote it, `L_beh` matches the policy's actions on the real end frame, so its ceiling is
+  ground-truth goals. On v2 that is a gain of at most 2.7 CL1.
+- Matching the **demonstration's** actions has no such ceiling. That is the version tested here.
+
+**Test.** Skip the generator: optimise the goal image's pixels directly against GR-MG's training loss on the
+context's own demonstration, then run rollouts.
+- It uses the very context's demo actions, so it is an **oracle upper bound**, not a method.
+- If even this doesn't beat a random change of the same size, no generator trained with this loss can, so stop
+  generator-side action losses and go policy-side (§5.2).
+- If it passes, it only shows there is room. Whether a generator learns it across contexts is the next experiment.
+
+**Measured 2026-12-01** (`mem_probe`, synthetic inputs, GPU shared with another user's job at 100%): GR-MG
+frozen, gradient to the goal pixels: weights 0.87 GB; batch 2 → 2.1 GB peak, 0.89 s/step; batch 4 → 3.2 GB,
+0.74 s/step; batch 8 OOM in the ~6 GB left free. Fits locally; no Modal.
+
+**Contexts** (`va_val`, existing rollouts: ours = `run/final_mask/mfpred_val/`, ground truth = `run/variant_a/val/`,
+perturb 0 only):
+
+| Set | Definition | n |
+|---|---|---|
+| F | ours fails 1 or 2 of 2 starts, ground-truth goal succeeds | 44 (22 + 22) |
+| G | ground-truth goal fails | 43 (ours 0 / 1 / 2 of 2: 18 / 13 / 12) |
+| S | ours 2 of 2 and ground truth succeeds; random 20 of 213 | 20 |
+
+**Variants** (all paired: same 2 start states per context as `eval_contexts.py`):
+- `po_demo_mask` (main): start from our goal; target = demo actions; only pixels inside
+  D = dilate(`M_i` ∪ `M_f`, 8 px) may change, which is what Step 3 can change under its static loss.
+- `rand_mask` (control): our goal plus smooth random noise inside D, with the same L2 change as `po_demo_mask`
+  for that context. It is needed because 13% of outcomes flip under tiny perturbations (§2).
+- `po_demo_mask_jpg`: `po_demo_mask` saved as JPEG q90 (set F only). If the gain vanishes, the optimised goal is
+  an adversarial pattern, not a better scene (proposal F5).
+- `gt` at perturb 1 (missing so far), so the ground truth has both start states too.
+- Stage B, only if Stage A passes or is unclear:
+  - `po_beh_mask`: same as the main variant, but the target is the policy's actions under the ground-truth goal
+    (proposal `L_beh`). This separates the choice of target from the optimisation.
+  - `po_demo_gt`: start from the real end frame, inside D. Can an action-optimised goal beat the real end frame?
+  - `po_demo_free`: whole image, no mask. Measures how much adversarial room the policy has.
+
+**Optimisation** (`po_goal.py`):
+- Goal x = clamp(x0 + D ⊙ δ, 0, 1) at 200×200, the policy's input size.
+- Adam on δ, lr 2e-3, 200 steps, batch 4 = windows × the existing `augment` (brightness, contrast, blur, shift),
+  so the result can't depend on exact pixels.
+- Loss = GR-MG's own training loss: SmoothL1 on arm actions + 0.01 × BCE on gripper, with style vector 0 as at
+  test time (`train.json`: `gripper_loss_ratio` 0.01).
+- Targets come from `robot_obs` by `calvin_dataset.py`'s formula: delta in the end-effector frame,
+  `ACTION_POS_SCALE` 50, `ACTION_ROT_SCALE` 20, gripper of the next state, invalid past the demo's end masked.
+- One window per context is held out. Keep δ at the best held-out-window loss.
+- Save `edited_image.png` at 200×200, the only edited image in its folder: the loader takes `.jpg` before `.png`
+  (`eval_method.py`) and passes 200×200 through unresized. Check the round trip: at most 1/255 after uint8.
+
+**Stages:**
+0. **Demo frames.** `d_train` stores images only for 2 windows per demo (frames 32–51 of 64), which leaves out the
+   approach phase. Render every frame of the 107 contexts by resetting the env to each frame's
+   `robot_obs` / `scene_obs` (replay is faithful for start states: plan.md §5). Check against the stored frames,
+   bar below 1/255 mean. Use windows ending every 4 frames (~13 per context). If rendering fails, fall back to the
+   2 stored windows and say so.
+1. **Loss check, no rollouts (~30 min).** On all 300 `va_val` contexts, the demo-action loss for the
+   ground-truth goal, ours, a black goal (text only) and another context's ground-truth goal.
+   - Bars: ground truth < ours < black on average, and the per-context gap (ours − ground truth) predicts
+     ours' failures (logistic coefficient > 0, CI excluding 0).
+   - If black ≈ ground truth, the actions barely depend on the goal under this loss: stop.
+2. **Optimise** `po_demo_mask` for 107 contexts (~200 × 0.75 s each, ~4.5 h on the shared GPU), then build
+   `rand_mask` and the JPEG copies. Log train and held-out window loss, ‖Δ‖, the changed area, and a contact sheet.
+3. **Rollouts, Stage A.** `po_demo_mask` and `rand_mask` on all 107 contexts × 2 starts (428), JPEG on F (88),
+   `gt` perturb 1 (107), about 620 rollouts in total. Measure shard memory first; with ~6 GB free that's probably
+   2–3 shards, ~4–7 h.
+
+**Decision** (paired, bootstrap over contexts):
+
+| Outcome | Reading | Next |
+|---|---|---|
+| On F, `po_demo_mask` − `rand_mask` ≥ +15 with CI > 0, it recovers ≥ half of the gap from ours to ground truth on F, the JPEG copy keeps most of it, and S loses ≤ 3 | room for a generator-side action loss | Stage B, then Step 3 trained with the demo-action loss **plus a control run with the same settings and no action loss**, goals from sampled images; Modal run under $30 with a timing run first |
+| On G, `po_demo_mask` clearly > `rand_mask` | action-optimised goals beat the real end frame on some contexts: the ceiling claim (proposal H4) is alive | report with images and the faithfulness checks |
+| Gain only without JPEG, or only in `po_demo_free` | adversarial room, not better scenes | write up as the faithfulness result; don't train a generator for it |
+| `po_demo_mask` ≈ `rand_mask` on F | no room against frozen GR-MG, even with an oracle | stop generator-side action losses; policy-side (§5.2, Idea 2A) |
+
+**Files** (new, under `run/action_loss/`): `make_sets.py` (F, G, S → `sets.json`), `render_demo_frames.py`, `demo_windows.py`,
+`loss_check.py`, `po_goal.py`, `run_ub.sh` (stages, resumable, as `run_val_eval.sh`), `analyze_ub.py`. Goal folders go in
+`run/CALVIN-EVALS/va_val/<variant>/`, results in `run/action_loss/ub/`. Reuses `sge_goal/variant_a/behavior_loss.py`
+(`load_grmg`, `policy_actions`, `augment`) and `run/variant_a/eval_contexts.py`.
+
+**Time:** about 1 day of code, then ~12 h of compute on the shared A6000 (overnight). No Modal cost.
+
+**Stage 0 result (2026-12-01, done).** `make_sets.py` → `sets.json`: F 44, G 43, S 20 (drawn from 213).
+`render_demo_frames.py` rendered all frames of the 300 `va_val` demos (`run/action_loss/frames/`, 1.1 GB, gitignored;
+2.7 s per demo; log `run/logs/al_render.log`; per-demo check `frames/render_check.json`):
+- Against the stored frames: static camera mean |Δ| 0.066 / 255, worst single frame 3.0 (ep 2943).
+- Wrist camera: mean 0.35 / 255. Three demos average 3.7–6.1 / 255 (eps 285, 2097, 3405; worst frame 9.6), still
+  far below the ~25 between episodes. Probably the gripper fingers' pose. Not blocking.
+- Windows: `demo_windows.py` (shared by the next stages), window ends every 4 frames. Action targets checked on 2
+  demos: arm deltas track the policy's predictions, and the gripper is right 86–91% of the time. The misses are
+  switch timing, predicted confidently wrong, which is why the gripper BCE is ~0.55 while the arm SmoothL1 is ~0.01.
+  With GR-MG's weight of 0.01, the gripper is ~40% of the total loss.
+
+**Stage 1 result (2026-12-01, done; bars passed).** `loss_check.py` → `run/action_loss/loss_check/`
+(`summary.{txt,json}`, `per_context.jsonl`); 300 contexts, ~13 windows each, ~25 min:
+
+| Goal | Mean loss | Arm (SmoothL1) | Gripper (BCE) |
+|---|---|---|---|
+| Ground truth | 0.0133 | 0.0079 | 0.540 |
+| Ours | 0.0155 | 0.0098 | 0.569 |
+| Other context's ground truth | 0.0170 | 0.0115 | 0.549 |
+| Black (text only) | 0.0173 | 0.0115 | 0.581 |
+| Start image (asks for no change) | 0.0207 | 0.0141 | 0.660 |
+
+- **Ranking as required:** ground truth < ours < black.
+  - Ours − ground truth: +0.0022 [+0.0018, +0.0026], higher in 82% of contexts.
+  - Black − ours: +0.0019 [+0.0014, +0.0023].
+  - So in action terms our goals sit about halfway between no goal and the real end frame, although their
+    success is close (80.8 vs 85.7). The loss sees more room than success does.
+- **The loss predicts our failures, weakly.**
+  - Per rollout, a logistic of ours' success on (ours − ground truth) gives −0.40 per SD [−0.69, −0.16].
+  - AUC 0.65 for "ours fails 1 or more of 2" (75 contexts).
+- **It barely predicts ground-truth failures:** AUC 0.56 (43 contexts). In set G the ground truth still has the lower
+  loss in 79% of contexts. So the loss doesn't see why real end frames fail. Beating the real end frame on G
+  (the ceiling claim) is less likely than closing F; watch for that in Stage 3.
+- **A goal that asks for no change is worse than no goal** (start 0.0207 vs black 0.0173). GR-MG reads the goal
+  image, not just the text.
+- **Go:** stage 2 (`po_goal.py`, optimisation) and stage 3 (rollouts).
+
+**Stages 2–4 (launched 2026-12-02 13:50, `run_ub.sh`, `N_OPT=4 N_SHARDS=6`; log `run/logs/al_ub.log`, shard logs
+`run/action_loss/ub/logs/`, rollouts `ub/rollouts/`, result `ub/summary.{txt,json}` and `ub/sheet_{F,G,S}.png`).**
+- **Added variant `po_demo_mask_lr`.** On the smoke test the pixel-optimised goals carry rainbow high-frequency
+  texture over the masked region rather than a changed scene, and JPEG q90 doesn't remove it (loss 0.0090 vs 0.0096
+  after JPEG), so the JPEG check alone can't tell a better scene from an adversarial pattern.
+  - `po_demo_mask_lr` optimises δ on a 25 × 25 grid, bilinear-upsampled (8 px cells): block-sized colour changes, no
+    fine texture. It reaches the same loss (0.0090 and 0.0046 vs pixel 0.0090 and 0.0041) with smooth colour washes
+    over the arm and table, again without moving objects.
+  - So the demo-action loss can be driven well below the ground-truth goal's level (~0.013) by changes that are not
+    scene changes. Whether GR-MG's rollouts follow is what stage 3 measures.
+- **Smoke test** (contexts 93 and 97, set F; scratchpad, not kept): ~310 s per context for both optimisations;
+  held-out window loss falls too (0.042 → 0.011, 0.0115 → 0.0082); `rand_mask` at the same L2 leaves the loss
+  unchanged (0.0238, 0.0109); the PNG loader round trip is exact.
+- **Memory:** optimisation shard 3.7 GB; rollout shard ~2.5 GB. Six rollout shards, not eight, to leave room for the
+  other user's 40 GB job if it returns.
+- **Expected (measured on the first contexts):** optimisation 690 s per context per shard with 4 shards on a busy GPU
+  (1.8× the serial rate), ~5.2 h, so until ~19:00 on 2026-12-02. Then 944 rollouts (107 × 4 variants × 2 starts +
+  44 JPEG × 2), ~5–6 h, so done ~01:00 on 2026-12-03. The first contexts reproduce the smoke test exactly (eps 93, 97).
+- **`analyze_ub.py`** reports success per set and paired differences (bootstrap over contexts), using the earlier
+  ours rollouts (same 2 start states), the gap from ours to ground truth that is recovered, the gt start-0 agreement
+  with the earlier run, and the decision checks of the table above, plus `F_lowres_minus_rand_ci_pos`.
+
+**Stages 2–4 result (UB_DONE 2026-12-03 ~01:00; `run/action_loss/ub/summary.txt`, `ub/sheet_{F,G,S}.png`).**
+944 rollouts, 2 start states per context, success = mean over the 2; paired differences, bootstrap over contexts.
+
+| Set | n | ours (earlier run) | `rand_mask` | `po_demo_mask` | `po_demo_mask_lr` | JPEG of po | gt (rerun) |
+|---|---|---|---|---|---|---|---|
+| F (ours fails, gt succeeds) | 44 | 0.250 | 0.398 | **0.784** | **0.784** | 0.727 | 0.841 |
+| G (gt fails) | 43 | 0.430 | 0.407 | **0.547** | 0.512 | – | 0.151 |
+| S (random) | 20 | 1.000 | 1.000 | 1.000 | 0.950 | – | 1.000 |
+
+Demo-action loss (all windows): x0 0.0165 → po 0.0110, lr 0.0112, JPEG 0.0112, rand 0.0165. L2 change: po 6.3,
+lr 11.2, rand 6.3 (matched to po).
+
+- **F:** po − rand **+0.386 [+0.261, +0.523]** (better 25 / worse 2); lr − rand +0.386 [+0.239, +0.511]; po − gt
+  −0.057 [−0.170, +0.057]; JPEG − po −0.057 [−0.148, +0.034].
+- **G:** po − rand **+0.140 [+0.023, +0.267]** (14 / 5); po − gt +0.395 [+0.256, +0.535] (24 / 2); lr − rand
+  +0.105 [+0.000, +0.209].
+- **S:** po no loss (all succeed); lr fails 2 of 40 rollouts (−0.05 [−0.125, 0]).
+- gt start-0 outcome agrees with the earlier run in 91% of contexts (the usual ~10–13% flip rate).
+- **Decision checks:** all six pass (F po − rand ≥ 0.15 with CI > 0; ≥ half the gap recovered; JPEG keeps most;
+  S loses ≤ 3; F lowres − rand CI > 0; G po − rand CI > 0). Rows 1 and 2 of the decision table both apply.
+
+**How to read it (caveats):**
+- **Use po − rand, not po − ours or "gap recovered".** F was selected *on these same* ours rollouts (ours failed),
+  so ours on F is biased low; `rand_mask` is a fresh rerun of almost the same image and gains +0.148 over ours on F
+  from regression alone. Likewise gt on F was selected to succeed and gt on G to fail (start 0), so gt is biased
+  high on F and low on G. The "gap recovered 0.90 / 2.04" numbers inherit that bias. The clean effect is
+  po − rand: +0.39 on F, +0.14 on G.
+- **"all" (n 107) over-samples F and G**, so its rates (po 0.73 vs ours 0.46) are not population rates.
+- **It's an oracle:** each goal is fitted to that context's own demo actions, which no generator has at test
+  time. It shows that the goal-image channel can carry enough to steer frozen GR-MG; it doesn't show that a
+  generator can learn to produce such goals from the start image and the instruction.
+- **What the goals look like** (sheets): no object is moved. The pixel version puts rainbow texture over the arm and
+  the nearby table; the low-res version puts smooth colour washes there. So GR-MG reads arm-region appearance in
+  the goal as a cue for motion. This is not "a better scene" in the proposal's sense. But it isn't fragile
+  either: it survives JPEG q90, works with 8 px blocks, and a random change of the same L2 doesn't do it.
+- **G result:** on contexts where the real end frame fails, the action-optimised goal succeeds 55% vs 15%. This
+  supports the ceiling claim (H4): the GT goal is not the best goal for this policy.
+
+**Next (proposed):** Stage B, a generator trained with the demo-action loss on d_train, plus a control run with the
+same settings and no action loss. Goals come from sampled images (no demo at test time), evaluated on va_val
+with the F/G/S sets and a rand control. The loss can be added to the Step 3 LoRA objective, or used for a small
+residual "action-cue" head on top of our goal, which is cheaper and matches what the oracle found: low-res colour
+over the arm region. Modal run under $30, with a timing run first.
+
+
+### 0.7 Plan: Stage B, a learned action-cue head (2026-12-03 → 04; image head failed the gate; instruction-only head +0.03 on va_val, borderline vs random)
+
+**Question.** The §0.6 oracle shows the goal image can steer frozen GR-MG (+0.39 over a matched random change on
+our failing contexts), but each goal was fitted to that context's own demo actions. Can a model that sees only
+what we have at test time (start image, our goal, masks, instruction, start robot state) learn to add those cues?
+That's the "amortised" version of the oracle, and it's the claim we would publish.
+
+**Why a head on top of our goal, not the Step 3 LoRA first.**
+- The oracle's useful change is low-resolution colour over the arm region (25 × 25 δ did as well as pixels).
+  A small network that outputs that δ is the direct amortisation of what worked.
+- It trains locally on the A6000 with no FLUX in the loop. Our goals are generated once and stay fixed, so
+  the loss is on the real sampled goal, not on Variant A's one-step estimates near the true end frame
+  (one of the likely reasons `L_beh` failed, §2).
+- If a head can't learn it, a 12B LoRA with a noisier gradient path is unlikely to. If the head works, Step 3
+  with the action loss (on Modal, plus the same-settings control without it) becomes a follow-up.
+
+**Model** (`run/action_loss/cue_head.py`).
+- Input: start static image, our goal x0 and the edit region D = dilate(M_i ∪ M_f, 8 px), 7 channels at
+  200 × 200; GR-MG's own text embedding of the instruction; start robot state (15-d). All are available at test
+  time.
+- ResNet-18 (ImageNet init) → FiLM with text + state → 25 × 25 × 3 δ, tanh-bounded. The last layer is
+  initialised to zero so it starts at x0.
+- Goal = clamp(x0 + D · up(δ)) as in `po_goal.py`.
+- Loss: demo-action loss through frozen GR-MG (`demo_windows.demo_action_loss`, EOT `augment`) + small ‖δ‖²
+  so the change stays near the oracle's size (L2 ~11).
+
+**Data.**
+- d_train **train split** (4,824 contexts, never va_val). We already have learned `M_i` (`CALVIN-EVALS/va_dense/cond`),
+  the demo frames and 2 window ends per context (`run/calvin/d_train/frames_*`).
+- To build: `mfpred` `M_f` (predictor, seconds) and released Step 3 goals at seed 5000 (~14 s each, local).
+  Start with **1,500 contexts, task-stratified (~6 h)**. Extend to all 4,824 (~19 h) only if the learning curve
+  (500 vs 1,500) is still rising.
+- **Leak check first:** if `mfpred` or the released Step 3 LoRA saw these episodes in training, our goals on
+  d_train would be better than at test time and the head would learn on the wrong inputs. Compare x0's
+  demo-action loss and `M_f` IoU on 200 train contexts vs va_val. A clearly better train figure means using only
+  contexts outside the overlap.
+
+**Stages.**
+0. Build the context list, `M_f` and goals for 1,500 train contexts, run the leak check, and do a 2-context
+   smoke test of the head (loss falls, memory fits next to other users).
+1. Train (~3–4 h local). Held-out = va_val (d_train val split, 300 contexts, 2 windows each).
+   - **Offline gate (no rollouts):** on va_val the head must cut the demo-action loss by at least a third of the
+     oracle's cut (oracle 0.0165 → 0.0110 on §0.6 sets, so ≥ 0.0018), and `rand` at the same L2 must not.
+   - **Diagnostic:** an instruction-only head (no image input). If it does as well, the cue is a per-task
+     constant, not context-specific.
+2. Rollouts on all 300 va_val contexts × 2 start states (the same starts as `mfpred_val`): head, and
+   `rand_head` (smooth noise at the head's L2 per context). 1,200 rollouts, ~7–8 h at 6 shards.
+   - Compare against the existing ours rollouts (80.8). That's fair here because va_val as a whole was not
+     selected on outcomes. Also report the §0.6 F / G / S subsets for reference only (F is biased).
+3. If it passes: CALVIN test, 1,087 rows, CL1–5, vs ours 85.65 CL1 (86.66 with colour naming).
+
+**Decision** (paired, bootstrap over contexts).
+
+| Outcome | Reading | Next |
+|---|---|---|
+| va_val head − ours ≥ +3 with CI > 0, head − `rand_head` CI > 0, and no loss on contexts ours already solves | the cue is learnable without the demo | Stage 3 test eval; then Step 3 LoRA with the action loss plus same-settings control (Modal < $30, timing run first) |
+| Offline gate passes, rollouts flat | the loss can be lowered without helping success off the oracle | write up as a negative with the oracle; go policy-side (§5.2) |
+| Offline gate fails | not learnable from test-time inputs at this size | try the full-pixel head or more data once; else stop |
+| Instruction-only head ≈ full head | a per-task constant cue | report it; it's a much weaker claim (prompting the policy, not better goals) |
+
+**Faithfulness, to report with any gain.** The oracle's cues are not a more correct scene: no object moves. Report
+success alongside fidelity to the real end frame (PSNR / LPIPS inside and outside D) and the contact sheets. Any
+gain is "goal images tuned to this policy", and the claim must say so. The proposal's F1–F6 checks apply.
+
+**Files** (new, under `run/action_loss/`): `make_train_list.py`, `build_train_goals.sh` (`mfpred` `M_f` + Step 3 for
+the train list → `run/CALVIN-EVALS/al_train/`), `cue_head.py` (model, training, offline eval),
+`apply_head.py` (writes `CALVIN-EVALS/va_val/{cue_head, rand_head}`), `run_stage_b.sh`, `analyze_stage_b.py`.
+
+**Time:** ~1 day of code, then ~6 h goals + ~4 h training + ~8 h rollouts on the local A6000. No Modal cost.
+
+**Build status (2026-12-03).**
+- **Leak check done** (`leak_check.py` → `stage_b/leak_check.txt`): nearest HF train image to each d_train start
+  image, 32 × 32 mean |diff|: median 4.91 for the train split, 4.88 for va_val. Between two different d_train
+  contexts it's 4.37, so there's no sign of shared episodes, and train and va_val are affected alike. Near-duplicates
+  (< 1.0, 7%) are dropped from the training list anyway.
+- **Training list** (`make_train_list.py` → `stage_b/train_list.json`): 1,500 of 4,465 eligible train contexts,
+  all 34 tasks (the first 500 also cover all 34).
+- **`mfpred` masks done** for the 1,500 (mean area 0.127; va_val 0.128).
+- **Step 3 goals made on Modal** (the local GPU had another user's 41 GB `lerobot-train`):
+  `modal_step3_goals.py`, same script, seed rule, LoRA and package versions as the local runs, H100 without
+  `--low-vram`.
+  - Parity on 3 va_val cases vs the local goals: PSNR 36.4–39.8 dB, mean |diff| 1.3–1.6 / 255.
+  - Full run: 1,500 / 1,500 at 2.7 s per goal including load, 68 min, about $4.5.
+  - Mean |goal − start| is 14.5 / 255 (10–90%: 7.5–20.7), vs 14.9 (8.5–21.5) for the va_val `mfpred` goals.
+  - Downloaded to `stage_b/modal_dl/`, copied into `run/CALVIN-EVALS/al_train/`.
+- **Smoke test** (16 va_val contexts, train = val, plumbing only): 1.76 s per step at batch 4 × 2, so 3,000 steps
+  take ~1.5 h. The loss on the 2 trained windows falls 0.0186 → 0.0123, but on all windows of the first 4 contexts
+  it rises (0.0159 → 0.0168). With 2 windows per context the head can fit windows rather than contexts. The offline
+  gate uses all windows (step 4, rendered frames), so it will catch this.
+- **Chained:** `after_goals.sh` starts `run_stage_b.sh` when the goals finish (log `run/logs/al_stage_b.log`).
+  Released 2026-12-03 14:27: ~1.5 h training (`stage_b/logs/train_head_img.log`), eval and gate, then ~8 h
+  rollouts.
+
+**Result (2026-12-03): the offline gate failed, so no rollouts.** Demo-action loss on all va_val windows (step 4,
+`stage_b/<head>/eval_best.txt`). The gate needs a cut of ≥ 0.0018.
+
+| Head | x0 | head | cut (all) | cut F / G | head < x0 | L2 |
+|---|---|---|---|---|---|---|
+| `head_img` (1,500 contexts, the gated one) | 0.0155 | 0.0155 | −0.0001 | +0.0002 / +0.0002 | 43% | 8.4 |
+| `head_txt` (instruction + state only) | 0.0155 | 0.0148 | +0.0007 | +0.0015 / +0.0017 | 69% | 6.4 |
+| matched random change | 0.0155 | 0.0155 | 0.0000 | | | |
+
+- **The image head switched itself off.** Its best validation point was step 250. After that, L2 fell from 8 to
+  ~0.8 and the validation loss stayed at x0. With only 2 windows per context it fits the training windows from the
+  image, which doesn't carry over to new contexts. The L2 penalty then shrinks the change.
+- **The instruction-only head learns something,** but it's a per-task constant cue. On F and G it gets close to the
+  gate (+0.0015 / +0.0017), but over all va_val it reaches less than half of it. By the decision table that is the
+  weak claim: prompting the policy, not better goals.
+- `head_img_n500` (500 contexts) also fails: cut +0.0001 overall, +0.0004 / +0.0005 on F / G, L2 2.8. More data
+  doesn't rescue the image head.
+
+**Follow-up (2026-12-04): rollouts of the instruction-only head on F + G** (`run_txt_rollouts.sh` →
+`stage_b/summary_txt.txt`). Its goals and matched random changes (`CALVIN-EVALS/va_val/cue_txt{,_rand}`) were rolled
+out on the 87 F + G contexts × 2 start states (348 rollouts). Ours = the existing `mfpred_val` rollouts.
+
+| Contexts | n | ours | head | rand | head − rand | head − ours |
+|---|---|---|---|---|---|---|
+| F + G | 87 | 0.339 | 0.494 | 0.402 | **+0.092 [+0.017, +0.172]** (24 / 11) | +0.155 [+0.075, +0.247] |
+| F (picked where ours fails) | 44 | 0.250 | 0.511 | 0.432 | +0.080 [−0.057, +0.216] | +0.261 [+0.125, +0.386] |
+| G | 43 | 0.430 | 0.477 | 0.372 | +0.105 [+0.012, +0.198] | +0.047 [−0.058, +0.151] |
+| ours solved 2/2 | 12 | 1.000 | 1.000 | 0.958 | +0.042 | 0.000 |
+
+- **The learned cue beats a random change of the same size,** on F + G and on G alone. Per context, the offline loss
+  cut predicts the success change vs ours (corr +0.29), so the demo-action loss is a usable proxy.
+- **Most of head − ours on F is regression to the mean:** F was picked where ours fails, and even the random change
+  gains +0.18 there. On G, head − ours is +0.05 with a CI across 0. Part of head − rand on G is the random change
+  hurting (rand − ours −0.06).
+- **No harm** on the 12 contexts ours already solves.
+- **Reading:** a fixed cue per task, learned from the demo-action loss without the demo, steers frozen GR-MG a little.
+  This is the weak claim from the decision table: prompting the policy, not better goals. F + G are §0.6 subsets,
+  so this isn't yet a va_val-wide number.
+
+**All 300 va_val contexts (2026-12-04)** (`PART=rest run_txt_rollouts.sh`, 852 more rollouts →
+`stage_b/summary_txt_all.txt`):
+
+| Contexts | n | ours | head | rand | head − ours | head − rand |
+|---|---|---|---|---|---|---|
+| all va_val | 300 | 0.808 | 0.840 | 0.812 | **+0.032 [+0.005, +0.060]** (28 / 19) | **+0.028 [+0.000, +0.055]** (29 / 16) |
+| ours solved 2/2 | 225 | 1.000 | 0.982 | 0.978 | −0.018 [−0.031, −0.007] | +0.004 |
+| ours failed ≥ 1 (= F + G failures) | 75 | 0.233 | 0.413 | 0.313 | +0.180 [+0.080, +0.280] | +0.100 [+0.007, +0.193] |
+
+- Decision checks: head − ours ≥ +0.03 with CI > 0 **passes** (just); head − rand CI > 0 **fails at the edge** (lower
+  bound 0.000); no loss ≥ −0.03 where ours solved **passes** (−0.018, the same as a random change: −0.022).
+- Per-context loss cut vs success change: corr +0.30.
+- **Reading:** a small, borderline gain. The cue helps where ours fails (+0.10 over random), and costs ~2 points where
+  ours already works, as any change of that size does. Overall it's +3 points over ours, and only just separable
+  from a random change of the same size. The head never sees the image, so it is a per-task cue: prompting the
+  policy, not better goals.
+
+### 0.8 Policy fine-tuning on generated and real end-frame goals (started 2026-12-05)
+
+**Why.** With the policy frozen, our goals are 2.7 CL1 behind the real end frame (85.65 / 86.66 vs 89.33), and
+the action-loss work (§0.6–0.7) adds only about +3 on va_val, borderline against a random change. The policy itself
+caps everything: even real end frames reach only 67.24 CL5.
+
+**Two facts found while setting up (2026-12-05).**
+- **GR-MG never saw an end-of-demo goal.** `calvin_dataset.py` picks the training goal 0–24 frames after the window
+  (capped at the demo's last frame). The original GR-MG re-plans the goal every 20 steps. Our evaluation gives one
+  end-of-demo goal for the whole 360-step rollout.
+- **The public checkpoint was trained on CALVIN ABC only** (checkpoint `hyper_parameters`: `task_ABC_D`, `mode
+  train`, labelled data, 32 GPUs × batch 16, 1,744 steps per epoch). All our tests run in environment D. Our
+  fine-tuning data is d_train, i.e. environment D. So any fine-tuning arm also adapts the policy to D. The arms
+  below are compared with each other, and the frozen policy is no longer the right baseline. A 150-step smoke run
+  on 60 contexts already cut the va_val action loss from 0.0146 to 0.0099 (real end-frame goal).
+
+**Arms** (same data, steps, LR, seed; only the goal during fine-tuning differs):
+
+| Arm | Goal during fine-tuning | Tells us |
+|---|---|---|
+| `orig` | GR-MG's own: a frame 0–24 steps ahead | effect of D data alone |
+| `real` | the demo's last frame | + the goal-distance fix |
+| `mix` (main) | our generated goal with p 0.5, else the last frame | + training on our goals |
+| `gen` | our generated goal always | does it lose real-goal use? |
+
+**Data.** The 4,465 d_train training contexts of the Stage B pool (`run/policy_ft/make_list.py` →
+`train_list.json`; train split, not va_val, near-duplicates of HF train images dropped; same task-stratified order,
+so the first 1,500 are the Stage B contexts that already have goals). 54 windows per 64-frame demo, about 232k
+windows; one pass at batch 32 is about 7.3k steps.
+- Frames: every frame re-rendered from its stored state (`run_render.sh` → `run/policy_ft/frames/`, 4 shards,
+  ~0.4 s per demo overall, ~16 GB, not committed). The renderer checks against the stored d_train frames.
+- Goals: learned `M_i`, `mfpred` `M_f`, released Step 3 at seed 5000. The new 2,965 come from `build_goals.sh`
+  (masks locally, Step 3 on Modal, ~$9) into `run/CALVIN-EVALS/pft_train/mfpred/`.
+
+**Training** (`run/policy_ft/pft_train.py`, `run_arms.sh`): the public checkpoint, GR-MG's own losses (arm SmoothL1,
+0.01 × gripper BCE, KL, 0.1 × future static and wrist image, progress), its shift augmentation (moved to the GPU),
+MAE and CLIP frozen (48.6 M of 285.7 M parameters trained). AdamW, LR 5e-5, 500 warm-up steps, cosine to 0.1×,
+8,000 steps, batch 32, bf16. Validation: action loss on all 300 va_val contexts (windows every 8 frames) with our
+goal and with the last frame. Checkpoints load in `eval_method.py` / `eval_contexts.py` (checked).
+
+**Evaluation.**
+1. Offline: va_val action loss per arm, with our goals and with the last frame.
+2. Rollouts on va_val (300 contexts × the same 2 start states as `mfpred_val`): every arm with our goals; `real`
+   and `mix` also with the last frame. About 3,600 rollouts.
+3. The best arm on the 1,087 test rows with all four goal sources (real frame, ground-truth `M_f`, ours, FLUX).
+
+**Decision** (va_val, our goals, paired bootstrap over contexts): `mix` − `real` CI > 0 means training on our goals
+helps beyond the D data and the goal-distance fix. `real` − `orig` measures the goal-distance fix. Report every arm
+with real end-frame goals too, so a policy that learned to rely on our generator's quirks shows up.
+
+**Status (2026-12-08): arms trained and rolled out; every arm is below the frozen policy (see Results).**
+- Rendering: 4,465 / 4,465 (`logs/pft_render.log`). Goals: 2,965 / 2,965 (masks local, mean area 0.128 as for
+  va_val; Step 3 on Modal H100, 6,845 s ≈ 1.9 h ≈ $8).
+- Training (`logs/pft_arms.log`, `run/policy_ft/arms/<arm>/train.log`): 8,000 steps each, 2.8–3.1 h at
+  1.25–1.38 s/step on the shared A6000, 22.5 GB peak. Checkpoints at 4,000 and 8,000 steps
+  (`epoch=104-step=4000.ckpt`, `epoch=108-step=8000.ckpt`; 8.6 GB in all, not committed).
+- **Offline result: va_val action loss** (arm SmoothL1 + 0.01 × gripper BCE, eval mode, all 300 contexts, windows
+  every 8 frames), step 8,000; curves flatten after ~5,000 steps:
+
+  | Policy | with our goal | with the last frame |
+  |---|---|---|
+  | frozen (step 0) | 0.0167 | 0.0148 |
+  | `orig` | 0.0085 | 0.0058 |
+  | `real` | 0.0074 | **0.0052** |
+  | `mix` | 0.0057 | 0.0054 |
+  | `gen` | **0.0056** | 0.0055 |
+
+  - Every arm roughly halves the loss: most of the drop is adapting to environment D, not the goal.
+  - With our goals, training on our goals (`mix`, `gen`) cuts the loss by another ~23% vs `real` and ~33% vs
+    `orig`. With the last frame, `mix` and `gen` lose little (0.0054 / 0.0055 vs 0.0052), so they still use real
+    goals.
+  - This is a proxy: the per-context loss cut predicted success with correlation only ~0.3 in §0.7. Rollouts decide.
+- **Rollouts started 2026-12-07 22:09** (`run/policy_ft/run_rollouts.sh`, `logs/pft_rollouts.log`, output
+  `run/policy_ft/rollouts/<arm>/`): step-8,000 checkpoints, 300 va_val contexts × 2 start states. Phase 1: all four
+  arms with our goals (2,400); phase 2: `real` and `mix` with the last frame (1,200). 3 shards per (arm, goal), up
+  to 6 workers. Smoke (mix, one context, both goals) loads strictly and succeeds. Frozen-policy reference on the same
+  contexts: our goals 80.8% (600 rollouts, `final_mask/mfpred_val`), last frame 85.7% (300, `variant_a/val`).
+- **Interim (2026-12-08 02:40): fine-tuning hurts in closed loop.** Pass 1 died at 00:36 on a full disk (another
+  user; 255 GB free again), pass 2 is re-running. On the rollouts done so far, paired with the frozen policy on the
+  same (context, start state), with our goals:
+
+  | Arm | rollouts | fine-tuned | frozen, same rollouts |
+  |---|---|---|---|
+  | `orig` | 275 | 53.5% | 85.1% |
+  | `real` | 325 | 54.8% | 79.7% |
+  | `mix` | 100 | 74.0% | 80.0% |
+
+  - The drop is spread over almost every task (worst: `stack_block` 0.33 → 0.00, `rotate_red_block_right`
+    0.97 → 0.33, `turn_on_led` 1.00 → 0.20), and successes are slower (median 78 vs 61 steps).
+  - Checked and ruled out: the re-rendered frames match the stored CALVIN frames (MAE < 1/255); the action targets
+    have CALVIN's scale (median |Δxyz|·50 0.295 vs stored `rel_actions` 0.297); the checkpoint loads strictly.
+  - Open: does it also drop with real goals (phase 2, `real`:gt)? If yes, the recipe is broken (suspect: LR 5e-5 at
+    batch 32 vs the original's ~1.5e-5 at batch 512 by epoch 47 of its cosine schedule); if no, fine-tuning on
+    exact end frames made the policy more sensitive to goal errors.
+- **Results (2026-12-08 19:45, 16 / 18 shards; paired with the frozen policy on the same context and start state,
+  ±95% CI):**
+
+  | Arm | goal | rollouts | fine-tuned | − frozen |
+  |---|---|---|---|---|
+  | `orig` | ours | 576 | 50.5% | −29.9 ± 4.0 |
+  | `real` | ours | 600 | 56.8% | −24.0 ± 3.9 |
+  | `mix` | ours | 434 | 72.6% | −7.1 ± 4.8 |
+  | `gen` | ours | 600 | 71.7% | −9.2 ± 4.2 |
+  | `real` | last frame | 600 | 76.2% | −8.7 ± 5.1 (300 paired) |
+  | `mix` | last frame | 600 | 75.5% | −6.7 ± 5.3 (300 paired) |
+
+  - **Two effects.** (1) A general penalty of ~7–9 points for every arm, even `real` with the last frame, which is
+    exactly its training condition. (2) On top of that, arms trained only on real goals (`orig`, `real`) lose another
+    ~15–20 points with our goals; `mix` / `gen` do not. So training on our goals does what it should (`mix` − `real`
+    with our goals = +15.8, the §0.8 decision rule passes), but the recipe as a whole is worse than not fine-tuning.
+  - **Not an input mismatch.** `replay_check.py` replays 20 va_val demos through the evaluator's own `CustomModel.step`
+    (open loop): `real` matches the demo's next action better than the frozen policy (xyz error 0.043 vs 0.063,
+    gripper 97.6% vs 94.5%, steps 9+, our goals). The drop is as large from the exact demo start (p0) as from the
+    noisy one, and successes are slower (median 78 vs 61 steps).
+  - **Reading:** better open-loop fit, worse closed loop: the fine-tune overfits the narrow D demos and loses the
+    frozen policy's robustness to its own drift. Likely drivers: LR 5e-5 at batch 32 (vs ~1.5e-5 at batch 512 at the
+    end of GR-MG's own schedule), 8,000 steps on 4,824 demos from one environment, all 48.6 M trainable parameters
+    moving.
+- **v2, gentler recipe (started 2026-12-08 20:05, `run/policy_ft/run_v2.sh`, `logs/pft_v2.log`):** `mix` with
+  LR 1e-5 (was 5e-5), 2,000 steps (was 8,000), warmup 200, effective batch 32 (16 × 2 accumulation), plus a pull
+  toward the frozen policy: `--distill 1.0` adds SmoothL1 + 0.01 × BCE between the policy's eval-mode actions with
+  the sample's goal and the frozen GR-MG's actions on the same frames with the demo's last frame. Aim: keep the
+  frozen policy's closed-loop behaviour, learn to read our goals. ~7 s/step on the shared GPU (24.5 GB peak), ~4 h.
+  The first launch died of out-of-memory after 6 min (another user's job took 15 GB; log `logs/pft_v2_oom1.log`).
+  Relaunched 2026-12-10 02:01 with 8 × 4 accumulation (same effective batch 32), expandable CUDA segments and up to 5
+  restarts: 4.2 s/step, 13.6 GB peak. v1 rollouts ended at 3,434 / 3,600 (`mix` ours, shard 2: 34 / 200); left as is.
+  Then rollouts with our goals on the first 100 va_val contexts × 2 start states for the 1,000- and 2,000-step
+  checkpoints (400 rollouts), paired with the frozen policy. Gate: v2 ≥ frozen (CI not below 0) before a full run.
+
+
 ---
+
+### 0.9 Plan: best-of-N, the room for beating ground truth (2026-12-11 → 12; best-of-5 ≈ gt, not above)
+
+**Question.** Do our test-time pipelines already produce, for each context, some goal that beats the ground-truth
+goal for frozen GR-MG, if we could pick it? If a pick by true outcome clearly beats ground truth on start states
+not used for the pick, then a success critic (route 5) or success-ranked training (route 3) has something to find.
+
+**First design (Step 3 seeds only) dropped before running.** The Variant A pilot (300 d_train contexts, 4
+candidates = 2 released Step 2 mask samples × 2 Step 3 seeds, 2 start states) already answers it: two Step 3 seeds
+disagree on 14.7% of contexts, about the rerun noise (same goal, start 0 vs 1: 12.3%); picking the better seed
+gains +0.020 [+0.000, +0.040]. Two mask samples disagree on 27%, and picking the better mask gains
++0.087 [+0.057, +0.123] (picked on start 1, scored on start 0). **The variety is in `M_f`, not in the Step 3 seed.**
+
+**Existing va_val rollouts, no new runs** (`run/action_loss/bon/existing_bon.py` → `existing_bon.txt`). 8 test-time
+pipelines with start states 0–1: ours (`mfpred`) 0.823, `cue_txt` 0.853, `ioudpo` 0.663, `ref` 0.643, `asparse`
+0.643, `onestep` 0.640, `adense` 0.627, `cue_txt_rand` 0.827; ground truth 0.857 (start 0 only). Pick on start 1,
+score on start 0:
+
+| Candidates | picked | − ground truth | − ours |
+|---|---|---|---|
+| masks (ours, ioudpo, onestep, ref) | 0.850 | −0.007 [−0.050, +0.037] | +0.027 [+0.003, +0.050] |
+| ours + cue variants | 0.853 | −0.003 [−0.050, +0.043] | +0.030 [+0.007, +0.053] |
+| all 8 | **0.870** | **+0.013 [−0.030, +0.057]** (23 / 19) | +0.047 [+0.020, +0.077] |
+
+With one start state as evidence, the best of 8 reaches ground truth but doesn't clearly pass it. The optimistic
+number (pick and score on start 0) is 0.953, which is mostly noise. Where ground truth fails at start 0 (43
+contexts), some candidate succeeds there 79% of the time (same start, so partly noise).
+
+**Running: 4 start states per context** (`run_bon.sh` → `analyze_bon.py`).
+- New rollouts: the 5 strongest distinct candidates (ours, `ioudpo`, `onestep`, `ref`, `cue_txt`) on start
+  states 2–3 (3,000), ground truth on 1–3 (900). `eval_contexts.py` got `--perturb_offset` (default 0, so existing
+  calls are unchanged).
+- Pick cross-validated: for each held-out start, pick on the other 3 (ties → ours), score on the held-out one.
+  Also pick on 1 start (how much evidence matters) and subsets of candidates.
+- Checked on synthetic i.i.d. outcomes: the cross-validated pick shows no gain on pure noise (−0.048), while the
+  optimistic max reads 0.965. Groups defined by ground truth's own outcomes are biased (+0.107 on pure noise), so
+  they are reference only.
+
+**Decision.**
+
+| Result (best-of-5, cross-validated) | Reading | Next |
+|---|---|---|
+| − gt ≥ +0.03 with CI > 0 | better-than-gt goals exist among our pipelines and can be picked | success critic (route 5) and success-ranked DPO on `M_f` / Step 3 (route 3) |
+| > ours, ≈ gt | room up to gt only | add mask variety (more `M_f` samples, thresholds) and rerun before training |
+| ≈ ours | the one-start gain was noise | drop picking; back to routes 1–2 |
+
+**Time:** 3,900 rollouts, 8 at a time, ~7.5 h locally; no Modal.
+
+**Result (2026-12-12, finished 08:56; `run/action_loss/bon/bon_summary.txt`).** 4 start states per context, n = 300.
+Single pipelines over 4 starts: ours 0.803, `cue_txt` 0.835, `ioudpo` 0.642, `onestep` 0.639, `ref` 0.637, gt 0.848
+(ours − gt −0.044 [−0.082, −0.007]).
+
+| Candidates | picked on 3 starts | − gt | − ours | picked on 1 start | optimistic |
+|---|---|---|---|---|---|
+| ours + `cue_txt` | 0.833 | −0.015 [−0.048, +0.016] | +0.029 [+0.009, +0.052] | 0.831 | 0.861 |
+| ours + `ioudpo` | 0.827 | −0.021 [−0.055, +0.013] | +0.023 [+0.006, +0.043] | 0.823 | 0.849 |
+| masks (4) | 0.846 | −0.002 [−0.035, +0.031] | +0.043 [+0.019, +0.068] | 0.835 | 0.885 |
+| all 5 | **0.861** | **+0.013 [−0.017, +0.043]** (44 / 36) | +0.058 [+0.030, +0.086] | 0.848 | 0.907 |
+
+Reference groups (biased, selected on gt's or ours' own outcomes): where gt succeeds 4/4 (223) best-of-5 is 0.945
+(−0.055 vs gt, 0 better / 25 worse); where gt fails ≥ 1 (77) it is +0.211 [+0.120, +0.299] over gt.
+
+**Reading.** Decision row 2: best-of-5 clearly beats ours (+0.058) and reaches ground truth, but not past it
+(+0.013, CI includes 0; the +0.03 bar is not met). More evidence helps (pick on 3 starts 0.861 vs on 1 start
+0.848), and the optimistic ceiling is 0.907, so a perfect picker over these 5 would be above gt, but much of that
+gap is rerun noise. The losses are on contexts gt always solves: switching away from ours there costs ~5 points,
+which cancels most of the gain where gt fails. Next per the table: more `M_f` variety before any critic or DPO.
+
+### 0.10 Plan: reinforcement learning on the `M_f` predictor, reward = downstream success (2026-12-12 → 14; round 1 gate failed: best-of-6 ≈ gt)
+
+Goal: a generated goal that beats the ground-truth goal on success, with frozen GR-MG and no demonstration at test
+time. §0.9 showed the variety that matters is in the mask (two masks disagree on 27% of contexts, two Step 3 seeds
+on 15% ≈ rerun noise), and Variant A's success DPO on Step 3 gave +1.0 (n.s.). So only the `M_f` predictor
+(`training/mfpred_pilot/best.pt`) is trained; `M_i`, Step 3, GR-MG are frozen, and Step 3 still draws the image.
+
+- **Problem:** one decision per context. State = (start image, instruction, learned `M_i`); action = a binary mask;
+  policy = the predictor's per-pixel probabilities p_θ, so any mask M has log π_θ(M) = Σ_x M log p + (1 − M) log(1 − p).
+  Batched RL (collect, train, repeat), since each reward is a ~1.4 min simulation.
+- **Reward:** success rate of GR-MG with the goal Step3(M) over **5 start states** (perturb 0–4: the demo start and
+  4 with arm-joint noise 0.02), r ∈ {0, 0.2, …, 1}. Nothing else (no IoU, no demo-action loss). The Step 3 seed is
+  fixed per context (5000 + index; every candidate folder holds the same cases), so reward differences come from
+  the mask.
+- **Candidates (K = 6)** on 400 of the 1,500 `al_train` contexts (`random.Random(0)`), `run/action_loss/rl/
+  make_candidates.py` → `run/CALVIN-EVALS/rl_r1/<cand>`, probabilities in `rl/r1/probs.npz`:
+
+  | Candidate | Mask | Area | IoU with t50 |
+  |---|---|---|---|
+  | t50 (ours) | p > 0.5 | 0.126 | 1 |
+  | t35 / t65 | p > 0.35 / 0.65 | 0.140 / 0.112 | 0.90 / 0.89 |
+  | n1 / n2 | logit(p) + σ·z > 0, z = blurred noise (8 px), σ = 1.5 / 3.0 | 0.126 / 0.140 | 0.80 / 0.58 |
+  | s2 | released Step 2 sample (seed 1000) | | |
+
+  σ = 1.0 gave IoU 0.87, too close to ours, so two larger scales. t50 matches the existing `al_train` masks
+  (IoU 0.997; batch-size rounding). Plus the ground-truth goal on the same 5 starts.
+  Rollouts: 400 × 7 × 5 = 14,000 (`rl/run_r1.sh`, 8 processes, ~30 h locally).
+- **Gate before training** (`rl/analyze_r1.py` → `rl/r1/gate.txt`): best-of-6 picked on 4 starts, scored on the
+  held-out 5th (rotated) must beat gt by ≥ +0.03 with CI > 0. Otherwise stop: the candidates hold nothing better
+  than gt for the predictor to learn.
+- **Training:** mask DPO plus a supervised anchor,
+  L = −log σ(β·(Δ_θ − Δ_ref)) + λ_sup·(BCE + Dice on gt `M_f`), Δ = mean over the pixels where winner and loser
+  differ of log π(W) − log π(L) (equal pixels cancel exactly). Pairs: per context, best vs worst reward, kept if
+  the gap ≥ 0.6. β 0.1 (from {0.03, 0.1, 0.3} by held-out pair accuracy), λ_sup 0.5, lr BEiT 1e-5 / head 5e-5,
+  3 epochs, batch 8 pairs, 15% of contexts held out by episode. Fallback if pairs are few: reward-weighted
+  regression over all 6 (w ∝ exp(A/τ), A = r − context mean). Up to 3 rounds, each resampling from the new predictor.
+- **Evaluation:** the trained predictor alone (threshold 0.5, one mask, no picking) on va_val 300 × 4 starts
+  (ours and gt rollouts exist); claim = trained − gt ≥ +0.03 with CI > 0; diagnostics: IoU with gt `M_f`, area,
+  success where gt always succeeds.
+- **Build status (2026-12-12):** the local Hugging Face cache no longer holds FLUX.1-Kontext-dev (the gated
+  download fails without a login), so Step 2 / Step 3 for the candidates go to Modal (`modal_step3_goals.py`, now
+  with `--step 2`; FLUX and both released LoRAs are on volume `sge-variant-a`). Ground-truth rollouts started
+  locally at 15:07.
+  - Modal run (`rl/run_r1_modal.sh`, 16:48–17:23, 6 H100 containers in parallel, ~$10): 400/400 Step 2 masks for
+    s2, 2,400/2,400 goals. Mean |goal − start| 14.3–14.7 for every candidate (the earlier al_train goals: 14.5);
+    s2 mask area 0.118; t50 and n2 goals differ by 9.8/255 on average. Candidate rollouts start after the goals.
+  - The machine crashed and rebooted at 16:28 on 2026-12-14 with 13,529 / 14,000 rollouts done (shards c4–c7
+    stopped at 15:37). Since the reboot the GPU is in an error state (`nvidia-smi` shows ERR!, torch sees no CUDA
+    device), so the last 471 rollouts (18 contexts) could not be resumed.
+- **Result, 382 / 400 contexts** (`rl/r1/gate_partial.txt`; 5 starts, pick on 4, score on the held-out one):
+
+  | | Success | − gt | − ours |
+  |---|---|---|---|
+  | gt | 0.859 | | |
+  | ours (t50) | 0.805 | −0.054 [−0.082, −0.026] | |
+  | best of thresholds (3) | 0.818 | −0.041 | +0.013 [+0.001, +0.026] |
+  | best of predictor masks (5) | 0.854 | −0.005 [−0.029, +0.019] | +0.049 [+0.030, +0.070] |
+  | **best of all 6** | **0.869** | **+0.010 [−0.012, +0.034]** | **+0.064 [+0.042, +0.088]** |
+
+  Single candidates: t35 0.795, t65 0.814, n1 0.789, n2 0.731, s2 0.646. Optimistic best-of-6 0.908.
+  Pairs (gap ≥ 0.6): 149 of 382 contexts (237 with any difference); ours is the loser in 22.
+  **Gate failed**: best-of-6 reaches gt but not +0.03 above it; the missing 18 contexts cannot change that (they
+  would need +0.45 on average). Same as §0.9 on va_val (+0.013): within reach of our masks, goals are as good as
+  ground truth, not better. The gain over ours (+6.4) is real, mostly from the shape-noise masks.
 
 ## 1. Test results (GR-MG, all 1087 CALVIN test rows) — old mapping, superseded by §0
 

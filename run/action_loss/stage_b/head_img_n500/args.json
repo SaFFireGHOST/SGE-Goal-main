@@ -1,0 +1,17 @@
+{
+ "out": "/home/sgeextn/SGE-Goal-Cleaned/SGE-Goal-main/run/action_loss/stage_b/head_img_n500",
+ "arch": "img",
+ "n_train": 500,
+ "steps": 3000,
+ "batch": 4,
+ "accum": 2,
+ "lr": 0.0003,
+ "scale": 0.5,
+ "lam_l2": 0.0005,
+ "eval_every": 250,
+ "limit": 0,
+ "smoke_on_val": false,
+ "eval": false,
+ "ckpt": "best",
+ "write": ""
+}

@@ -1,0 +1,67 @@
+Action-loss upper bound: success of optimised goals (frozen GR-MG, 2 start states per context)
+
+Set F (n=44)
+  success: ours 0.250  po 0.784  lr 0.784  rand 0.398  jpg 0.727  gt 0.841
+  demo-action loss: x0 0.0167  po 0.0112  lr 0.0114  rand 0.0166  jpg 0.0115   L2 change: po 5.98  lr 10.88  rand 5.98
+  po-rand    +0.386 [+0.261, +0.523]  better 25 / worse 2  (n 44)
+  po-ours    +0.534 [+0.420, +0.637]  better 35 / worse 1  (n 44)
+  lr-rand    +0.386 [+0.239, +0.511]  better 26 / worse 2  (n 44)
+  lr-ours    +0.534 [+0.420, +0.648]  better 33 / worse 1  (n 44)
+  lr-po      +0.000 [-0.114, +0.125]  better 6 / worse 7  (n 44)
+  gt-ours    +0.591 [+0.488, +0.693]  better 37 / worse 0  (n 44)
+  po-gt      -0.057 [-0.170, +0.057]  better 6 / worse 6  (n 44)
+  rand-ours  +0.148 [+0.045, +0.250]  better 14 / worse 4  (n 44)
+  jpg-po     -0.057 [-0.148, +0.034]  better 3 / worse 7  (n 44)
+  gap ours -> gt recovered by po: 0.90
+  gap ours -> gt recovered by lr: 0.90
+
+Set G (n=43)
+  success: ours 0.430  po 0.547  lr 0.512  rand 0.407  gt 0.151
+  demo-action loss: x0 0.0176  po 0.0114  lr 0.0116  rand 0.0177  jpg 0.0117   L2 change: po 6.59  lr 11.20  rand 6.58
+  po-rand    +0.140 [+0.023, +0.267]  better 14 / worse 5  (n 43)
+  po-ours    +0.116 [+0.000, +0.244]  better 13 / worse 5  (n 43)
+  lr-rand    +0.105 [+0.000, +0.209]  better 12 / worse 5  (n 43)
+  lr-ours    +0.081 [-0.023, +0.186]  better 11 / worse 5  (n 43)
+  lr-po      -0.035 [-0.093, +0.023]  better 2 / worse 5  (n 43)
+  gt-ours    -0.279 [-0.407, -0.163]  better 2 / worse 20  (n 43)
+  po-gt      +0.395 [+0.256, +0.535]  better 24 / worse 2  (n 43)
+  rand-ours  -0.023 [-0.105, +0.058]  better 4 / worse 7  (n 43)
+  gap ours -> gt recovered by po: -0.42
+  gap ours -> gt recovered by lr: -0.29
+
+Set S (n=20)
+  success: ours 1.000  po 1.000  lr 0.950  rand 1.000  gt 1.000
+  demo-action loss: x0 0.0135  po 0.0095  lr 0.0096  rand 0.0137  jpg 0.0096   L2 change: po 6.61  lr 11.91  rand 6.61
+  po-rand    +0.000 [+0.000, +0.000]  better 0 / worse 0  (n 20)
+  po-ours    +0.000 [+0.000, +0.000]  better 0 / worse 0  (n 20)
+  lr-rand    -0.050 [-0.125, +0.000]  better 0 / worse 2  (n 20)
+  lr-ours    -0.050 [-0.125, +0.000]  better 0 / worse 2  (n 20)
+  lr-po      -0.050 [-0.125, +0.000]  better 0 / worse 2  (n 20)
+  gt-ours    +0.000 [+0.000, +0.000]  better 0 / worse 0  (n 20)
+  po-gt      +0.000 [+0.000, +0.000]  better 0 / worse 0  (n 20)
+  rand-ours  +0.000 [+0.000, +0.000]  better 0 / worse 0  (n 20)
+
+Set all (n=107)
+  success: ours 0.463  po 0.729  lr 0.706  rand 0.514  jpg 0.727  gt 0.593
+  demo-action loss: x0 0.0165  po 0.0110  lr 0.0112  rand 0.0165  jpg 0.0112   L2 change: po 6.34  lr 11.20  rand 6.34
+  po-rand    +0.215 [+0.136, +0.290]  better 39 / worse 7  (n 107)
+  po-ours    +0.266 [+0.182, +0.346]  better 48 / worse 6  (n 107)
+  lr-rand    +0.192 [+0.107, +0.271]  better 38 / worse 9  (n 107)
+  lr-ours    +0.243 [+0.159, +0.327]  better 44 / worse 8  (n 107)
+  lr-po      -0.023 [-0.079, +0.033]  better 8 / worse 14  (n 107)
+  gt-ours    +0.131 [+0.037, +0.234]  better 39 / worse 20  (n 107)
+  po-gt      +0.136 [+0.056, +0.215]  better 30 / worse 8  (n 107)
+  rand-ours  +0.051 [-0.005, +0.117]  better 18 / worse 11  (n 107)
+  jpg-po     -0.057 [-0.159, +0.034]  better 3 / worse 7  (n 44)
+  gap ours -> gt recovered by po: 2.04
+  gap ours -> gt recovered by lr: 1.86
+
+gt start-0 outcome agreement with the earlier run: 0.9065420560747663 (n 107)
+
+decision checks (plan §0.6):
+  F_po_minus_rand_ge_0.15_ci_pos: True
+  F_po_recovers_half_gap: True
+  F_jpg_keeps_most: True
+  S_po_loses_le_0.03: True
+  F_lowres_minus_rand_ci_pos: True
+  G_po_minus_rand_ci_pos: True

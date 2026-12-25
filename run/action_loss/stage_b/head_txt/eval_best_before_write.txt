@@ -1,0 +1,6 @@
+/home/sgeextn/SGE-Goal-Cleaned/SGE-Goal-main/run/action_loss/stage_b/head_txt (best): demo-action loss on all va_val windows (step 4)
+  all          n=300  x0 0.0155  head 0.0148  rand 0.0155  cut +0.0007  head<x0 0.69  L2 6.43
+  F            n= 44  x0 0.0167  head 0.0152  rand 0.0164  cut +0.0015  head<x0 0.80  L2 6.13
+  G            n= 43  x0 0.0176  head 0.0160  rand 0.0176  cut +0.0017  head<x0 0.74  L2 6.46
+  S            n= 20  x0 0.0135  head 0.0129  rand 0.0137  cut +0.0006  head<x0 0.65  L2 5.87
+  not in sets  n=193  x0 0.0149  head 0.0146  rand 0.0150  cut +0.0003  head<x0 0.66  L2 6.55

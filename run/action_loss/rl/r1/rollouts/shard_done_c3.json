@@ -1,0 +1,5 @@
+{
+  "episodes": 50,
+  "rollouts_this_run": 1500,
+  "successes_this_run": 1140
+}

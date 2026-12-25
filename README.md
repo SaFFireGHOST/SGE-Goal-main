@@ -17,6 +17,7 @@ International Institute of Information Technology Bangalore (IIIT-B)
 [![Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-Hugging%20Face-ffbe0b?style=flat-square)](https://huggingface.co/RiddhiCh/SGE-Goal)
 [![Datasets](https://img.shields.io/badge/%F0%9F%A4%97%20Datasets-Hugging%20Face-ff9f1c?style=flat-square)](#processed-datasets)
 
+**[Follow-up project](#follow-up-project-learned-masks)** &nbsp;·&nbsp;
 **[Overview](#overview)** &nbsp;·&nbsp;
 **[Key Findings](#key-findings)** &nbsp;·&nbsp;
 **[Results](#results)** &nbsp;·&nbsp;
@@ -25,6 +26,84 @@ International Institute of Information Technology Bangalore (IIIT-B)
 **[Citation](#citation)**
 
 </div>
+
+---
+
+## Follow-up project: learned masks
+
+> [!IMPORTANT]
+> This repository is a follow-up to SGE-Goal. The original method, code and paper are by
+> Riddhi Chatterjee, Ritish Shrirao, Kushagra Mehrotra and Viswanath Gopalakrishnan, and the
+> original README continues below this section, which covers only the follow-up work.
+
+**Full report:** [SGE-Goal_final_project_report.pdf](run/final_report/SGE-Goal_final_project_report.pdf)
+
+SGE-Goal predicts an initial mask and a final mask, then draws a goal image for a frozen robot
+policy (GR-MG). I replaced both mask stages with learned EVF-SAM models. The goal-image model
+and the policy are unchanged. I call the result the **learned-mask pipeline**.
+
+![Goal images from the released final mask and from my learned final mask](run/final_report/goal_examples.png)
+
+### Follow-up results
+
+Success rate (%) on the 1,087-row CALVIN test. CL1 is a single task. CL2 to CL5 are chains of
+2 to 5 tasks, calculated from the single-task results. The two ground-truth rows use
+information from the future, so they are references and not usable systems.
+
+**Original test mapping** (the direct before-and-after comparison):
+
+| Version | CL1 | CL2 | CL3 | CL4 | CL5 |
+|---|---|---|---|---|---|
+| Before: released pipeline | 53.17 | 26.09 | 9.34 | 3.47 | 1.84 |
+| Learned initial mask + released final mask | 62.74 | 36.40 | 14.38 | 5.16 | 2.55 |
+| **Learned-mask pipeline** | **70.93** | **54.29** | **37.25** | **24.84** | **18.83** |
+| Reference: ground-truth final mask | 72.86 | 58.63 | 44.71 | 34.05 | 29.08 |
+| Reference: ground-truth goal image | 73.51 | 63.25 | 51.15 | 42.03 | 36.84 |
+
+**Corrected test mapping** (more reliable). I rebuilt the table that links each test image to a
+simulator state, because most rows pointed to the wrong frame. These numbers cannot be compared
+with the table above, and the released pipeline was not re-run here.
+
+| Version | CL1 | CL2 | CL3 | CL4 | CL5 |
+|---|---|---|---|---|---|
+| Learned initial mask + released final mask | 71.76 | 47.53 | 31.36 | 21.58 | 14.13 |
+| **Learned-mask pipeline** | **85.65** | **79.76** | **70.87** | **62.08** | **54.58** |
+| Learned-mask pipeline + colour naming | 86.66 | 79.76 | 70.87 | 62.08 | 54.58 |
+| Reference: ground-truth final mask | 87.86 | 78.53 | 68.12 | 60.94 | 55.42 |
+| Reference: ground-truth goal image | 89.33 | 84.65 | 76.52 | 71.08 | 67.24 |
+
+The main result is 85.65%. The colour-naming rule was designed after looking at failures on this
+test, so 86.66% is a secondary result.
+
+### Where things are
+
+| What | Where |
+|---|---|
+| Learned initial mask: training and prediction | [`sge_goal/grounding/learned_ier/`](sge_goal/grounding/learned_ier/) |
+| Learned final mask: training | [`sge_goal/final_mask/train_mf_predictor.py`](sge_goal/final_mask/train_mf_predictor.py) |
+| Learned final mask: prediction | [`run/final_mask/predict_mf.py`](run/final_mask/predict_mf.py) |
+| Colour-naming rule | [`run/final_mask/colour_rule/`](run/final_mask/colour_rule/) |
+| Corrected test mapping | [`run/calvin/build_mapping_v2.py`](run/calvin/build_mapping_v2.py) |
+| Results, original mapping | `run/eval_<method>/table.csv` |
+| Results, corrected mapping | [`run/eval_v2/`](run/eval_v2/) |
+| Policy fine-tuning | [`run/policy_ft/`](run/policy_ft/) |
+| Best-of-several goals and reinforcement learning data collection | [`run/action_loss/`](run/action_loss/) |
+| Full experiment log | [`plan_final_mask.md`](plan_final_mask.md), and the older [`plan.md`](plan.md) |
+
+### Running it
+
+```bash
+bash run/train_ier.sh --name evf_union   # learned initial mask: train
+bash run/run_ier_pipeline.sh             # predict initial masks, draw goal images
+bash run/run_ier_evals.sh                # robot evaluation with the learned initial mask
+bash run/final_mask/run_mf_pilot.sh      # learned final mask: train
+bash run/final_mask/run_mf_eval.sh       # goal images and robot evaluation, original mapping
+bash run/calvin/run_eval_v2.sh           # evaluation on the corrected mapping
+```
+
+These scripts were written for one workstation, so change the absolute paths at the top of each
+one first. Trained weights, CALVIN recordings and generated images are not in this repository
+because of their size. Setup of the original code is in [Getting Started](#getting-started).
 
 ---
 

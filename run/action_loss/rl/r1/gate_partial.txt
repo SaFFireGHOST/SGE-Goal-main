@@ -1,0 +1,24 @@
+RL round 1 gate: 382 / 400 contexts complete, 5 start states, pick cross-validated
+
+single candidates: t50 0.805  t35 0.795  t65 0.814  n1 0.789  n2 0.731  s2 0.646  gt 0.859
+ours (t50) - gt -0.054 [-0.082, -0.026] (44 / 76)
+
+ours (t50): picked on 4 starts 0.805, on 2 starts 0.805, optimistic 0.805
+  pick4 - gt   -0.054 [-0.084, -0.027] (44 / 76)
+  pick4 - ours +0.000 [+0.000, +0.000] (0 / 0)
+
+thresholds (t50, t35, t65): picked on 4 starts 0.818, on 2 starts 0.813, optimistic 0.851
+  pick4 - gt   -0.041 [-0.070, -0.012] (51 / 69)
+  pick4 - ours +0.013 [+0.001, +0.026] (20 / 22)
+
+predictor (t50, t35, t65, n1, n2): picked on 4 starts 0.854, on 2 starts 0.842, optimistic 0.894
+  pick4 - gt   -0.005 [-0.029, +0.019] (53 / 55)
+  pick4 - ours +0.049 [+0.030, +0.070] (41 / 19)
+
+all 6: picked on 4 starts 0.869, on 2 starts 0.853, optimistic 0.908
+  pick4 - gt   +0.010 [-0.012, +0.034] (55 / 49)
+  pick4 - ours +0.064 [+0.042, +0.088] (47 / 17)
+
+training pairs (gap >= 0.6): 149 of 382 contexts (237 with any difference); winners {'n2': 13, 's2': 11, 't35': 12, 't50': 90, 'n1': 13, 't65': 10}; ours is the loser in 22
+
+gate (plan §0.10): best6_minus_gt_ge_0.03_ci_pos: False

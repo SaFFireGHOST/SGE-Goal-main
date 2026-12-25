@@ -1,0 +1,14 @@
+{"episode": 638, "task": "push_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 68}
+{"episode": 638, "task": "push_blue_block_left", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 66}
+{"episode": 662, "task": "stack_block", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 98}
+{"episode": 662, "task": "stack_block", "variant": "po_demo_mask_jpg", "perturb": 1, "success": false, "steps_used": 360}
+{"episode": 676, "task": "push_into_drawer", "variant": "po_demo_mask_jpg", "perturb": 0, "success": false, "steps_used": 360}
+{"episode": 676, "task": "push_into_drawer", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 35}
+{"episode": 699, "task": "push_into_drawer", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 102}
+{"episode": 699, "task": "push_into_drawer", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 77}
+{"episode": 709, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 0, "success": false, "steps_used": 360}
+{"episode": 709, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 1, "success": false, "steps_used": 360}
+{"episode": 710, "task": "lift_red_block_slider", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 71}
+{"episode": 710, "task": "lift_red_block_slider", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 67}
+{"episode": 796, "task": "lift_red_block_table", "variant": "po_demo_mask_jpg", "perturb": 0, "success": false, "steps_used": 360}
+{"episode": 796, "task": "lift_red_block_table", "variant": "po_demo_mask_jpg", "perturb": 1, "success": false, "steps_used": 360}

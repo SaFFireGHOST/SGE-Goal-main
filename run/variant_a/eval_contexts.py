@@ -43,6 +43,8 @@ def main():
     p.add_argument("--tag", required=True)
     p.add_argument("--num_perturb", type=int, default=2, help="Default start states per variant.")
     p.add_argument("--perturb_std", type=float, default=0.02, help="Arm-joint noise std (rad).")
+    p.add_argument("--perturb_offset", type=int, default=0,
+                   help="First start state: perturb k runs over offset .. offset + n_perturb - 1.")
     p.add_argument("--ep_len", type=int, default=360)
     p.add_argument("--output_dir", type=Path, required=True)
     p.add_argument("--device_id", type=int, default=0)
@@ -77,7 +79,7 @@ def main():
         c = ctx[ep]
         for variant, n_perturb in variants:
             goal = em._load_method_row(roots[variant], ep)
-            for k in range(n_perturb):
+            for k in range(args.perturb_offset, args.perturb_offset + n_perturb):
                 if (ep, variant, k) in done:
                     continue
                 env.reset(robot_obs=perturb_robot_obs(c["start_robot_obs"], ep, k, args.perturb_std),

@@ -1,0 +1,157 @@
+{
+ "n": 300,
+ "start0": {
+  "mfpred": 0.8233333333333334,
+  "ioudpo": 0.6633333333333333,
+  "onestep": 0.64,
+  "ref": 0.6433333333333333,
+  "asparse": 0.6433333333333333,
+  "adense": 0.6266666666666667,
+  "cue_txt": 0.8533333333333334,
+  "cue_txt_rand": 0.8266666666666667,
+  "gt": 0.8566666666666667
+ },
+ "sets": {
+  "masks (ours, ioudpo, onestep, ref)": {
+   "cands": [
+    "mfpred",
+    "ioudpo",
+    "onestep",
+    "ref"
+   ],
+   "picked_rate": 0.85,
+   "optimistic": 0.9166666666666666,
+   "minus_gt": {
+    "mean": -0.006666666666666667,
+    "ci95": [
+     -0.05,
+     0.03666666666666667
+    ],
+    "better": 21,
+    "worse": 23
+   },
+   "minus_ours": {
+    "mean": 0.02666666666666667,
+    "ci95": [
+     0.0033333333333333335,
+     0.05
+    ],
+    "better": 11,
+    "worse": 3
+   },
+   "picks": {
+    "mfpred": 271,
+    "ioudpo": 16,
+    "onestep": 7,
+    "ref": 6
+   }
+  },
+  "Step 3 variants on ref masks (ref, asparse, adense)": {
+   "cands": [
+    "ref",
+    "asparse",
+    "adense"
+   ],
+   "picked_rate": 0.66,
+   "optimistic": 0.79,
+   "minus_gt": {
+    "mean": -0.19666666666666666,
+    "ci95": [
+     -0.25666666666666665,
+     -0.13666666666666666
+    ],
+    "better": 17,
+    "worse": 76
+   },
+   "minus_ours": {
+    "mean": -0.16333333333333333,
+    "ci95": [
+     -0.2200833333333333,
+     -0.10333333333333333
+    ],
+    "better": 19,
+    "worse": 68
+   },
+   "picks": {
+    "ref": 272,
+    "asparse": 16,
+    "adense": 12
+   }
+  },
+  "ours + its cue variants (mfpred, cue_txt, cue_txt_rand)": {
+   "cands": [
+    "mfpred",
+    "cue_txt",
+    "cue_txt_rand"
+   ],
+   "picked_rate": 0.8533333333333334,
+   "optimistic": 0.9033333333333333,
+   "minus_gt": {
+    "mean": -0.0033333333333333335,
+    "ci95": [
+     -0.05,
+     0.043333333333333335
+    ],
+    "better": 24,
+    "worse": 25
+   },
+   "minus_ours": {
+    "mean": 0.03,
+    "ci95": [
+     0.006666666666666667,
+     0.05333333333333334
+    ],
+    "better": 11,
+    "worse": 2
+   },
+   "picks": {
+    "mfpred": 274,
+    "cue_txt": 21,
+    "cue_txt_rand": 5
+   }
+  },
+  "all 8": {
+   "cands": [
+    "mfpred",
+    "ioudpo",
+    "onestep",
+    "ref",
+    "asparse",
+    "adense",
+    "cue_txt",
+    "cue_txt_rand"
+   ],
+   "picked_rate": 0.87,
+   "optimistic": 0.9533333333333334,
+   "minus_gt": {
+    "mean": 0.013333333333333334,
+    "ci95": [
+     -0.03,
+     0.056666666666666664
+    ],
+    "better": 23,
+    "worse": 19
+   },
+   "minus_ours": {
+    "mean": 0.04666666666666667,
+    "ci95": [
+     0.02,
+     0.07666666666666666
+    ],
+    "better": 17,
+    "worse": 3
+   },
+   "picks": {
+    "mfpred": 262,
+    "ioudpo": 16,
+    "onestep": 7,
+    "ref": 6,
+    "asparse": 2,
+    "adense": 0,
+    "cue_txt": 4,
+    "cue_txt_rand": 3
+   }
+  }
+ },
+ "gt_fail_some_cand_succeeds": 0.7906976744186046
+}

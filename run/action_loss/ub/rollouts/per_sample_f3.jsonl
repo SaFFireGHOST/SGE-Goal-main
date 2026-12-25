@@ -1,0 +1,14 @@
+{"episode": 2183, "task": "lift_blue_block_slider", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 121}
+{"episode": 2183, "task": "lift_blue_block_slider", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 113}
+{"episode": 2196, "task": "lift_blue_block_table", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 65}
+{"episode": 2196, "task": "lift_blue_block_table", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 60}
+{"episode": 2327, "task": "lift_blue_block_slider", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 77}
+{"episode": 2327, "task": "lift_blue_block_slider", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 86}
+{"episode": 2623, "task": "move_slider_left", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 67}
+{"episode": 2623, "task": "move_slider_left", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 62}
+{"episode": 2641, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 57}
+{"episode": 2641, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 54}
+{"episode": 2723, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 64}
+{"episode": 2723, "task": "move_slider_right", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 65}
+{"episode": 2891, "task": "lift_pink_block_table", "variant": "po_demo_mask_jpg", "perturb": 0, "success": true, "steps_used": 133}
+{"episode": 2891, "task": "lift_pink_block_table", "variant": "po_demo_mask_jpg", "perturb": 1, "success": true, "steps_used": 131}

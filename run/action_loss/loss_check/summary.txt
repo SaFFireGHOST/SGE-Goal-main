@@ -1,0 +1,27 @@
+Demo-action loss (GR-MG training loss on the demo's own actions), 300 va_val contexts
+
+goal    mean     median   arm      gripper(BCE)
+gt      0.01328  0.01185  0.00787  0.5404
+ours    0.01548  0.01447  0.00979  0.5690
+start   0.02067  0.01898  0.01407  0.6601
+black   0.01734  0.01659  0.01153  0.5805
+other   0.01697  0.01602  0.01149  0.5485
+
+paired difference a - b: mean [95% CI], fraction of contexts with a > b
+  ours-gt      +0.00220 [+0.00180, +0.00261]  0.82
+  start-gt     +0.00739 [+0.00660, +0.00816]  0.92
+  black-gt     +0.00406 [+0.00353, +0.00455]  0.88
+  other-gt     +0.00369 [+0.00313, +0.00426]  0.85
+  black-ours   +0.00186 [+0.00142, +0.00231]  0.73
+  start-ours   +0.00519 [+0.00449, +0.00596]  0.84
+
+does the loss predict the existing rollouts?
+  AUC (ours - gt) higher when ours fails >=1 of 2 (n fail 75): 0.646
+  AUC ours loss higher when ours fails: 0.599
+  AUC gt loss higher when gt fails (n 43): 0.556
+  logistic, ours success per SD of (ours - gt): -0.400 [-0.686, -0.161]
+
+by set (mean loss; fraction where gt < ours)
+  F n= 44 gt=0.0126 ours=0.0167 start=0.0203 black=0.0175 other=0.0173  gt<ours 0.86
+  G n= 43 gt=0.0142 ours=0.0176 start=0.0237 black=0.0199 other=0.0189  gt<ours 0.79
+  S n= 20 gt=0.0122 ours=0.0135 start=0.0193 black=0.0163 other=0.0165  gt<ours 0.85
